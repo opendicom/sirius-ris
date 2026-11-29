@@ -93,6 +93,8 @@
     "procedure_not_found": "Nessuna procedura trovata con l'_id specificato.",
     "modalitiy_not_found": "Nessuna modalità trovata con il valore 'code' specificato.",
     "flow_state_error": "Errore durante l'aggiornamento dello stato della richiesta.",
+    "approval_role_not_allowed": "Solo i ruoli superutente, amministratore, supervisore e medico possono approvare una richiesta.",
+    "approved_request_locked": "Solo i ruoli superutente, amministratore, supervisore e medico possono modificare una richiesta approvata.",
     "validate": {
       "delete_code_required": "Per eliminare un elemento è necessario specificare un codice di eliminazione valido.",
       "same_dates": "La data di inizio e la data di fine devono coincidere.",

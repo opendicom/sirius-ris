@@ -93,6 +93,8 @@
     "procedure_not_found": "Procedure not found with the specified _id.",
     "modalitiy_not_found": "Modalitiy not found with the specified code value.",
     "flow_state_error": "Error updating request flow state.",
+    "approval_role_not_allowed": "Only superuser, administrator, supervisor and physician roles can approve a request.",
+    "approved_request_locked": "Only superuser, administrator, supervisor and physician roles can modify an approved request.",
     "validate": {
       "delete_code_required": "To remove an item you must specify the valid delete code.",
       "same_dates": "The start date and the end date must be the same.",

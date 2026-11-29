@@ -93,6 +93,8 @@
     "procedure_not_found": "Kein Verfahren mit der angegebenen _id gefunden.",
     "modalitiy_not_found": "Keine Modalität mit dem angegebenen Code gefunden.",
     "flow_state_error": "Fehler beim Aktualisieren des Anfrage-Status.",
+    "approval_role_not_allowed": "Nur die Rollen Superuser, Administrator, Supervisor und Arzt können eine Anfrage genehmigen.",
+    "approved_request_locked": "Nur die Rollen Superuser, Administrator, Supervisor und Arzt können eine genehmigte Anfrage ändern.",
     "validate": {
       "delete_code_required": "Zum Löschen eines Elements muss ein gültiger Löschcode angegeben werden.",
       "same_dates": "Start- und Enddatum müssen identisch sein.",

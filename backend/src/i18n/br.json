@@ -93,6 +93,8 @@
     "procedure_not_found": "Nenhum procedimento encontrado com o _id especificado.",
     "modalitiy_not_found": "Nenhuma modalidade encontrada com o code value especificado.",
     "flow_state_error": "Erro ao atualizar o estado de fluxo da solicitação.",
+    "approval_role_not_allowed": "Somente os perfis superusuário, administrador, supervisor e médico podem aprovar uma solicitação.",
+    "approved_request_locked": "Somente os perfis superusuário, administrador, supervisor e médico podem modificar uma solicitação aprovada.",
     "validate": {
       "delete_code_required": "Para excluir um elemento, é necessário especificar um código de exclusão válido.",
       "same_dates": "A data de início e de fim devem ser iguais.",

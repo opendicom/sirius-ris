@@ -19,6 +19,12 @@ const modalities = require('../../modalities/schemas');
 //Set ObjectId Regex to validate:
 const regexObjectId = /^[0-9a-fA-F]{24}$/;
 
+//Set roles allowed to approve a study coordination (flow_state AR08):
+const approvalRoles = [1, 2, 3, 4];
+
+//Set flow states that remove the approval (physician_approval):
+const statesRemovingApproval = ['AR01', 'AR02', 'AR03', 'AR04', 'AR07'];
+
 module.exports = async (req, res, currentSchema, operation) => {
     //Set referenced elements (FKs - Check existence):
     //Referenced elements note: fk_procedure and fk_modality are checked before (Study Check).
@@ -170,6 +176,9 @@ module.exports = async (req, res, currentSchema, operation) => {
             //Set Flow state:
             req.body['flow_state'] = 'AR01';
 
+            //Prevent setting physician_approval on insert (only setted when flow_state changes to AR08):
+            delete req.body.physician_approval;
+
             //Check study object:
             if(studyChecked){
                 //Excecute main query:
@@ -226,6 +235,45 @@ module.exports = async (req, res, currentSchema, operation) => {
         
             break;
         case 'update':
+            //An approved request (AR08) can only be modified by the roles allowed to approve:
+            if(!approvalRoles.includes(req.decoded.session.role) && regexObjectId.test(req.body._id)){
+                try {
+                    //Find current request (existence and flow state):
+                    const currentRequest = await currentSchema.Model.findById(req.body._id, { flow_state: 1 }).lean();
+
+                    //Check flow state:
+                    if(currentRequest && currentRequest.flow_state === 'AR08'){
+                        return res.status(403).send({ success: false, message: currentLang.ris.approved_request_locked });
+                    }
+                } catch(err) {
+                    //Send error (do not continue without checking the current flow state):
+                    return mainServices.sendError(res, currentLang.db.query_error, err);
+                }
+            }
+
+            //Check validated elements to set:
+            if(req.validatedResult && req.validatedResult.set){
+               
+                delete req.validatedResult.set.physician_approval;
+
+                //Check flow state change:
+                if(req.validatedResult.set.flow_state !== undefined){
+                    if(req.validatedResult.set.flow_state === 'AR08'){
+                        //Check that the user role is allowed to approve:
+                        if(!approvalRoles.includes(req.decoded.session.role)){
+                            return res.status(403).send({ success: false, message: currentLang.ris.approval_role_not_allowed });
+                        }
+
+                        //Set approval and check its existence:
+                        req.validatedResult.set['physician_approval'] = req.decoded.sub;
+                        referencedElements.push([ req.decoded.sub, 'users' ]);
+                    } else if(statesRemovingApproval.includes(req.validatedResult.set.flow_state)){
+                        if(!req.validatedResult.unset){ req.validatedResult['unset'] = {}; }
+                        req.validatedResult.unset['physician_approval'] = '';
+                    }
+                }
+            }
+
             await moduleServices.update(req, res, currentSchema, referencedElements);
             break;
         default:

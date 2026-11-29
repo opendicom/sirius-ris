@@ -93,6 +93,8 @@
         "procedure_not_found": "指定された _id の手技は見つかりませんでした。",
         "modalitiy_not_found": "指定されたコード値のモダリティが見つかりません。",
         "flow_state_error": "リクエストのフロー状態更新中にエラーが発生しました。",
+        "approval_role_not_allowed": "リクエストを承認できるのは、スーパーユーザー、管理者、スーパーバイザー、医師のロールのみです。",
+        "approved_request_locked": "承認済みのリクエストを変更できるのは、スーパーユーザー、管理者、スーパーバイザー、医師のロールのみです。",
         "validate": {
             "delete_code_required": "要素を削除するには、削除コードの指定が必要です。",
             "same_dates": "開始日と終了日は同じでなければなりません。",
