@@ -52,7 +52,7 @@ const rolePermissions = {
         files                   : ['find', 'findOne', 'insert', 'delete', 'batch/delete'],
         appointments            : ['find', 'findOne', 'insert', 'update'],
         appointments_drafts     : ['find', 'findOne', 'insert', 'delete'],
-        appointment_requests    : ['find', 'findOne', 'update', 'delete'],
+        appointment_requests    : ['find', 'findOne', 'insert', 'update', 'delete'],
         mwl                     : ['insert'],
         pathologies             : ['find', 'findOne', 'insert', 'update'],
         performing              : ['find', 'findOne', 'insert', 'update', 'findLockers'],
