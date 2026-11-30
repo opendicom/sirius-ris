@@ -484,8 +484,9 @@ export class FormComponent implements OnInit {
       this.acquisitionTabErrors = false;
     }
 
-    //Validate fields:
-    if(this.form.valid){
+    //Validate fields (performing and appointment forms):
+    //If tabDetails is invalid, tabDetails.onSubmit() does nothing, so the performing would be saved without updating the appointment or sending it to the MWL.
+    if(this.form.valid && this.tabDetails.form.valid){
       //Create save object to preserve data types in form.value (Clone objects with spread operator):
       let performingSaveData = { ...this.form.value };
 

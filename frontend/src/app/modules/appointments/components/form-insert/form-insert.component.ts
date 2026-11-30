@@ -167,7 +167,7 @@ export class FormInsertComponent implements OnInit {
         hypothyroidism          : [ false, [Validators.required] ],
         pregnancy               : [ false, [Validators.required] ],
         other                   : [ '' ],
-        medication              : [ '', [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
+        medication              : [ '', [this.sharedFunctions.visibleLengthValidator(2, 1000)] ],
         allergies               : [ '' ],
 
         implants: this.formBuilder.group({
