@@ -88,7 +88,7 @@ const ForeignKeys = {
 };
 
 //Register allowed unset values:
-const AllowedUnsetValues = ['annotations'];
+const AllowedUnsetValues = ['annotations', 'anamnesis', 'indications'];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//

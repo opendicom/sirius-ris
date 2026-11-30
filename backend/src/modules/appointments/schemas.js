@@ -176,7 +176,7 @@ const ForeignKeys = {
 };
 
 //Register allowed unset values:
-const AllowedUnsetValues = ['fk_appointment_request', 'extra_procedures', 'media', 'consents', 'attached_files', 'inpatient', 'cancellation_reasons'];
+const AllowedUnsetValues = ['fk_appointment_request', 'extra_procedures', 'media', 'consents', 'attached_files', 'inpatient', 'cancellation_reasons', 'anamnesis', 'indications'];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
