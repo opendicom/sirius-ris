@@ -187,7 +187,7 @@ export class TabDetailsComponent implements OnInit {
           pregnancy               : [ res.data[0].private_health.pregnancy, [Validators.required]],
           other                   : res.data[0].private_health.other,
           otherBoolean            : [ patologiesOther, [Validators.required] ],
-          medication              : [ res.data[0].private_health.medication, [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
+          medication              : [ res.data[0].private_health.medication, [this.sharedFunctions.visibleLengthValidator(2, 1000)] ],
           allergies               : res.data[0].private_health.allergies,
 
           implants: this.formBuilder.group({
@@ -326,7 +326,7 @@ export class TabDetailsComponent implements OnInit {
         pregnancy               : [ false, [Validators.required] ],
         other                   : [ '' ],
         otherBoolean            : [ 'false', [Validators.required] ],
-        medication              : [ '', [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
+        medication              : [ '', [this.sharedFunctions.visibleLengthValidator(2, 1000)] ],
         allergies               : [ '' ],
 
         implants: this.formBuilder.group({

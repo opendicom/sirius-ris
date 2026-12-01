@@ -176,7 +176,7 @@ const ForeignKeys = {
 };
 
 //Register allowed unset values:
-const AllowedUnsetValues = ['fk_appointment_request', 'extra_procedures', 'media', 'consents', 'attached_files', 'inpatient', 'cancellation_reasons'];
+const AllowedUnsetValues = ['fk_appointment_request', 'extra_procedures', 'media', 'consents', 'attached_files', 'inpatient', 'cancellation_reasons', 'anamnesis', 'indications'];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
@@ -547,9 +547,9 @@ const Validator = [
         .custom(value => {
             if(mainServices.isEmptyHtml(value)){ return true; } //Empty value is valid (it is saved as null)
             const length = mainServices.getVisibleLength(value);
-            return length >= 3 && length <= 1000;
+            return length >= 2 && length <= 1000;
         })
-        .withMessage(currentLang.ris.schema_validator.isLength + ' | "private_health.medication" (min: 3, max: 1000 [chars]).'),
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "private_health.medication" (min: 2, max: 1000 [chars]).'),
 
     body('private_health.allergies')
         .optional()
