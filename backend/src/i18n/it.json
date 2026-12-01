@@ -95,6 +95,7 @@
     "flow_state_error": "Errore durante l'aggiornamento dello stato della richiesta.",
     "approval_role_not_allowed": "Solo i ruoli superutente, amministratore, supervisore e medico possono approvare una richiesta.",
     "approved_request_locked": "Solo i ruoli superutente, amministratore, supervisore e medico possono modificare una richiesta approvata.",
+    "request_not_approved": "Gli appuntamenti possono essere creati solo da richieste approvate.",
     "validate": {
       "delete_code_required": "Per eliminare un elemento è necessario specificare un codice di eliminazione valido.",
       "same_dates": "La data di inizio e la data di fine devono coincidere.",

@@ -42,6 +42,14 @@ module.exports = async (req, res, currentSchema, operation) => {
             //Excecute main query:
             switch(operation){
                 case 'insert':
+                    //Only approved appointment requests (AR08) can be used to create an appointment draft:
+                    if(req.body.fk_appointment_request){
+                        const request_flow_state = await moduleServices.getFlowState(req.body.fk_appointment_request, 'appointment_requests');
+                        if(request_flow_state !== 'AR08'){
+                            return res.status(422).send({ success: false, message: currentLang.ris.request_not_approved });
+                        }
+                    }
+
                     //Initializate update_flow_state_result:
                     let update_flow_state_result = undefined;
 

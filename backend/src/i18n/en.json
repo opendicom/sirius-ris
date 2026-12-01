@@ -95,6 +95,7 @@
     "flow_state_error": "Error updating request flow state.",
     "approval_role_not_allowed": "Only superuser, administrator, supervisor and physician roles can approve a request.",
     "approved_request_locked": "Only superuser, administrator, supervisor and physician roles can modify an approved request.",
+    "request_not_approved": "Appointments can only be created from approved requests.",
     "validate": {
       "delete_code_required": "To remove an item you must specify the valid delete code.",
       "same_dates": "The start date and the end date must be the same.",

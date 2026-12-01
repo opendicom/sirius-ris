@@ -5450,6 +5450,24 @@ async function setFlowState(_id, flow_sate, schemaName){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// GET FLOW STATE:
+// Returns the current flow state of an element
+//--------------------------------------------------------------------------------------------------------------------//
+async function getFlowState(_id, schemaName){
+    //Import current Schema:
+    const currentSchema = require('./' + schemaName + '/schemas');
+
+    //Check _id is valid ObjectId:
+    if(!regexObjectId.test(_id)){ return undefined; }
+
+    //Find the element:
+    const data = await currentSchema.Model.findById(_id, { flow_state: 1 }).lean();
+
+    return data ? data.flow_state : undefined;
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 // ADJUST SORT FORMAT (MONGOOSE STRICT MODE):
 //--------------------------------------------------------------------------------------------------------------------//
 async function adjustSortFormat(sort){
@@ -5508,6 +5526,7 @@ module.exports = {
     setSHA2Report,
     setBase64Files,
     setFlowState,
+    getFlowState,
     setPerformingFS,
     updateUserSettings
 };

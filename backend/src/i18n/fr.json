@@ -95,6 +95,7 @@
     "flow_state_error": "Erreur lors de la mise à jour de l'état du flux.",
     "approval_role_not_allowed": "Seuls les rôles superutilisateur, administrateur, superviseur et médecin peuvent approuver une demande.",
     "approved_request_locked": "Seuls les rôles superutilisateur, administrateur, superviseur et médecin peuvent modifier une demande approuvée.",
+    "request_not_approved": "Les rendez-vous ne peuvent être créés qu'à partir de demandes approuvées.",
     "validate": {
       "delete_code_required": "Pour supprimer un élément, vous devez spécifier un code de suppression valide.",
       "same_dates": "La date de début et la date de fin doivent être identiques.",

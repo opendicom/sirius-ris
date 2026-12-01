@@ -95,6 +95,7 @@
     "flow_state_error": "Erro ao atualizar o estado de fluxo da solicitação.",
     "approval_role_not_allowed": "Somente os perfis superusuário, administrador, supervisor e médico podem aprovar uma solicitação.",
     "approved_request_locked": "Somente os perfis superusuário, administrador, supervisor e médico podem modificar uma solicitação aprovada.",
+    "request_not_approved": "Somente é possível criar agendamentos a partir de solicitações aprovadas.",
     "validate": {
       "delete_code_required": "Para excluir um elemento, é necessário especificar um código de exclusão válido.",
       "same_dates": "A data de início e de fim devem ser iguais.",

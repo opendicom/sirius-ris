@@ -95,6 +95,7 @@
     "flow_state_error": "Error al actualizar estado de flujo de la solicitud.",
     "approval_role_not_allowed": "Solo los roles superusuario, administrador, supervisor y médico pueden aprobar una solicitud.",
     "approved_request_locked": "Solo los roles superusuario, administrador, supervisor y médico pueden modificar una solicitud aprobada.",
+    "request_not_approved": "Solo se pueden crear citas a partir de solicitudes aprobadas.",
     "validate": {
       "delete_code_required": "Para eliminar un elemento debe especificar el código de eliminación válido.",
       "same_dates": "La fecha de inicio y la de fin deben de ser la misma.",

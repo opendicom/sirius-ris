@@ -95,6 +95,7 @@
     "flow_state_error": "更新申请流程状态时发生错误。",
     "approval_role_not_allowed": "只有超级用户、管理员、主管和医生角色可以批准申请。",
     "approved_request_locked": "只有超级用户、管理员、主管和医生角色可以修改已批准的申请。",
+    "request_not_approved": "只能根据已批准的申请创建预约。",
     "validate": {
       "delete_code_required": "删除元素时必须指定有效的删除代码。",
       "same_dates": "开始日期和结束日期必须相同。",
