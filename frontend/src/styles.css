@@ -608,6 +608,11 @@ mark {
   color: #fff !important;
 }
 
+.AR08 {
+  background-color: var(--purple-alt);
+  color: #fff !important;
+}
+
 /* Performing: */
 .P01, .P02, .P03, .P04, .P05, .P06 {
   background-color: var(--gray-alt);

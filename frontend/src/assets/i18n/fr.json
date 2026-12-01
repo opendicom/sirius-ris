@@ -326,7 +326,8 @@
       "XLSX_SHEET_NAME": "demandes",
       "TOOLTIPS": {
         "DETAILS": "Détails de la demande",
-        "CREATE_APPOINTMENT": "Créer un rendez-vous à partir de la demande"
+        "CREATE_APPOINTMENT": "Créer un rendez-vous à partir de la demande",
+        "APPROVED_BY": "Approuvée par :"
       },
       "TABLE": {
         "FLOW_STATE": "Flux de la demande",
@@ -890,6 +891,7 @@
       "PHYSICIAN_FULL_NAME": "Nom complet :",
       "PHYSICIAN_BOX_NUMBER": "Numéro de boîte :",
       "PHYSICIAN_CONTACT": "Contact :",
+      "PHYSICIAN_APPROVAL": "Approuvée par :",
       "CLOSE": "FERMER"
     },
     "EVENT_DETAILS": {
@@ -2240,7 +2242,8 @@
     "AR04": "En attente dans le domaine médical",
     "AR05": "Brouillon de rendez-vous créé",
     "AR06": "Rendez-vous créé",
-    "AR07": "Annulé"
+    "AR07": "Annulé",
+    "AR08": "Approuvée"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "Réception",

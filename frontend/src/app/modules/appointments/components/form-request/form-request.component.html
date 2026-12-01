@@ -178,7 +178,8 @@
                     <mat-option *ngIf="currentFSKey == form.get('flow_state')?.value" value="{{ currentFSKey }}">{{ ('APPOINTMENTS_REQUESTS_FLOW_STATES.' + currentFSKey) | i18n }}</mat-option>
                   </ng-template>
                   <ng-template #elseBlockFS>
-                    <mat-option value="{{ currentFSKey }}">{{ ('APPOINTMENTS_REQUESTS_FLOW_STATES.' + currentFSKey) | i18n }}</mat-option>
+                    <!-- AR08: Only selectable by roles allowed to approve (or shown if it is the current state) -->
+                    <mat-option *ngIf="currentFSKey != 'AR08' || canApproveRequests || currentFSKey == form.get('flow_state')?.value" value="{{ currentFSKey }}">{{ ('APPOINTMENTS_REQUESTS_FLOW_STATES.' + currentFSKey) | i18n }}</mat-option>
                   </ng-template>
                 </div>
               </mat-select>

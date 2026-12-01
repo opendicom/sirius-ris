@@ -326,7 +326,8 @@
       "XLSX_SHEET_NAME": "requisições",
       "TOOLTIPS": {
         "DETAILS": "Detalhes da requisição",
-        "CREATE_APPOINTMENT": "Criar agendamento a partir da requisição"
+        "CREATE_APPOINTMENT": "Criar agendamento a partir da requisição",
+        "APPROVED_BY": "Aprovada por:"
       },
       "TABLE": {
         "FLOW_STATE": "Fluxo da requisição",
@@ -890,6 +891,7 @@
       "PHYSICIAN_FULL_NAME": "Nome completo:",
       "PHYSICIAN_BOX_NUMBER": "CRM:",
       "PHYSICIAN_CONTACT": "Contato:",
+      "PHYSICIAN_APPROVAL": "Aprovada por:",
       "CLOSE": "FECHAR"
     },
     "EVENT_DETAILS": {
@@ -2240,7 +2242,8 @@
     "AR04": "Retido na área médica",
     "AR05": "Rascunho de agendamento criado",
     "AR06": "Agendamento criado",
-    "AR07": "Cancelado"
+    "AR07": "Cancelado",
+    "AR08": "Aprovada"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "Recepção",

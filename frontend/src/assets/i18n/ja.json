@@ -326,7 +326,8 @@
       "XLSX_SHEET_NAME": "依頼",
       "TOOLTIPS": {
         "DETAILS": "依頼詳細",
-        "CREATE_APPOINTMENT": "依頼から予約を作成"
+        "CREATE_APPOINTMENT": "依頼から予約を作成",
+        "APPROVED_BY": "承認者："
       },
       "TABLE": {
         "FLOW_STATE": "依頼フロー",
@@ -890,6 +891,7 @@
       "PHYSICIAN_FULL_NAME": "氏名：",
       "PHYSICIAN_BOX_NUMBER": "登録番号：",
       "PHYSICIAN_CONTACT": "連絡先：",
+      "PHYSICIAN_APPROVAL": "承認者：",
       "CLOSE": "閉じる"
     },
     "EVENT_DETAILS": {
@@ -2240,7 +2242,8 @@
     "AR04": "医療エリアで保留",
     "AR05": "進行中の予約作成済み",
     "AR06": "予約作成済み",
-    "AR07": "キャンセル済み"
+    "AR07": "キャンセル済み",
+    "AR08": "承認済み"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "受付",

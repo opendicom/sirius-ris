@@ -8,7 +8,7 @@ import { SharedPropertiesService } from '@shared/services/shared-properties.serv
 import { SharedFunctionsService } from '@shared/services/shared-functions.service';         // Shared Functions
 import { AppointmentsService } from '@modules/appointments/services/appointments.service';  // Appointments service
 import { I18nService } from '@shared/services/i18n.service';                                // I18n Service
-import { objectKeys } from '@env/environment';                                              // Enviroments
+import { objectKeys, appointmentRequestsApprovalRoles } from '@env/environment';            // Enviroments
 //--------------------------------------------------------------------------------------------------------------------//
 
 @Component({
@@ -21,6 +21,12 @@ export class ActionComponent implements OnInit {
   public eventsLogKeys            : string[] = objectKeys.eventsLogKeys;
   public performingFlowStateKeys  : string[] = objectKeys.performingFlowStateKeys;
   public number_of_pages          : any = [1];
+
+  //Roles allowed to approve appointment requests:
+  get canApproveRequests(): boolean {
+    return appointmentRequestsApprovalRoles.includes(this.sharedProp.userLogged.permissions[0].role);
+  }
+
   public flow_states              : any = {
     appointments          : { 'A01': '', 'A02': '' },
     appointment_requests  : { 'AR01': '', 'AR02': '', 'AR03': '', 'AR04': '', 'AR05': '', 'AR06': '', 'AR07': '' },

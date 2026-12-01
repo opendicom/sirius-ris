@@ -326,7 +326,8 @@
       "XLSX_SHEET_NAME": "请求",
       "TOOLTIPS": {
         "DETAILS": "请求详情",
-        "CREATE_APPOINTMENT": "根据请求创建预约"
+        "CREATE_APPOINTMENT": "根据请求创建预约",
+        "APPROVED_BY": "批准人:"
       },
       "TABLE": {
         "FLOW_STATE": "请求流程",
@@ -890,6 +891,7 @@
       "PHYSICIAN_FULL_NAME": "全名:",
       "PHYSICIAN_BOX_NUMBER": "执业证号:",
       "PHYSICIAN_CONTACT": "联系人:",
+      "PHYSICIAN_APPROVAL": "批准人:",
       "CLOSE": "关闭"
     },
     "EVENT_DETAILS": {
@@ -2240,7 +2242,8 @@
     "AR04": "在医疗区保留",
     "AR05": "已创建进行中的预约",
     "AR06": "已创建预约",
-    "AR07": "已取消"
+    "AR07": "已取消",
+    "AR08": "已批准"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "接待",

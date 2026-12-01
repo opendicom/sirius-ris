@@ -11,7 +11,7 @@ import { I18nService } from '@shared/services/i18n.service';                    
 import { ValidateDocumentsService } from '@shared/services/validate-documents.service'; // Validate documents service
 import { UsersService } from '@modules/users/services/users.service';                   // User Services (Shared identity-service logic)
 import { map, mergeMap } from 'rxjs/operators';                                         // Reactive Extensions (RxJS)
-import { ISO_3166, objectKeys } from '@env/environment';                                // Enviroments
+import { ISO_3166, objectKeys, appointmentRequestsApprovalRoles } from '@env/environment';  // Enviroments
 import * as customBuildEditor from '@assets/plugins/customBuildCKE/ckeditor';           // CKEditor
 //--------------------------------------------------------------------------------------------------------------------//
 
@@ -26,6 +26,9 @@ export class FormRequestComponent implements OnInit {
   public documentTypesKeys               : string[] = objectKeys.documentTypesKeys;
   public genderTypesKeys                 : string[] = objectKeys.genderTypesKeys;
   public appointmentRequestsFlowStateKeys: string[] = objectKeys.appointmentRequestsFlowStateKeys;
+
+  //Roles allowed to approve appointment requests (AR08):
+  public canApproveRequests: boolean = false;
 
   //Re-define method in component to use in HTML view:
   public getKeys: any;
@@ -149,6 +152,9 @@ export class FormRequestComponent implements OnInit {
     //Get Logged User Information:
     this.sharedProp.userLogged = this.sharedFunctions.getUserInfo();
 
+    //Check if the logged user role is allowed to approve requests (AR08):
+    this.canApproveRequests = appointmentRequestsApprovalRoles.includes(this.sharedProp.userLogged.permissions[0].role);
+
     //Pass Service Method:
     this.getKeys = this.sharedFunctions.getKeys;
 
@@ -200,6 +206,11 @@ export class FormRequestComponent implements OnInit {
               this.form.controls['flow_state'].disable();
             }
 
+            //Approved request (AR08): Only the roles allowed to approve can change it:
+            if(res.data[0].flow_state == 'AR08' && !this.canApproveRequests){
+              this.form.controls['flow_state'].disable();
+            }
+
             //Get property keys with values:
             this.keysWithValues = this.sharedFunctions.getKeys(this.form.value, false, true);
 
@@ -221,6 +232,11 @@ export class FormRequestComponent implements OnInit {
           }
         });
       }
+    }
+
+    //Insert case: The flow state is set by the backend:
+    if(this.form_action == 'insert'){
+      this.form.controls['flow_state'].disable();
     }
 
     //Preload the "Physician" tab with the logged user's own data (self-service insert by role Médico):
@@ -565,7 +581,7 @@ export class FormRequestComponent implements OnInit {
     this.mainTabErrors = !(
       this.form.controls['imaging'].valid &&
       this.form.controls['referring'].valid &&
-      this.form.controls['flow_state'].valid &&
+      (this.form.controls['flow_state'].valid || this.form.controls['flow_state'].disabled) &&  //A disabled control is never "valid" 
       this.form.controls['urgency'].valid &&
       this.form.controls['annotations'].valid &&
       this.form.controls['anamnesis'].valid &&
