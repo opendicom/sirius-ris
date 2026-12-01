@@ -235,38 +235,45 @@ module.exports = async (req, res, currentSchema, operation) => {
         
             break;
         case 'update':
-            //An approved request (AR08) can only be modified by the roles allowed to approve:
-            if(!approvalRoles.includes(req.decoded.session.role) && regexObjectId.test(req.body._id)){
-                try {
-                    //Find current request (existence and flow state):
-                    const currentRequest = await currentSchema.Model.findById(req.body._id, { flow_state: 1 }).lean();
+            //Check if the user role is allowed to approve:
+            const canApprove = approvalRoles.includes(req.decoded.session.role);
 
-                    //Check flow state:
-                    if(currentRequest && currentRequest.flow_state === 'AR08'){
-                        return res.status(403).send({ success: false, message: currentLang.ris.approved_request_locked });
-                    }
+            //Find current flow state (The approval depends on the state change):
+            let currentFlowState = undefined;
+            if(regexObjectId.test(req.body._id)){
+                try {
+                    const currentRequest = await currentSchema.Model.findById(req.body._id, { flow_state: 1 }).lean();
+                    if(currentRequest){ currentFlowState = currentRequest.flow_state; }
                 } catch(err) {
                     //Send error (do not continue without checking the current flow state):
                     return mainServices.sendError(res, currentLang.db.query_error, err);
                 }
             }
 
+            //An approved request (AR08) can only be modified by the roles allowed to approve:
+            if(!canApprove && currentFlowState === 'AR08'){
+                return res.status(403).send({ success: false, message: currentLang.ris.approved_request_locked });
+            }
+
             //Check validated elements to set:
             if(req.validatedResult && req.validatedResult.set){
-               
+
                 delete req.validatedResult.set.physician_approval;
 
-                //Check flow state change:
+                //Check flow state:
                 if(req.validatedResult.set.flow_state !== undefined){
                     if(req.validatedResult.set.flow_state === 'AR08'){
                         //Check that the user role is allowed to approve:
-                        if(!approvalRoles.includes(req.decoded.session.role)){
+                        if(!canApprove){
                             return res.status(403).send({ success: false, message: currentLang.ris.approval_role_not_allowed });
                         }
 
-                        //Set approval and check its existence:
-                        req.validatedResult.set['physician_approval'] = req.decoded.sub;
-                        referencedElements.push([ req.decoded.sub, 'users' ]);
+                        //Register the approval only when the state really changes to AR08.
+                        if(currentFlowState !== 'AR08'){
+                            //Set approval and check its existence:
+                            req.validatedResult.set['physician_approval'] = req.decoded.sub;
+                            referencedElements.push([ req.decoded.sub, 'users' ]);
+                        }
                     } else if(statesRemovingApproval.includes(req.validatedResult.set.flow_state)){
                         if(!req.validatedResult.unset){ req.validatedResult['unset'] = {}; }
                         req.validatedResult.unset['physician_approval'] = '';
