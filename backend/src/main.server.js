@@ -45,6 +45,7 @@ module.exports = async function() {
     const wezenRoutes                   = require('./wezen/routes');
     const statsRoutes                   = require('./stats/routes');
     const downloadsRoutes               = require('./downloads/routes');
+    const apiKeyRoutes                  = require('./api_key/routes');
 
     //Import app modules:
     const mainServices  = require('./main.services');                           // Main services
@@ -184,6 +185,7 @@ module.exports = async function() {
     app.use('/wezen',                   wezenRoutes);
     app.use('/stats',                   statsRoutes);
     app.use('/downloads',               downloadsRoutes);
+    app.use('/api_key',                 apiKeyRoutes);
 
     //Start message:
     let startMessage = currentLang.server.start + ' (v' + sirius_backend_version + ') | ' + moment().format('DD/MM/YYYY HH:mm:ss', { trim: false });

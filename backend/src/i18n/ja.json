@@ -22,6 +22,11 @@
         "check_empty_token": "認証トークンが必要です。",
         "check_invalid_token": "無効なトークンです。"
     },
+    "api_key": {
+        "disabled": "このサーバーでは公開ルートが有効になっていません。",
+        "invalid": "APIキーが無効です。",
+        "board_not_found": "指定された待合室は存在しないか、有効になっていません。"
+    },
     "file_upload": {
         "error_size": "ファイルアップロードエラー: ファイルサイズが許可された上限を超えています。",
         "error_uncontrolled": "サーバー内部エラー。"

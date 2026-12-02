@@ -22,6 +22,11 @@
     "check_empty_token": "The authentication token is required.",
     "check_invalid_token": "Invalid token."
   },
+  "api_key": {
+    "disabled": "Public routes are not enabled on this server.",
+    "invalid": "The API key is not valid.",
+    "board_not_found": "The specified waiting room does not exist or is not active."
+  },
   "file_upload": {
     "error_size": "Error uploading file: The file size exceeds the allowed limit.",
     "error_uncontrolled": "Internal server error."

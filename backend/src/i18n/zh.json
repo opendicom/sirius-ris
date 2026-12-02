@@ -22,6 +22,11 @@
     "check_empty_token": "需要提供身份验证 token。",
     "check_invalid_token": "token 无效。"
   },
+  "api_key": {
+    "disabled": "此服务器未启用公共路由。",
+    "invalid": "API 密钥无效。",
+    "board_not_found": "指定的候诊室不存在或未启用。"
+  },
   "file_upload": {
     "error_size": "文件上传错误：文件大小超过允许的限制。",
     "error_uncontrolled": "服务器内部错误。"
