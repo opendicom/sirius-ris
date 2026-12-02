@@ -1335,6 +1335,17 @@
       }
     }
   },
+  "API-KEY": {
+    "BOARD": {
+      "PATIENT": "Patient",
+      "ROOM_PLACE": "Salle / lieu",
+      "TIME": "Heure",
+      "NO_PATIENTS": "Aucun patient n'a encore été appelé.",
+      "INVALID_KEY": "Le lien d'accès n'est pas valide.",
+      "NOT_FOUND": "La salle d'attente n'existe pas ou n'est pas active.",
+      "OFFLINE": "Pas de connexion au serveur. Nouvelle tentative…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "Liste des écrans",

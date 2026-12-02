@@ -1335,6 +1335,17 @@
       }
     }
   },
+  "API-KEY": {
+    "BOARD": {
+      "PATIENT": "Paciente",
+      "ROOM_PLACE": "Sala / local",
+      "TIME": "Hora",
+      "NO_PATIENTS": "Ainda não há pacientes chamados.",
+      "INVALID_KEY": "O link de acesso não é válido.",
+      "NOT_FOUND": "A sala de espera não existe ou não está ativa.",
+      "OFFLINE": "Sem conexão com o servidor. Tentando novamente…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "Lista de painéis",

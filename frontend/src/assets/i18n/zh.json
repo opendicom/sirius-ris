@@ -1335,6 +1335,17 @@
       }
     }
   },
+  "API-KEY": {
+    "BOARD": {
+      "PATIENT": "患者",
+      "ROOM_PLACE": "房间 / 位置",
+      "TIME": "时间",
+      "NO_PATIENTS": "目前还没有叫号的患者。",
+      "INVALID_KEY": "访问链接无效。",
+      "NOT_FOUND": "候诊室不存在或未启用。",
+      "OFFLINE": "无法连接服务器，正在重试…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "显示屏列表",

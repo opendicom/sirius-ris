@@ -1,0 +1,47 @@
+<div class="board-screen" [ngSwitch]="state">
+
+  <!-- Loading -->
+  <div *ngSwitchCase="'loading'" class="board-message">
+    <mat-progress-spinner mode="indeterminate" diameter="80"></mat-progress-spinner>
+  </div>
+
+  <!-- Invalid API key -->
+  <div *ngSwitchCase="'invalid_key'" class="board-message">
+    {{ 'API-KEY.BOARD.INVALID_KEY' | i18n }}
+  </div>
+
+  <!-- Board not found or not active -->
+  <div *ngSwitchCase="'not_found'" class="board-message">
+    {{ 'API-KEY.BOARD.NOT_FOUND' | i18n }}
+  </div>
+
+  <!-- Board -->
+  <ng-container *ngSwitchCase="'ok'">
+    <header class="board-header">
+      <mat-icon>monitor</mat-icon>
+      <h1>{{ board?.name }}</h1>
+      <span *ngIf="offline" class="board-offline">{{ 'API-KEY.BOARD.OFFLINE' | i18n }}</span>
+    </header>
+
+    <div *ngIf="patients.length === 0" class="board-message">
+      {{ 'API-KEY.BOARD.NO_PATIENTS' | i18n }}
+    </div>
+
+    <div *ngIf="patients.length > 0" class="board-list">
+      <div class="board-row board-row-head">
+        <span>{{ 'API-KEY.BOARD.PATIENT' | i18n }}</span>
+        <span class="board-room-col">{{ 'API-KEY.BOARD.ROOM_PLACE' | i18n }}</span>
+        <span class="board-time">{{ 'API-KEY.BOARD.TIME' | i18n }}</span>
+      </div>
+
+      <div class="board-row" *ngFor="let patient of patients; let isFirst = first" [class.board-row-latest]="isFirst">
+        <span>{{ patient.name_01 }} {{ patient.surname_01 }}</span>
+        <span class="board-room-col">
+          <span class="board-room" *ngIf="patient.room_place">{{ patient.room_place }}</span>
+        </span>
+        <span class="board-time">{{ patient.date | date : 'HH:mm' : 'UTC' }}</span>
+      </div>
+    </div>
+  </ng-container>
+
+</div>
