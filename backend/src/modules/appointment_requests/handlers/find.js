@@ -110,6 +110,35 @@ module.exports = async (req, res, currentSchema) => {
         //------------------------------------------------------------------------------------------------------------//
 
         //------------------------------------------------------------------------------------------------------------//
+        // PHYSICIAN APPROVAL (User who authorized the study coordination - AR08):
+        //------------------------------------------------------------------------------------------------------------//
+        //Users lookup & Unwind:
+        { $lookup: {
+            from: 'users',
+            localField: 'physician_approval',
+            foreignField: '_id',
+            as: 'physician_approval',
+        }},
+        { $unwind: { path: "$physician_approval", preserveNullAndEmptyArrays: true } },
+
+        //Users -> Person (Lookup & Unwind):
+        { $lookup: {
+            from: 'people',
+            localField: 'physician_approval.fk_person',
+            foreignField: '_id',
+            as: 'physician_approval.person',
+        }},
+        { $unwind: { path: "$physician_approval.person", preserveNullAndEmptyArrays: true } },
+
+        //Prevent an empty object:
+        { $addFields: {
+            physician_approval: {
+                $cond: [ { $ifNull: ['$physician_approval._id', false] }, '$physician_approval', '$$REMOVE' ]
+            }
+        }},
+        //------------------------------------------------------------------------------------------------------------//
+
+        //------------------------------------------------------------------------------------------------------------//
         // REMOVE DUPLICATED VALUES (SET DEFAULT PROJECTION):
         // Important note: Request project replaces the aggregation projection (This prevent mix content proj error).
         //------------------------------------------------------------------------------------------------------------//
@@ -147,7 +176,25 @@ module.exports = async (req, res, currentSchema) => {
             //Modality:
             'modality.createdAt': 0,
             'modality.updatedAt': 0,
-            'modality.__v': 0
+            'modality.__v': 0,
+
+            //Physician approval:
+            'physician_approval.fk_person': 0,
+            'physician_approval.password': 0,
+            'physician_approval.permissions': 0,
+            'physician_approval.settings': 0,
+            'physician_approval.email': 0,
+            'physician_approval.email_alt': 0,
+            'physician_approval.createdAt': 0,
+            'physician_approval.updatedAt': 0,
+            'physician_approval.__v': 0,
+            'physician_approval.person.documents': 0,
+            'physician_approval.person.birth_date': 0,
+            'physician_approval.person.gender': 0,
+            'physician_approval.person.phone_numbers': 0,
+            'physician_approval.person.createdAt': 0,
+            'physician_approval.person.updatedAt': 0,
+            'physician_approval.person.__v': 0
         }}
         //------------------------------------------------------------------------------------------------------------//
     );    

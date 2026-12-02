@@ -158,17 +158,6 @@
     </div>
   </span>
 
-  <!-- physician_approval (user who authorized the study coordination - AR08) -->
-  <span *ngIf="data.physician_approval">
-    <div class="clear"></div><br/>
-    <hr class="dashed" /><br/>
-
-    <div class="current-info text-center">
-      <small>{{ 'DIALOGS.APPOINTMENT_REQUEST_DETAILS.PHYSICIAN_APPROVAL' | i18n }}</small><br/>
-      <span class="badge-accent">{{ data.physician_approval }}</span>
-    </div>
-  </span>
-
   <span *ngIf="data.extra && (data.extra.physician_name || data.extra.physician_prof_id || data.extra.physician_contact)">
     <div class="clear"></div><br/>
     <hr class="dashed" /><br/>
@@ -193,6 +182,12 @@
     <div *ngIf="data.extra.physician_contact" class="current-info text-center divider-alt">
       <small>{{ 'DIALOGS.APPOINTMENT_REQUEST_DETAILS.PHYSICIAN_CONTACT' | i18n }}</small><br/>
       <span class="badge-accent">{{ data.extra.physician_contact }}</span>
+    </div>
+
+    <!-- physician_approval (user who authorized the study coordination - AR08) -->
+    <div *ngIf="data.physician_approval" class="current-info text-center">
+      <small>{{ 'DIALOGS.APPOINTMENT_REQUEST_DETAILS.PHYSICIAN_APPROVAL' | i18n }}</small><br/>
+      <span class="badge-approval">{{ data.physician_approval.person?.name_01 }} {{ data.physician_approval.person?.surname_01 }}</span>
     </div>
   </span>
 
