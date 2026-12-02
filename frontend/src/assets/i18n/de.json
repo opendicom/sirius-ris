@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Bitte warten, die Anforderungsdetails sind noch nicht geladen.",
       "STATUS_AND_ANNOTATIONS": "Status und Anmerkungen:",
       "WORKFLOW": "Arbeitsablauf:",
+      "APPROVAL_REMOVAL_WARNING": "Warnung: Wenn Sie die Anfrage mit diesem Status speichern, wird die Genehmigung des Arztes entfernt und sie muss erneut genehmigt werden.",
       "ANNOTATIONS": "Anmerkungen",
       "FORM": {
         "TABS": {

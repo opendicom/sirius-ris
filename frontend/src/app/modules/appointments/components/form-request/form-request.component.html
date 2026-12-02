@@ -184,6 +184,15 @@
                 </div>
               </mat-select>
             </mat-form-field>
+
+            <!-- approval_removal_warn -->
+            <div class="text-center disclaimer-wrap approval-warning" *ngIf="willRemoveApproval">
+              <div class="current-info">
+                <mat-icon>warning</mat-icon>&nbsp;&nbsp; {{ 'APPOINTMENTS.FORM_REQUEST.APPROVAL_REMOVAL_WARNING' | i18n }}
+              </div>
+
+              <div class="clear"></div>
+            </div>
           </span>
 
           <br/>

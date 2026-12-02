@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "お待ちください、依頼の詳細はまだ読み込まれていません。",
       "STATUS_AND_ANNOTATIONS": "ステータスと注釈：",
       "WORKFLOW": "ワークフロー：",
+      "APPROVAL_REMOVAL_WARNING": "警告：この状態で依頼を保存すると、医師の承認が削除され、再度承認が必要になります。",
       "ANNOTATIONS": "注釈",
       "FORM": {
         "TABS": {

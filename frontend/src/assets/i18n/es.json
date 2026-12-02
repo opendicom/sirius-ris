@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Aguarde, aún no se cargaron los detalles de la solicitud.",
       "STATUS_AND_ANNOTATIONS": "Estado y anotaciones:",
       "WORKFLOW": "Flujo de trabajo:",
+      "APPROVAL_REMOVAL_WARNING": "Advertencia: si guarda la solicitud con este estado, se eliminará la aprobación del médico y deberá aprobarse nuevamente.",
       "ANNOTATIONS": "Anotaciones",
       "FORM": {
         "TABS": {

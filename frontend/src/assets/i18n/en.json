@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Please wait, request details are not yet loaded.",
       "STATUS_AND_ANNOTATIONS": "Status and annotations:",
       "WORKFLOW": "Workflow:",
+      "APPROVAL_REMOVAL_WARNING": "Warning: if you save the request with this status, the physician's approval will be removed and it will have to be approved again.",
       "ANNOTATIONS": "Annotations",
       "FORM": {
         "TABS": {

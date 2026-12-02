@@ -30,6 +30,12 @@ export class FormRequestComponent implements OnInit {
   //Roles allowed to approve appointment requests (AR08):
   public canApproveRequests: boolean = false;
 
+  //Update case - The saved request has a physician approval:
+  public hasApproval: boolean = false;
+
+  //Flow states that remove the physician approval:
+  private statesRemovingApproval: string[] = ['AR01', 'AR02', 'AR03', 'AR04', 'AR07'];
+
   //Re-define method in component to use in HTML view:
   public getKeys: any;
 
@@ -206,6 +212,9 @@ export class FormRequestComponent implements OnInit {
               this.form.controls['flow_state'].disable();
             }
 
+            //Check if the request has a physician approval (To warn before it is removed):
+            this.hasApproval = !!res.data[0].physician_approval;
+
             //Approved request (AR08): Only the roles allowed to approve can change it:
             if(res.data[0].flow_state == 'AR08' && !this.canApproveRequests){
               this.form.controls['flow_state'].disable();
@@ -249,6 +258,11 @@ export class FormRequestComponent implements OnInit {
       //Add sourceEditing to the toolbar:
       if(!this.sharedProp.mainSettings.CKEditorConfig.toolbar.items.includes('sourceEditing')){ this.sharedProp.mainSettings.CKEditorConfig.toolbar.items.push('sourceEditing'); }
     }
+  }
+
+  //Check if the selected flow state will remove the physician approval:
+  get willRemoveApproval(): boolean {
+    return this.hasApproval && this.statesRemovingApproval.includes(this.form.get('flow_state')?.value);
   }
 
   //Preload requesting physician fields with the logged in Médico's own person and professional data:

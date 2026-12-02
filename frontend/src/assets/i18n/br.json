@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Por favor, aguarde, os detalhes da requisição ainda não foram carregados.",
       "STATUS_AND_ANNOTATIONS": "Status e anotações:",
       "WORKFLOW": "Fluxo de trabalho:",
+      "APPROVAL_REMOVAL_WARNING": "Aviso: se salvar a solicitação com este estado, a aprovação do médico será removida e ela precisará ser aprovada novamente.",
       "ANNOTATIONS": "Anotações",
       "FORM": {
         "TABS": {

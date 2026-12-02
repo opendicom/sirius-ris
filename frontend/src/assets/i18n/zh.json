@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "请稍候，请求详情尚未加载。",
       "STATUS_AND_ANNOTATIONS": "状态和注释:",
       "WORKFLOW": "工作流程:",
+      "APPROVAL_REMOVAL_WARNING": "警告：若以此状态保存申请，医师的批准将被删除，需重新批准。",
       "ANNOTATIONS": "注释",
       "FORM": {
         "TABS": {

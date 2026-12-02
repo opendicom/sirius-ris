@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Veuillez patienter, les détails de la demande ne sont pas encore chargés.",
       "STATUS_AND_ANNOTATIONS": "Statut et annotations :",
       "WORKFLOW": "Flux de travail :",
+      "APPROVAL_REMOVAL_WARNING": "Avertissement : si vous enregistrez la demande avec ce statut, l'approbation du médecin sera supprimée et elle devra être approuvée à nouveau.",
       "ANNOTATIONS": "Annotations",
       "FORM": {
         "TABS": {
