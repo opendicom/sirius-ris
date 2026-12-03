@@ -22,6 +22,11 @@
     "check_empty_token": "Ein Authentifizierungstoken ist erforderlich.",
     "check_invalid_token": "Das Token ist ungültig."
   },
+  "api_key": {
+    "disabled": "Öffentliche Routen sind auf diesem Server nicht aktiviert.",
+    "invalid": "Der API-Schlüssel ist ungültig.",
+    "board_not_found": "Das angegebene Wartezimmer existiert nicht oder ist nicht aktiv."
+  },
   "file_upload": {
     "error_size": "Fehler beim Hochladen: Die Dateigröße überschreitet das erlaubte Limit.",
     "error_uncontrolled": "Interner Serverfehler."

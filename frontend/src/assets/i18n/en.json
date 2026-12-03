@@ -1338,6 +1338,17 @@
       }
     }
   },
+  "API-KEY": {
+    "BOARD": {
+      "PATIENT": "Patient",
+      "ROOM_PLACE": "Room / place",
+      "TIME": "Time",
+      "NO_PATIENTS": "No patients have been called yet.",
+      "INVALID_KEY": "The access link is not valid.",
+      "NOT_FOUND": "The waiting room does not exist or is not active.",
+      "OFFLINE": "No connection to the server. Retrying…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "Boards list",

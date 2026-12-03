@@ -1338,6 +1338,17 @@
       }
     }
   },
+  "API-KEY": {
+    "BOARD": {
+      "PATIENT": "Patient",
+      "ROOM_PLACE": "Raum / Ort",
+      "TIME": "Uhrzeit",
+      "NO_PATIENTS": "Es wurden noch keine Patienten aufgerufen.",
+      "INVALID_KEY": "Der Zugangslink ist ungültig.",
+      "NOT_FOUND": "Das Wartezimmer existiert nicht oder ist nicht aktiv.",
+      "OFFLINE": "Keine Verbindung zum Server. Neuer Versuch…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "Liste der Anzeigetafeln",

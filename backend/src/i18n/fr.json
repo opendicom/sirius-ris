@@ -22,6 +22,11 @@
     "check_empty_token": "Un jeton d'authentification est requis.",
     "check_invalid_token": "Le jeton n'est pas valide."
   },
+  "api_key": {
+    "disabled": "Les routes publiques ne sont pas activées sur ce serveur.",
+    "invalid": "La clé API n'est pas valide.",
+    "board_not_found": "La salle d'attente indiquée n'existe pas ou n'est pas active."
+  },
   "file_upload": {
     "error_size": "Erreur lors du téléversement : La taille du fichier dépasse la limite autorisée.",
     "error_uncontrolled": "Erreur interne du serveur."

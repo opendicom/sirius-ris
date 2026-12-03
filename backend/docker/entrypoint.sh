@@ -60,6 +60,9 @@ export SIRIUS_BACKEND_DELETE_CODE=${SIRIUS_BACKEND_DELETE_CODE:-'delete_code'}
 # SIRIUS BACKEND RABC EXCLUDE CODE:
 export SIRIUS_BACKEND_RABC_EXCLUDE_CODE=${SIRIUS_BACKEND_RABC_EXCLUDE_CODE:-'exclude_code'}
 
+# SIRIUS BACKEND PUBLIC API KEY (empty = public routes disabled):
+export SIRIUS_BACKEND_API_KEY=${SIRIUS_BACKEND_API_KEY:-''}
+
 # SIRIUS BACKEND ACCESS CONTROL LIMITS:
 # Maximum number (AC_NUMBER_OF_ATTEMPTS) of requests that a client IP can make in AC_TIME_WINDOW time.
 # If a client IP exceeds this condition it will be penalized for AC_PENALTY_TIME time.

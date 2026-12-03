@@ -1,0 +1,90 @@
+.board-screen {
+  --board-accent: #4fc3f7;   /* Highlight color */
+  padding: 32px 48px;
+  box-sizing: border-box;
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.board-header h1 {
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  margin: 0;
+}
+
+.board-header mat-icon {
+  font-size: 3rem;
+  width: 3rem;
+  height: 3rem;
+}
+
+.board-offline {
+  margin-left: auto;
+  font-size: 1.25rem;
+  opacity: 0.7;
+}
+
+.board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 12rem;   /* Patient | Room / place | Time (fixed width keeps the header aligned) */
+  align-items: center;
+  gap: 24px;
+  padding: 20px 40px;
+  border-radius: 12px;
+  border-left: 8px solid transparent;
+  background: rgba(127, 127, 127, 0.12);
+  font-size: clamp(1.25rem, 3.2vw, 4rem);
+  line-height: 1.4;
+}
+
+.board-row-head {
+  padding-top: 0;
+  padding-bottom: 0;
+  background: none;
+  font-size: 1.5rem;
+  opacity: 0.7;
+}
+
+/* Last call */
+.board-row-latest {
+  border-left-color: var(--board-accent);
+  background: rgba(127, 127, 127, 0.25);
+  font-weight: bold;
+}
+
+.board-room-col {
+  text-align: center;
+}
+
+.board-room {
+  display: inline-block;
+  padding: 0 0.6em;
+  border-radius: 999px;
+  background: var(--board-accent);
+  color: #111;
+  font-weight: bold;
+}
+
+.board-time {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.board-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  font-size: 2rem;
+  text-align: center;
+}
