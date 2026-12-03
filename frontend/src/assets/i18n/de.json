@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Bitte warten, die Anforderungsdetails sind noch nicht geladen.",
       "STATUS_AND_ANNOTATIONS": "Status und Anmerkungen:",
       "WORKFLOW": "Arbeitsablauf:",
+      "APPROVAL_REMOVAL_WARNING": "Warnung: Wenn Sie die Anfrage mit diesem Status speichern, wird die Genehmigung des Arztes entfernt und sie muss erneut genehmigt werden.",
       "ANNOTATIONS": "Anmerkungen",
       "FORM": {
         "TABS": {
@@ -326,7 +327,8 @@
       "XLSX_SHEET_NAME": "anforderungen",
       "TOOLTIPS": {
         "DETAILS": "Anforderungsdetails",
-        "CREATE_APPOINTMENT": "Termin aus Anforderung erstellen"
+        "CREATE_APPOINTMENT": "Termin aus Anforderung erstellen",
+        "APPROVED_BY": "Genehmigt von:"
       },
       "TABLE": {
         "FLOW_STATE": "Anforderungsablauf",
@@ -890,6 +892,7 @@
       "PHYSICIAN_FULL_NAME": "Vollständiger Name:",
       "PHYSICIAN_BOX_NUMBER": "Postfachnummer:",
       "PHYSICIAN_CONTACT": "Kontakt:",
+      "PHYSICIAN_APPROVAL": "Genehmigt von:",
       "CLOSE": "SCHLIESSEN"
     },
     "EVENT_DETAILS": {
@@ -2240,7 +2243,8 @@
     "AR04": "Im medizinischen Bereich gehalten",
     "AR05": "Terminentwurf erstellt",
     "AR06": "Termin erstellt",
-    "AR07": "Storniert"
+    "AR07": "Storniert",
+    "AR08": "Genehmigt"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "Empfang",

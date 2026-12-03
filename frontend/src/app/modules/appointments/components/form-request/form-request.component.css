@@ -71,6 +71,10 @@
   border-radius: 3px;
 }
 
+.approval-warning {
+  margin: 5px 0 0 0;
+}
+
 .disclaimer-wrap mat-icon {
   vertical-align: middle;
 }

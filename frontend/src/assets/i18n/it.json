@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Attendere, i dettagli della richiesta non sono ancora stati caricati.",
       "STATUS_AND_ANNOTATIONS": "Stato e annotazioni:",
       "WORKFLOW": "Flusso di lavoro:",
+      "APPROVAL_REMOVAL_WARNING": "Attenzione: se salva la richiesta con questo stato, l'approvazione del medico verrà rimossa e dovrà essere approvata di nuovo.",
       "ANNOTATIONS": "Annotazioni",
       "FORM": {
         "TABS": {
@@ -326,7 +327,8 @@
       "XLSX_SHEET_NAME": "richieste",
       "TOOLTIPS": {
         "DETAILS": "Dettagli della richiesta",
-        "CREATE_APPOINTMENT": "Crea appuntamento dalla richiesta"
+        "CREATE_APPOINTMENT": "Crea appuntamento dalla richiesta",
+        "APPROVED_BY": "Approvata da:"
       },
       "TABLE": {
         "FLOW_STATE": "Flusso della richiesta",
@@ -890,6 +892,7 @@
       "PHYSICIAN_FULL_NAME": "Nome completo:",
       "PHYSICIAN_BOX_NUMBER": "N. iscrizione albo:",
       "PHYSICIAN_CONTACT": "Contatto:",
+      "PHYSICIAN_APPROVAL": "Approvata da:",
       "CLOSE": "CHIUDI"
     },
     "EVENT_DETAILS": {
@@ -2240,7 +2243,8 @@
     "AR04": "Trattenuto in area medica",
     "AR05": "Appuntamento in corso creato",
     "AR06": "Appuntamento creato",
-    "AR07": "Annullato"
+    "AR07": "Annullato",
+    "AR08": "Approvata"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "Accettazione",

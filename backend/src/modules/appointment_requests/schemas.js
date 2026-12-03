@@ -67,6 +67,7 @@ const Schema = new mongoose.Schema({
     imaging:        { type: subSchemaImaging, required: true },
     referring:      { type: subSchemaReferring, required: true },
     flow_state:     { type: String },   // Not required, setted in the save handler.
+    physician_approval: { type: mongoose.ObjectId },    // Not required.
     urgency:        { type: Boolean, default: false },
     annotations:    { type: String },
     patient:        { type: subSchemaPatient, required: true },

@@ -243,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Please wait, request details are not yet loaded.",
       "STATUS_AND_ANNOTATIONS": "Status and annotations:",
       "WORKFLOW": "Workflow:",
+      "APPROVAL_REMOVAL_WARNING": "Warning: if you save the request with this status, the physician's approval will be removed and it will have to be approved again.",
       "ANNOTATIONS": "Annotations",
       "FORM": {
         "TABS": {
@@ -326,7 +327,8 @@
       "XLSX_SHEET_NAME": "requests",
       "TOOLTIPS": {
         "DETAILS": "Request details",
-        "CREATE_APPOINTMENT": "Create appointment from request"
+        "CREATE_APPOINTMENT": "Create appointment from request",
+        "APPROVED_BY": "Approved by:"
       },
       "TABLE": {
         "FLOW_STATE": "Request flow",
@@ -890,6 +892,7 @@
       "PHYSICIAN_FULL_NAME": "Full name:",
       "PHYSICIAN_BOX_NUMBER": "Box number:",
       "PHYSICIAN_CONTACT": "Contact:",
+      "PHYSICIAN_APPROVAL": "Approved by:",
       "CLOSE": "CLOSE"
     },
     "EVENT_DETAILS": {
@@ -2240,7 +2243,8 @@
     "AR04": "Held in medical area",
     "AR05": "Appointment draft created",
     "AR06": "Appointment created",
-    "AR07": "Canceled"
+    "AR07": "Canceled",
+    "AR08": "Approved"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "Reception",

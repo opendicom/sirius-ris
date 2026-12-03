@@ -70,6 +70,10 @@
             <div *ngFor="let currentFSKey of ['AR01', 'AR02', 'AR03', 'AR04', 'AR05', 'AR06', 'AR07']">
               <mat-option value="{{ currentFSKey }}">{{ ('APPOINTMENTS_REQUESTS_FLOW_STATES.' + currentFSKey) | i18n }}</mat-option>
             </div>
+            <!-- AR08: Only listed for roles allowed to approve -->
+            <div *ngIf="canApproveRequests">
+              <mat-option value="AR08">{{ 'APPOINTMENTS_REQUESTS_FLOW_STATES.AR08' | i18n }}</mat-option>
+            </div>
           </ng-container>
           <ng-container *ngIf="sharedProp.element !== 'appointments' && sharedProp.element !== 'appointment_requests'">
             <div *ngFor="let currentFS of flow_states[sharedProp.element] | keyvalue">

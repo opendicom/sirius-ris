@@ -20,11 +20,14 @@ export const objectKeys = {
   userConcessionsKeys               : ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','16','17','20','21','22','23','24', '25', '26', '27', '28'],
   genderTypesKeys                   : ['1','2','3'],
   appointmentsFlowStateKeys         : ['A01','A02'],
-  appointmentRequestsFlowStateKeys  : ['AR01','AR02','AR03','AR04','AR05','AR06','AR07'],
+  appointmentRequestsFlowStateKeys  : ['AR01','AR02','AR03','AR04','AR05','AR06','AR07','AR08'],
   performingFlowStateKeys           : ['P01','P02','P03','P04','P05','P06','P07','P08','P09','P10','P11'],
   cancellationReasonKeys            : ['1','2','3','4','5','6','7','8','9','10','11','12'],
   inpatientTypesKeys                : ['1','2','3']
 };
+
+// Set roles allowed to approve appointment requests (flow state AR08):
+export const appointmentRequestsApprovalRoles: number[] = [1, 2, 3, 4];
 
 // Country codes (ISO-3166):
 export const ISO_3166 = {

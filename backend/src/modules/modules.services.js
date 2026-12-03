@@ -1159,6 +1159,7 @@ async function checkReferences(_id, schemaName, ForeignKeys, res){
             affectedCollections.push('sessions');
             affectedCollections.push('appointments');
             affectedCollections.push('appointments_drafts');
+            affectedCollections.push('appointment_requests');
             affectedCollections.push('performing');
             affectedCollections.push('signatures');
             affectedCollections.push('check_in_boards');
@@ -1284,6 +1285,7 @@ async function checkReferences(_id, schemaName, ForeignKeys, res){
     let console_condition = {};
     let extra_condition = {};
     let medical_signatures_condition = {};
+    let approval_condition = {};
 
     //Execute queries into affected schemas (await foreach):
     await Promise.all(affectedCollections.map(async (value, key) => {
@@ -1403,6 +1405,15 @@ async function checkReferences(_id, schemaName, ForeignKeys, res){
 
             //Add medical signatures contition in OR condition:
             filter.$or.push(medical_signatures_condition);
+        }
+
+        //Check if contain approval property:
+        if(ForeignKeys.Approval){
+            //Set approval condition:
+            approval_condition[ForeignKeys.Approval] = new mongoose.Types.ObjectId(_id);
+
+            //Add approval contition in OR condition:
+            filter.$or.push(approval_condition);
         }
 
         //Execute current query:
@@ -5439,6 +5450,24 @@ async function setFlowState(_id, flow_sate, schemaName){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// GET FLOW STATE:
+// Returns the current flow state of an element
+//--------------------------------------------------------------------------------------------------------------------//
+async function getFlowState(_id, schemaName){
+    //Import current Schema:
+    const currentSchema = require('./' + schemaName + '/schemas');
+
+    //Check _id is valid ObjectId:
+    if(!regexObjectId.test(_id)){ return undefined; }
+
+    //Find the element:
+    const data = await currentSchema.Model.findById(_id, { flow_state: 1 }).lean();
+
+    return data ? data.flow_state : undefined;
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 // ADJUST SORT FORMAT (MONGOOSE STRICT MODE):
 //--------------------------------------------------------------------------------------------------------------------//
 async function adjustSortFormat(sort){
@@ -5497,6 +5526,7 @@ module.exports = {
     setSHA2Report,
     setBase64Files,
     setFlowState,
+    getFlowState,
     setPerformingFS,
     updateUserSettings
 };
