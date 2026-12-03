@@ -10,9 +10,6 @@ const mainServices  = require('../../main.services');                           
 const mainSettings  = mainServices.getFileSettings();                           // File settings (YAML)
 const currentLang   = require('../../main.languages')(mainSettings.language);   // Language Module
 
-//Allowed patient data formats shown in the public check-in board:
-const ApiKeyPatientData = ['full_name', 'document', 'masked_document'];
-
 //Define Schema:
 const Schema = new mongoose.Schema({
     fk_organization:        { type: mongoose.ObjectId, required: true },
@@ -29,7 +26,8 @@ const Schema = new mongoose.Schema({
     //API Key (Public check-in board):
     api_key_enabled:        { type: Boolean, default: false },
     api_key:                { type: String },
-    api_key_patient_data:   { type: String, enum: ApiKeyPatientData, default: 'full_name' }
+    api_key_display_name:       { type: String, default: "none" },   // Name format key (formats: api_key/display)
+    api_key_display_document:   { type: String, default: "masked" }    // Document format key (formats: api_key/display)
 },
 { timestamps: true },
 { versionKey: false });
@@ -124,15 +122,21 @@ const Validator = [
         .withMessage(currentLang.ris.schema_validator.isBoolean + ' | "api_key_enabled" (true or false).')
         .toBoolean(),
 
-    body('api_key_patient_data')
+    body('api_key_display_name')
         .optional()
         .trim()
-        .isIn(ApiKeyPatientData)
-        .withMessage(currentLang.ris.schema_validator.isIn + ' | "api_key_patient_data" (' + ApiKeyPatientData.join(', ') + ').'),
+        .isString()
+        .withMessage(currentLang.ris.schema_validator.isString + ' | "api_key_display_name".'),
+
+    body('api_key_display_document')
+        .optional()
+        .trim()
+        .isString()
+        .withMessage(currentLang.ris.schema_validator.isString + ' | "api_key_display_document".'),
 ];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
 //Export Shcema, Model and Validation Rules:
-module.exports = { Schema, Model, Validator, ForeignKeys, AllowedUnsetValues, BackendOnlyKeys, ApiKeyPatientData };
+module.exports = { Schema, Model, Validator, ForeignKeys, AllowedUnsetValues, BackendOnlyKeys};
 //--------------------------------------------------------------------------------------------------------------------//
