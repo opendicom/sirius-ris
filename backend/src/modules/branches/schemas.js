@@ -10,6 +10,9 @@ const mainServices  = require('../../main.services');                           
 const mainSettings  = mainServices.getFileSettings();                           // File settings (YAML)
 const currentLang   = require('../../main.languages')(mainSettings.language);   // Language Module
 
+//Allowed patient data formats shown in the public check-in board:
+const ApiKeyPatientData = ['full_name', 'document', 'masked_document'];
+
 //Define Schema:
 const Schema = new mongoose.Schema({
     fk_organization:        { type: mongoose.ObjectId, required: true },
@@ -21,7 +24,12 @@ const Schema = new mongoose.Schema({
     suffix:                 { type: String },
     status:                 { type: Boolean, required: true, default: false },
     base64_logo:            { type: String }, //This parameter is created in backend server (not validate).
-    appointment_footer:     { type: String }
+    appointment_footer:     { type: String },
+
+    //API Key (Public check-in board):
+    api_key_enabled:        { type: Boolean, default: false },
+    api_key:                { type: String },
+    api_key_patient_data:   { type: String, enum: ApiKeyPatientData, default: 'full_name' }
 },
 { timestamps: true },
 { versionKey: false });
@@ -41,6 +49,9 @@ const ForeignKeys = {
 
 //Register allowed unset values:
 const AllowedUnsetValues = ['OID', 'structure_id', 'suffix', 'base64_logo', 'appointment_footer'];
+
+//Register parameters that cannot be set by the client:
+const BackendOnlyKeys = ['api_key'];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
@@ -105,10 +116,23 @@ const Validator = [
             return length >= 3 && length <= 3000;
         })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "appointment_footer" (min: 3, max: 3000 [chars]).'),
+
+    body('api_key_enabled')
+        .optional()
+        .trim()
+        .isBoolean()
+        .withMessage(currentLang.ris.schema_validator.isBoolean + ' | "api_key_enabled" (true or false).')
+        .toBoolean(),
+
+    body('api_key_patient_data')
+        .optional()
+        .trim()
+        .isIn(ApiKeyPatientData)
+        .withMessage(currentLang.ris.schema_validator.isIn + ' | "api_key_patient_data" (' + ApiKeyPatientData.join(', ') + ').'),
 ];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
 //Export Shcema, Model and Validation Rules:
-module.exports = { Schema, Model, Validator, ForeignKeys, AllowedUnsetValues };
+module.exports = { Schema, Model, Validator, ForeignKeys, AllowedUnsetValues, BackendOnlyKeys, ApiKeyPatientData };
 //--------------------------------------------------------------------------------------------------------------------//

@@ -526,6 +526,21 @@ async function batchDelete(req, res, currentSchema){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// REMOVE API KEYS:
+// The branch "api_key" must never travel inside other modules.
+//--------------------------------------------------------------------------------------------------------------------//
+function removeApiKeys(value){
+    if(Array.isArray(value)){
+        value.forEach(item => removeApiKeys(item));
+    } else if(value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype){
+        delete value.api_key;
+        Object.keys(value).forEach(key => removeApiKeys(value[key]));
+    }
+    return value;
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 // FIND AGGREGATION:
 //--------------------------------------------------------------------------------------------------------------------//
 async function findAggregation(req, res, currentSchema, stats = false){
@@ -572,6 +587,12 @@ async function findAggregation(req, res, currentSchema, stats = false){
             await currentSchema.Model.aggregate(aggregate)
             .exec()
             .then((data) => {
+                //Hide branches api key (Only the superuser can read it, explicitly requested, in the branches find):
+                const keepApiKey = currentSchema.Model.modelName === 'branches'
+                    && req.decoded && req.decoded.session && req.decoded.session.role === 1
+                    && req.query.proj && req.query.proj.api_key !== undefined;
+                if(!keepApiKey){ removeApiKeys(data); }
+
                 //Check if it is a stats query:
                 if(stats === true){
                     //Send successfully stats response:

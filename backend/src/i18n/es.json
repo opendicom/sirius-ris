@@ -25,7 +25,8 @@
   "api_key": {
     "disabled": "Las rutas públicas no están habilitadas en este servidor.",
     "invalid": "La API key no es válida.",
-    "board_not_found": "La sala de espera indicada no existe o no está activa."
+    "board_not_found": "La sala de espera indicada no existe o no está activa.",
+    "not_enabled": "La API key no está habilitada en la sucursal."
   },
   "file_upload": {
     "error_size": "Error al subir archivo: El tamaño del archivo excede el límite permitido.",
@@ -128,6 +129,7 @@
       "isDecimal": "El parámetro ingresado debe ser decimal.",
       "isLength": "El parámetro ingresado es demasiado corto o demasiado largo.",
       "isBoolean": "El parámetro ingresado no es de tipo booleano.",
+      "isIn": "El parámetro ingresado no es un valor permitido.",
       "isMongoId": "El parámetro ingresado no es un ID MongoDB válido.",
       "isEmail": "El parámetro ingresado no es una dirección de correo electrónico válida.",
       "isArray": "El parámetro ingresado debe ser un array.",

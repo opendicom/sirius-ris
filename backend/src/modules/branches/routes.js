@@ -26,7 +26,8 @@ const branches = require('./schemas');
 
 //Get keys from current schema:
 const allSchemaKeys     = mainServices.getSchemaKeys(branches);            //All.
-const allowedSchemaKeys = mainServices.getSchemaKeys(branches, true);      //No parameters that cannot be modified.
+const allowedSchemaKeys = mainServices.getSchemaKeys(branches, true)       //No parameters that cannot be modified.
+    .filter(key => !branches.BackendOnlyKeys.includes(key));                //No parameters generated(api_key).
 
 //Set storage parameters (file_max_size: 10 MB):
 const upload = multer({

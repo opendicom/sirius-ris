@@ -25,7 +25,8 @@
   "api_key": {
     "disabled": "Public routes are not enabled on this server.",
     "invalid": "The API key is not valid.",
-    "board_not_found": "The specified waiting room does not exist or is not active."
+    "board_not_found": "The specified waiting room does not exist or is not active.",
+    "not_enabled": "The API key is not enabled in the branch."
   },
   "file_upload": {
     "error_size": "Error uploading file: The file size exceeds the allowed limit.",
@@ -128,6 +129,7 @@
       "isDecimal": "The entered parameter must be decimal.",
       "isLength": "The entered parameter is too short or too long.",
       "isBoolean": "The entered parameter is not of boolean type.",
+      "isIn": "The entered parameter is not an allowed value.",
       "isMongoId": "The entered parameter is not a valid MongoDB ID.",
       "isEmail": "The entered parameter is not a valid email address.",
       "isArray": "The entered parameter must be an array.",
