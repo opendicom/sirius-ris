@@ -1339,6 +1339,21 @@
     }
   },
   "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "Enable API key (public waiting room screen)",
+      "KEY": "API key",
+      "REGENERATE": "Regenerate API key",
+      "REGENERATE_CONFIRM": "When the API key is regenerated, the screens using the current key will stop working. Do you want to continue?",
+      "REGENERATED": "The API key was regenerated.",
+      "COPY": "Copy API key",
+      "COPIED": "API key copied to the clipboard.",
+      "PATIENT_DATA": "Patient data on screen"
+    },
+    "PATIENT_DATA_OPTIONS": {
+      "full_name": "Full name",
+      "document": "ID number",
+      "masked_document": "Masked ID number (*.***.XXX-X)"
+    },
     "BOARD": {
       "PATIENT": "Patient",
       "ROOM_PLACE": "Room / place",

@@ -1339,6 +1339,21 @@
     }
   },
   "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "APIキーを有効にする（待合室の公開画面）",
+      "KEY": "APIキー",
+      "REGENERATE": "APIキーを再生成",
+      "REGENERATE_CONFIRM": "APIキーを再生成すると、現在のキーを使用している画面は動作しなくなります。続行しますか？",
+      "REGENERATED": "APIキーを再生成しました。",
+      "COPY": "APIキーをコピー",
+      "COPIED": "APIキーをクリップボードにコピーしました。",
+      "PATIENT_DATA": "画面に表示する患者情報"
+    },
+    "PATIENT_DATA_OPTIONS": {
+      "full_name": "氏名",
+      "document": "身分証明書番号",
+      "masked_document": "身分証明書番号（マスク）(*.***.XXX-X)"
+    },
     "BOARD": {
       "PATIENT": "患者",
       "ROOM_PLACE": "部屋 / 場所",

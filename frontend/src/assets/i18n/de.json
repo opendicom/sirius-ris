@@ -1339,6 +1339,21 @@
     }
   },
   "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "API-Schlüssel aktivieren (öffentlicher Wartezimmer-Bildschirm)",
+      "KEY": "API-Schlüssel",
+      "REGENERATE": "API-Schlüssel neu generieren",
+      "REGENERATE_CONFIRM": "Wenn der API-Schlüssel neu generiert wird, funktionieren die Bildschirme mit dem aktuellen Schlüssel nicht mehr. Möchten Sie fortfahren?",
+      "REGENERATED": "Der API-Schlüssel wurde neu generiert.",
+      "COPY": "API-Schlüssel kopieren",
+      "COPIED": "API-Schlüssel in die Zwischenablage kopiert.",
+      "PATIENT_DATA": "Patientendaten auf dem Bildschirm"
+    },
+    "PATIENT_DATA_OPTIONS": {
+      "full_name": "Vollständiger Name",
+      "document": "Ausweisnummer",
+      "masked_document": "Maskierte Ausweisnummer (*.***.XXX-X)"
+    },
     "BOARD": {
       "PATIENT": "Patient",
       "ROOM_PLACE": "Raum / Ort",

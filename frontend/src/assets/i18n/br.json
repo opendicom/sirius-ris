@@ -1339,6 +1339,21 @@
     }
   },
   "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "Habilitar API key (tela pública da sala de espera)",
+      "KEY": "API key",
+      "REGENERATE": "Regenerar API key",
+      "REGENERATE_CONFIRM": "Ao regenerar a API key, as telas que usam a chave atual deixarão de funcionar. Deseja continuar?",
+      "REGENERATED": "A API key foi regenerada.",
+      "COPY": "Copiar API key",
+      "COPIED": "API key copiada para a área de transferência.",
+      "PATIENT_DATA": "Dados do paciente na tela"
+    },
+    "PATIENT_DATA_OPTIONS": {
+      "full_name": "Nome completo",
+      "document": "Documento",
+      "masked_document": "Documento mascarado (*.***.XXX-X)"
+    },
     "BOARD": {
       "PATIENT": "Paciente",
       "ROOM_PLACE": "Sala / local",

@@ -1339,6 +1339,21 @@
     }
   },
   "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "启用API密钥（候诊室公共屏幕）",
+      "KEY": "API密钥",
+      "REGENERATE": "重新生成API密钥",
+      "REGENERATE_CONFIRM": "重新生成API密钥后，使用当前密钥的屏幕将停止工作。是否继续？",
+      "REGENERATED": "API密钥已重新生成。",
+      "COPY": "复制API密钥",
+      "COPIED": "API密钥已复制到剪贴板。",
+      "PATIENT_DATA": "屏幕上显示的患者数据"
+    },
+    "PATIENT_DATA_OPTIONS": {
+      "full_name": "全名",
+      "document": "证件号码",
+      "masked_document": "证件号码（隐藏）(*.***.XXX-X)"
+    },
     "BOARD": {
       "PATIENT": "患者",
       "ROOM_PLACE": "房间 / 位置",
