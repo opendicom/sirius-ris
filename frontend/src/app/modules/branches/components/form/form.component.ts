@@ -7,7 +7,11 @@ import { Router, ActivatedRoute } from '@angular/router';                       
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';                    // Reactive form handling tools
 import { SharedPropertiesService } from '@shared/services/shared-properties.service';   // Shared Properties
 import { SharedFunctionsService } from '@shared/services/shared-functions.service';     // Shared Functions
-import { ISO_3166 } from '@env/environment';                                            // Enviroment
+import { ISO_3166, apiKeyPatientData, apiKeyPatientDataDefault } from '@env/environment'; // Enviroment
+import { Clipboard } from '@angular/cdk/clipboard';                                     // Clipboard (Copy API key)
+import { ApiClientService } from '@shared/services/api-client.service';                 // API Client Service
+import { MatDialog } from '@angular/material/dialog';                                   // Material Dialog
+import { RegenerateApiKeyComponent } from '@modules/branches/components/regenerate-api-key/regenerate-api-key.component'; // Regenerate API key dialog
 import * as customBuildEditor from '@assets/plugins/customBuildCKE/ckeditor';           // CKEditor
 import { I18nService } from '@shared/services/i18n.service';                            // I18n Service
 //--------------------------------------------------------------------------------------------------------------------//
@@ -29,6 +33,10 @@ export class FormComponent implements OnInit {
 
   //PDF reports logo preview (data URI from FileReader or DB):
   public previewLogo : string | null = null;
+
+  //API key. The key is never part of the form values:
+  public apiKey : string = '';
+  public apiKeyPatientDataOptions : Array<string> = Object.keys(apiKeyPatientData);
 
   //Set references objects:
   public availableOrganizations: any;
@@ -59,7 +67,10 @@ export class FormComponent implements OnInit {
     private objRoute: ActivatedRoute,
     public sharedProp: SharedPropertiesService,
     private sharedFunctions: SharedFunctionsService,
-    private i18n: I18nService
+    private i18n: I18nService,
+    private clipboard: Clipboard,
+    private apiClient: ApiClientService,
+    private dialog: MatDialog
   ){
     //Pass Service Method:
     this.getKeys = this.sharedFunctions.getKeys;
@@ -89,7 +100,9 @@ export class FormComponent implements OnInit {
       structure_id        : [''],
       suffix              : [''],
       status              : ['true'],
-      appointment_footer  : [ '', [this.sharedFunctions.visibleLengthValidator(3, 3000)] ]
+      appointment_footer  : [ '', [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
+      api_key_enabled       : [false],
+      api_key_patient_data  : [apiKeyPatientDataDefault]  //Visible option.
     });
   }
 
@@ -119,7 +132,11 @@ export class FormComponent implements OnInit {
           'proj[suffix]': 1,
           'proj[status]': 1,
           'proj[base64_logo]': 1,
-          'proj[appointment_footer]': 1
+          'proj[appointment_footer]': 1,
+          'proj[api_key_enabled]': 1,
+          'proj[api_key]': 1,                 
+          'proj[api_key_display_name]': 1,
+          'proj[api_key_display_document]': 1
         };
 
         //Find element to update:
@@ -141,8 +158,13 @@ export class FormComponent implements OnInit {
               structure_id        : res.data[0].structure_id,
               suffix              : res.data[0].suffix,
               status              : [ `${res.data[0].status}` ], //Use back tip notation to convert string
-              appointment_footer  : [ res.data[0].appointment_footer, [this.sharedFunctions.visibleLengthValidator(3, 3000)] ]
+              appointment_footer  : [ res.data[0].appointment_footer, [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
+              api_key_enabled       : [ res.data[0].api_key_enabled === true ],
+              api_key_patient_data  : [ this.getPatientDataOption(res.data[0].api_key_display_name, res.data[0].api_key_display_document) ]
             });
+
+            //Set API key (Read only):
+            this.apiKey = res.data[0].api_key || '';
 
             //Set base64_logo:
             if(res.data[0].base64_logo !== null && res.data[0].base64_logo !== undefined && res.data[0].base64_logo !== ''){
@@ -188,6 +210,17 @@ export class FormComponent implements OnInit {
       //Remove visible matAutocomplete text (Blocked attribute by the backend):
       delete this.form.value.fk_organization_input;
 
+      //Patient data option -> display fields:
+      if(this.form.value.api_key_enabled === true){
+        const patientData = apiKeyPatientData[this.form.value.api_key_patient_data] || apiKeyPatientData[apiKeyPatientDataDefault];
+        this.form.value.api_key_display_name = patientData.name;
+        this.form.value.api_key_display_document = patientData.document;
+      }
+      delete this.form.value.api_key_patient_data;
+
+      //API key: it is saved only when enabled:
+      if(this.form.value.api_key_enabled === true){ this.form.value.api_key = this.apiKey; }
+
       //Check if there is logo file selected (Multipart form):
       if(this.selectedFile !== null){
         //Set File Handler:
@@ -212,6 +245,57 @@ export class FormComponent implements OnInit {
       }
     }
   }
+
+  //--------------------------------------------------------------------------------------------------------------------//
+  // API KEY - PATIENT DATA OPTION:
+  // Convert the two display fields of the branch to the single option shown in the form.
+  //--------------------------------------------------------------------------------------------------------------------//
+  private getPatientDataOption(displayName: string | undefined, displayDocument: string | undefined): string {
+    const found = Object.keys(apiKeyPatientData).find((option) => {
+      return apiKeyPatientData[option].name === (displayName || 'none') && apiKeyPatientData[option].document === (displayDocument || 'masked');
+    });
+    return found || apiKeyPatientDataDefault;
+  }
+  //--------------------------------------------------------------------------------------------------------------------//
+
+  //--------------------------------------------------------------------------------------------------------------------//
+  // API KEY - COPY & REGENERATE:
+  //--------------------------------------------------------------------------------------------------------------------//
+  onApiKeyToggle(enabled: boolean){
+    if(enabled && this.apiKey === ''){ this.requestNewApiKey(); }
+  }
+
+  copyApiKey(){
+    if(this.clipboard.copy(this.apiKey)){
+      this.sharedFunctions.sendMessage(this.i18n.instant('API-KEY.CONFIG.COPIED'), { duration: 2000 });
+    }
+  }
+
+  regenerateApiKey(){
+    //Confirm with a dialog (The screens using the current key stop working):
+    this.dialog.open(RegenerateApiKeyComponent).afterClosed().subscribe((confirmed: boolean) => {
+      if(confirmed === true){ this.requestNewApiKey(); }
+    });
+  }
+
+  private requestNewApiKey(){
+    //Request a new key.
+    const isRegeneration = this.apiKey !== '';
+    this.apiClient.sendRequest('POST', this.sharedProp.element + '/generateApiKey', {}).subscribe({
+      next: (res: any) => {
+        if(res.success === true && res.data && res.data.api_key){
+          this.apiKey = res.data.api_key;
+          if(isRegeneration){ this.sharedFunctions.sendMessage(this.i18n.instant('API-KEY.CONFIG.REGENERATED'), { duration: 2000 }); }
+        } else {
+          this.sharedFunctions.sendMessage(res.message);
+        }
+      },
+      error: (res: any) => {
+        this.sharedFunctions.sendMessage(res.error && res.error.message ? res.error.message : this.i18n.instant('SHARED.BACKEND_NO_RESPONSE_ERROR'));
+      }
+    });
+  }
+  //--------------------------------------------------------------------------------------------------------------------//
 
   onCancel(){
     //Redirect to the list:
