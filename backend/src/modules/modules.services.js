@@ -226,7 +226,7 @@ async function insert(req, res, currentSchema, referencedElements = false, succe
         }
 
         //Send DEBUG Message:
-        mainServices.sendConsoleMessage('DEBUG', '\ninsert [processed data]: ' + JSON.stringify(req.body));
+        mainServices.sendConsoleMessage('DEBUG', '\ninsert [processed data]: ' + JSON.stringify(req.body, redactApiKeyLog));
         
         //Check if secure insert:
         if(secureInsert){
@@ -353,7 +353,7 @@ async function update(req, res, currentSchema, referencedElements = false, callb
             }
 
             //Send DEBUG Message:
-            mainServices.sendConsoleMessage('DEBUG', '\nupdate [processed data]: ' + JSON.stringify({ _id: req.body }, updateObj));
+            mainServices.sendConsoleMessage('DEBUG', '\nupdate [processed data]: ' + JSON.stringify({ _id: req.body }, redactApiKeyLog));
 
             //Save data into DB:
             await currentSchema.Model.findOneAndUpdate({ _id: req.body._id }, updateObj, { new: true })
@@ -538,6 +538,13 @@ function removeApiKeys(value){
     }
     return value;
 }
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// REDACT API KEY LOG:
+// JSON.stringify replacer: the branch "api_key" must never be written to the logs.
+//--------------------------------------------------------------------------------------------------------------------//
+const redactApiKeyLog = (key, value) => key === 'api_key' ? '***' : value;
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//

@@ -17,6 +17,7 @@ const mainMiddlewares = require('../../main.middlewares');
 //Import Handlers:
 const findHandler   = require('./handlers/find');
 const saveHandler   = require('./handlers/save');
+const apiKeyHandler = require('./handlers/api_key');
 
 //Import Module Services:
 const moduleServices = require('../modules.services');
@@ -26,8 +27,7 @@ const branches = require('./schemas');
 
 //Get keys from current schema:
 const allSchemaKeys     = mainServices.getSchemaKeys(branches);            //All.
-const allowedSchemaKeys = mainServices.getSchemaKeys(branches, true)       //No parameters that cannot be modified.
-    .filter(key => !branches.BackendOnlyKeys.includes(key));                //No parameters generated(api_key).
+const allowedSchemaKeys = mainServices.getSchemaKeys(branches, true);      //No parameters that cannot be modified.
 
 //Set storage parameters (file_max_size: 10 MB):
 const upload = multer({
@@ -94,6 +94,18 @@ router.post(
     (req, res) => { 
         //Send to handler:
         saveHandler(req, res, branches, 'update');
+    }
+);
+
+//GENERATE API KEY. It is not saved: the form sends it when saving:
+router.post(
+    '/generateApiKey',
+    mainMiddlewares.checkJWT,
+    mainMiddlewares.checkDBConnection,
+    mainMiddlewares.roleAccessBasedControl,
+    (req, res) => {
+        //Send to handler:
+        apiKeyHandler.generate(req, res);
     }
 );
 
