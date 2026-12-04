@@ -19,18 +19,18 @@ const router = express.Router();
 //CHECK-IN BOARD (Waiting room screen data):
 router.get(
     '/check_in_boards/:api_key/:_id',
-    apiKeyMiddlewares.checkApiKey,
     mainMiddlewares.checkDBConnection,
-    apiKeyMiddlewares.checkActiveBoard,
+    apiKeyMiddlewares.checkActiveBoard,     
+    apiKeyMiddlewares.checkApiKey,
     checkInBoardHandler
 );
 
 //CHECK-IN BOARD EVENTS (Server-Sent Events: real-time updates for the screen):
 router.get(
     '/check_in_boards/:api_key/:_id/events',
-    apiKeyMiddlewares.checkApiKey,
     mainMiddlewares.checkDBConnection,
-    apiKeyMiddlewares.checkActiveBoard,
+    apiKeyMiddlewares.checkActiveBoard,     
+    apiKeyMiddlewares.checkApiKey,
     checkInBoardEventsHandler
 );
 

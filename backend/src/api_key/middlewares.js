@@ -10,7 +10,8 @@ const mainSettings  = mainServices.getFileSettings();                       // F
 const currentLang   = require('../main.languages')(mainSettings.language);  // Language Module
 
 //Import schemas:
-const boards = require('../modules/boards/schemas');
+const boards   = require('../modules/boards/schemas');
+const branches = require('../modules/branches/schemas');
 
 //Set ObjectId regex (24 hex chars):
 const regexObjectId = /^[0-9a-fA-F]{24}$/;
@@ -47,7 +48,8 @@ const checkApiKey = (req, res, next) => {
 
 //--------------------------------------------------------------------------------------------------------------------//
 // CHECK ACTIVE BOARD:
-// Validates that the board (:_id) exists and is active. Saves it in req.board for the next handler.
+// Validates that the board (:_id) exists and is active, and that its branch is active.
+// Saves both in req.board and req.branch (API key and display config) for the next middlewares/handlers.
 //--------------------------------------------------------------------------------------------------------------------//
 const checkActiveBoard = async (req, res, next) => {
     const { _id } = req.params;
@@ -59,14 +61,25 @@ const checkActiveBoard = async (req, res, next) => {
 
     try {
         //Find active board:
-        const board = await boards.Model.findOne({ _id: _id, status: true }, { name: 1, details: 1 }).lean();
+        const board = await boards.Model.findOne({ _id: _id, status: true }, { name: 1, details: 1, fk_branch: 1 }).lean();
 
         if(!board){
             return res.status(404).send({ success: false, message: currentLang.api_key.board_not_found });
         }
 
-        //Save board in request and continue:
-        req.board = board;
+        //Find active branch of the board (only API key and display config):
+        const branch = await branches.Model.findOne(
+            { _id: board.fk_branch, status: true },
+            { api_key_enabled: 1, api_key: 1, api_key_display_name: 1, api_key_display_document: 1 }
+        ).lean();
+
+        if(!branch){
+            return res.status(404).send({ success: false, message: currentLang.api_key.board_not_found });
+        }
+
+        //Save board and branch in request and continue:
+        req.board  = board;
+        req.branch = branch;
         next();
 
     } catch(err) {

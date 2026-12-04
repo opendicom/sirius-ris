@@ -26,7 +26,8 @@
     "disabled": "As rotas públicas não estão habilitadas neste servidor.",
     "invalid": "A chave de API não é válida.",
     "board_not_found": "A sala de espera indicada não existe ou não está ativa.",
-    "not_enabled": "A API key não está habilitada na filial."
+    "not_enabled": "A API key não está habilitada na filial.",
+    "display_empty": "É necessário mostrar pelo menos o nome ou o documento do paciente."
   },
   "file_upload": {
     "error_size": "Erro ao enviar arquivo: O tamanho excede o limite permitido.",

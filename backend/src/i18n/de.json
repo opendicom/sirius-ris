@@ -26,7 +26,8 @@
     "disabled": "Öffentliche Routen sind auf diesem Server nicht aktiviert.",
     "invalid": "Der API-Schlüssel ist ungültig.",
     "board_not_found": "Das angegebene Wartezimmer existiert nicht oder ist nicht aktiv.",
-    "not_enabled": "Der API-Schlüssel ist in der Filiale nicht aktiviert."
+    "not_enabled": "Der API-Schlüssel ist in der Filiale nicht aktiviert.",
+    "display_empty": "Es muss mindestens der Name oder das Dokument des Patienten angezeigt werden."
   },
   "file_upload": {
     "error_size": "Fehler beim Hochladen: Die Dateigröße überschreitet das erlaubte Limit.",

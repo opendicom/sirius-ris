@@ -26,7 +26,8 @@
     "disabled": "此服务器未启用公共路由。",
     "invalid": "API 密钥无效。",
     "board_not_found": "指定的候诊室不存在或未启用。",
-    "not_enabled": "该分支机构未启用API密钥。"
+    "not_enabled": "该分支机构未启用API密钥。",
+    "display_empty": "必须至少显示患者的姓名或证件号码。"
   },
   "file_upload": {
     "error_size": "文件上传错误：文件大小超过允许的限制。",

@@ -13,6 +13,9 @@ const currentLang   = require('../../main.languages')(mainSettings.language);   
 //Import schemas:
 const check_in_boards = require('../../modules/check_in_boards/schemas');
 
+//Import display service (which patient data is shown and how):
+const display = require('../display');
+
 module.exports = async (req, res) => {
     //Validate date (Optional, YYYY-MM-DD). Frontend sends its local date (Sirius stores local datetime as Z):
     let { date } = req.query;
@@ -22,8 +25,8 @@ module.exports = async (req, res) => {
     if(date === undefined){ date = moment().format('YYYY-MM-DD'); }
 
     try {
-        //Find check-in board entries of the day (req.board was validated by checkActiveBoard):
-        const data = await check_in_boards.Model.aggregate([
+        //Find check-in board entries of the day (req.board and req.branch were validated by checkActiveBoard):
+        const rows = await check_in_boards.Model.aggregate([
             { $match: {
                 fk_board: new mongoose.Types.ObjectId(req.board._id),
                 date: { $gte: new Date(date + 'T00:00:00.000Z'), $lte: new Date(date + 'T23:59:59.999Z') }
@@ -38,15 +41,30 @@ module.exports = async (req, res) => {
             //Last call first (an update moves the patient to the top):
             { $sort: { date: -1 } },
 
-            //Public projection (NO documents, NO ids):
+            //Internal projection (raw person data for the display service, NEVER sent as is):
             { $project: {
                 _id         : 0,
                 date        : 1,
                 room_place  : 1,
-                name_01     : '$person.name_01',
-                surname_01  : '$person.surname_01'
+                person      : {
+                    name_01     : '$person.name_01',
+                    name_02     : '$person.name_02',
+                    surname_01  : '$person.surname_01',
+                    surname_02  : '$person.surname_02',
+                    documents   : '$person.documents'
+                }
             }}
         ]);
+
+        //Display config of the branch ({ name: 'masked', document: 'none' }):
+        const config = display.configFromBranch(req.branch);
+
+        //Public response (whitelist: only date, room_place and the built display texts):
+        const data = rows.map(row => ({
+            date        : row.date,
+            room_place  : row.room_place,
+            display     : display.buildDisplay(row.person, config)
+        }));
 
         //Send response:
         res.status(200).send({ success: true, board: { name: req.board.name, details: req.board.details }, data: data });
