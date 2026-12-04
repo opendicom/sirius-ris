@@ -1347,7 +1347,21 @@
       "REGENERATED": "The API key was regenerated.",
       "COPY": "Copy API key",
       "COPIED": "API key copied to the clipboard.",
-      "PATIENT_DATA": "Patient data on screen"
+      "PATIENT_DATA": "Patient data on screen",
+      "DISPLAY_NAME": "Name",
+      "DISPLAY_DOCUMENT": "ID number"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "Do not show",
+      "first_name_surname": "First name and surname (Juan Pérez)",
+      "full_name": "Full name (Juan Carlos Pérez García)",
+      "surnames": "Surnames only (Pérez García)",
+      "masked": "Masked name (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "Masked (*.***.567-8)",
+      "none": "Do not show",
+      "full": "Full (12345678)"
     },
     "PATIENT_DATA_OPTIONS": {
       "full_name": "Full name",

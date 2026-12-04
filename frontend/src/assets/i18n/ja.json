@@ -1347,7 +1347,21 @@
       "REGENERATED": "APIキーを再生成しました。",
       "COPY": "APIキーをコピー",
       "COPIED": "APIキーをクリップボードにコピーしました。",
-      "PATIENT_DATA": "画面に表示する患者情報"
+      "PATIENT_DATA": "画面に表示する患者情報",
+      "DISPLAY_NAME": "氏名",
+      "DISPLAY_DOCUMENT": "身分証明書番号"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "表示しない",
+      "first_name_surname": "名と姓 (Juan Pérez)",
+      "full_name": "フルネーム (Juan Carlos Pérez García)",
+      "surnames": "姓のみ (Pérez García)",
+      "masked": "氏名（マスク） (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "マスク (*.***.567-8)",
+      "none": "表示しない",
+      "full": "すべて表示 (12345678)"
     },
     "PATIENT_DATA_OPTIONS": {
       "full_name": "氏名",

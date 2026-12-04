@@ -7,7 +7,7 @@ import { Router, ActivatedRoute } from '@angular/router';                       
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';                    // Reactive form handling tools
 import { SharedPropertiesService } from '@shared/services/shared-properties.service';   // Shared Properties
 import { SharedFunctionsService } from '@shared/services/shared-functions.service';     // Shared Functions
-import { ISO_3166 } from '@env/environment';                                            // Enviroment
+import { ISO_3166, objectKeys } from '@env/environment';                                // Enviroment
 import * as customBuildEditor from '@assets/plugins/customBuildCKE/ckeditor';           // CKEditor
 import { I18nService } from '@shared/services/i18n.service';                            // I18n Service
 //--------------------------------------------------------------------------------------------------------------------//
@@ -19,6 +19,10 @@ import { I18nService } from '@shared/services/i18n.service';                    
 })
 export class FormComponent implements OnInit {
   public country_codes    : any = ISO_3166;
+
+  //API key display options (keys must match backend api_key/display):
+  public displayNameKeys     : string[] = objectKeys.apiKeyDisplayNameKeys;
+  public displayDocumentKeys : string[] = objectKeys.apiKeyDisplayDocumentKeys;
 
   //Create CKEditor component and configure them:
   public appointmentFooterEditor = customBuildEditor;
@@ -89,7 +93,9 @@ export class FormComponent implements OnInit {
       structure_id        : [''],
       suffix              : [''],
       status              : ['true'],
-      appointment_footer  : [ '', [this.sharedFunctions.visibleLengthValidator(3, 3000)] ]
+      appointment_footer  : [ '', [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
+      api_key_display_name     : ['none'],
+      api_key_display_document : ['masked']
     });
   }
 
@@ -119,7 +125,9 @@ export class FormComponent implements OnInit {
           'proj[suffix]': 1,
           'proj[status]': 1,
           'proj[base64_logo]': 1,
-          'proj[appointment_footer]': 1
+          'proj[appointment_footer]': 1,
+          'proj[api_key_display_name]': 1,
+          'proj[api_key_display_document]': 1
         };
 
         //Find element to update:
@@ -141,7 +149,9 @@ export class FormComponent implements OnInit {
               structure_id        : res.data[0].structure_id,
               suffix              : res.data[0].suffix,
               status              : [ `${res.data[0].status}` ], //Use back tip notation to convert string
-              appointment_footer  : [ res.data[0].appointment_footer, [this.sharedFunctions.visibleLengthValidator(3, 3000)] ]
+              appointment_footer  : [ res.data[0].appointment_footer, [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
+              api_key_display_name     : [ res.data[0].api_key_display_name || 'none' ],
+              api_key_display_document : [ res.data[0].api_key_display_document || 'masked' ]
             });
 
             //Set base64_logo:

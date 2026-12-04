@@ -96,6 +96,27 @@
 
       <div class="clear"></div><br/><hr class="dashed" /><br/>
 
+      <h4>{{ 'API-KEY.CONFIG.PATIENT_DATA' | i18n }}:</h4>
+      <mat-form-field appearance="fill" class="large">
+        <mat-label>{{ 'API-KEY.CONFIG.DISPLAY_NAME' | i18n }}</mat-label>
+        <mat-select formControlName="api_key_display_name">
+          <div *ngFor="let currentKey of displayNameKeys">
+            <mat-option value="{{ currentKey }}">{{ ('API-KEY.DISPLAY_NAME_OPTIONS.' + currentKey) | i18n }}</mat-option>
+          </div>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="large">
+        <mat-label>{{ 'API-KEY.CONFIG.DISPLAY_DOCUMENT' | i18n }}</mat-label>
+        <mat-select formControlName="api_key_display_document">
+          <div *ngFor="let currentKey of displayDocumentKeys">
+            <mat-option value="{{ currentKey }}">{{ ('API-KEY.DISPLAY_DOCUMENT_OPTIONS.' + currentKey) | i18n }}</mat-option>
+          </div>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="clear"></div><br/><hr class="dashed" /><br/>
+
       <h4>{{ 'BRANCHES.FORM.STATUS_H4' | i18n }}</h4>
       <mat-radio-group color="primary" formControlName="status">
         <mat-radio-button value="true">{{ 'BRANCHES.FORM.STATUS_ACTIVE' | i18n }}</mat-radio-button>
