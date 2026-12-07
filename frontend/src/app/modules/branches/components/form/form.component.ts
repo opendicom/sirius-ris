@@ -7,7 +7,7 @@ import { Router, ActivatedRoute } from '@angular/router';                       
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';                    // Reactive form handling tools
 import { SharedPropertiesService } from '@shared/services/shared-properties.service';   // Shared Properties
 import { SharedFunctionsService } from '@shared/services/shared-functions.service';     // Shared Functions
-import { ISO_3166, apiKeyPatientData, apiKeyPatientDataDefault, objectKeys } from '@env/environment'; // Enviroment
+import { ISO_3166, objectKeys } from '@env/environment';                                // Enviroment
 import { Clipboard } from '@angular/cdk/clipboard';                                     // Clipboard (Copy API key)
 import { ApiClientService } from '@shared/services/api-client.service';                 // API Client Service
 import { MatDialog } from '@angular/material/dialog';                                   // Material Dialog
@@ -40,7 +40,6 @@ export class FormComponent implements OnInit {
 
   //API key. The key is never part of the form values:
   public apiKey : string = '';
-  public apiKeyPatientDataOptions : Array<string> = Object.keys(apiKeyPatientData);
 
   //Set references objects:
   public availableOrganizations: any;
@@ -216,16 +215,14 @@ export class FormComponent implements OnInit {
       //Remove visible matAutocomplete text (Blocked attribute by the backend):
       delete this.form.value.fk_organization_input;
 
-      //Patient data option -> display fields:
-      if(this.form.value.api_key_enabled === true){
-        const patientData = apiKeyPatientData[this.form.value.api_key_patient_data] || apiKeyPatientData[apiKeyPatientDataDefault];
-        this.form.value.api_key_display_name = patientData.name;
-        this.form.value.api_key_display_document = patientData.document;
-      }
-      delete this.form.value.api_key_patient_data;
-
       //API key: it is saved only when enabled:
       if(this.form.value.api_key_enabled === true){ this.form.value.api_key = this.apiKey; }
+
+      //Display fields only make sense with the API key enabled:
+      if(this.form.value.api_key_enabled !== true){
+        delete this.form.value.api_key_display_name;
+        delete this.form.value.api_key_display_document;
+      }
 
       //Check if there is logo file selected (Multipart form):
       if(this.selectedFile !== null){
@@ -252,17 +249,6 @@ export class FormComponent implements OnInit {
     }
   }
 
-  //--------------------------------------------------------------------------------------------------------------------//
-  // API KEY - PATIENT DATA OPTION:
-  // Convert the two display fields of the branch to the single option shown in the form.
-  //--------------------------------------------------------------------------------------------------------------------//
-  private getPatientDataOption(displayName: string | undefined, displayDocument: string | undefined): string {
-    const found = Object.keys(apiKeyPatientData).find((option) => {
-      return apiKeyPatientData[option].name === (displayName || 'none') && apiKeyPatientData[option].document === (displayDocument || 'masked');
-    });
-    return found || apiKeyPatientDataDefault;
-  }
-  //--------------------------------------------------------------------------------------------------------------------//
 
   //--------------------------------------------------------------------------------------------------------------------//
   // API KEY - COPY & REGENERATE:

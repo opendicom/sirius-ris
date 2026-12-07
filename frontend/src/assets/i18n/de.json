@@ -1363,11 +1363,6 @@
       "none": "Nicht anzeigen",
       "full": "Vollständig (12345678)"
     },
-    "PATIENT_DATA_OPTIONS": {
-      "full_name": "Vollständiger Name",
-      "document": "CI",
-      "masked_document": "Maskierte CI (*.***.XXX-X)"
-    },
     "BOARD": {
       "PATIENT": "Patient",
       "ROOM_PLACE": "Raum / Ort",

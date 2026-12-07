@@ -1363,11 +1363,6 @@
       "none": "表示しない",
       "full": "すべて表示 (12345678)"
     },
-    "PATIENT_DATA_OPTIONS": {
-      "full_name": "氏名",
-      "document": "CI",
-      "masked_document": "CI（マスク） (*.***.XXX-X)"
-    },
     "BOARD": {
       "PATIENT": "患者",
       "ROOM_PLACE": "部屋 / 場所",

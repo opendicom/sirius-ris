@@ -1363,11 +1363,6 @@
       "none": "不显示",
       "full": "完整 (12345678)"
     },
-    "PATIENT_DATA_OPTIONS": {
-      "full_name": "全名",
-      "document": "CI",
-      "masked_document": "CI（隐藏） (*.***.XXX-X)"
-    },
     "BOARD": {
       "PATIENT": "患者",
       "ROOM_PLACE": "房间 / 位置",
