@@ -26,7 +26,8 @@
     "disabled": "Les routes publiques ne sont pas activées sur ce serveur.",
     "invalid": "La clé API n'est pas valide.",
     "board_not_found": "La salle d'attente indiquée n'existe pas ou n'est pas active.",
-    "not_enabled": "La clé API n'est pas activée dans la succursale."
+    "not_enabled": "La clé API n'est pas activée dans la succursale.",
+    "display_empty": "Au moins le nom ou le document du patient doit être affiché."
   },
   "file_upload": {
     "error_size": "Erreur lors du téléversement : La taille du fichier dépasse la limite autorisée.",

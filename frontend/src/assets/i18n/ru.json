@@ -1347,12 +1347,21 @@
       "REGENERATED": "API-ключ был перегенерирован.",
       "COPY": "Копировать API-ключ",
       "COPIED": "API-ключ скопирован в буфер обмена.",
-      "PATIENT_DATA": "Данные пациента на экране"
+      "PATIENT_DATA": "Данные пациента на экране",
+      "DISPLAY_NAME": "Имя",
+      "DISPLAY_DOCUMENT": "Номер документа"
     },
-    "PATIENT_DATA_OPTIONS": {
-      "full_name": "Полное имя",
-      "document": "CI",
-      "masked_document": "CI (скрытый) (*.***.XXX-X)"
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "Не показывать",
+      "first_name_surname": "Имя и фамилия (Juan Pérez)",
+      "full_name": "Полное имя (Juan Carlos Pérez García)",
+      "surnames": "Только фамилии (Pérez García)",
+      "masked": "Скрытое имя (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "Скрытый (*.***.567-8)",
+      "none": "Не показывать",
+      "full": "Полностью (12345678)"
     },
     "BOARD": {
       "PATIENT": "Пациент",

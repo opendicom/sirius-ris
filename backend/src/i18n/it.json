@@ -26,7 +26,8 @@
     "disabled": "Le rotte pubbliche non sono abilitate su questo server.",
     "invalid": "La chiave API non è valida.",
     "board_not_found": "La sala d'attesa indicata non esiste o non è attiva.",
-    "not_enabled": "La chiave API non è abilitata nella filiale."
+    "not_enabled": "La chiave API non è abilitata nella filiale.",
+    "display_empty": "Deve essere mostrato almeno il nome o il documento del paziente."
   },
   "file_upload": {
     "error_size": "Errore nel caricamento del file: la dimensione supera il limite consentito.",

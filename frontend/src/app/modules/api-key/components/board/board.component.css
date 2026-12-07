@@ -88,3 +88,14 @@
   font-size: 2rem;
   text-align: center;
 }
+
+/* Patient cell: name on top, document below (smaller) */
+.board-patient {
+  display: flex;
+  flex-direction: column;
+}
+
+.board-document {
+  font-size: 0.6em;
+  opacity: 0.8;
+}

@@ -1347,12 +1347,21 @@
       "REGENERATED": "La API key fue regenerada.",
       "COPY": "Copiar API key",
       "COPIED": "API key copiada al portapapeles.",
-      "PATIENT_DATA": "Datos del paciente en pantalla"
+      "PATIENT_DATA": "Datos del paciente en pantalla",
+      "DISPLAY_NAME": "Nombre",
+      "DISPLAY_DOCUMENT": "Documento"
     },
-    "PATIENT_DATA_OPTIONS": {
-      "full_name": "Nombre completo",
-      "document": "CI",
-      "masked_document": "CI enmascarada (*.***.XXX-X)"
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "No mostrar",
+      "first_name_surname": "Nombre y apellido (Juan Pérez)",
+      "full_name": "Nombre completo (Juan Carlos Pérez García)",
+      "surnames": "Solo apellidos (Pérez García)",
+      "masked": "Nombre enmascarado (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "Enmascarado (*.***.567-8)",
+      "none": "No mostrar",
+      "full": "Completo (12345678)"
     },
     "BOARD": {
       "PATIENT": "Paciente",

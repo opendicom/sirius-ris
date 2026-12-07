@@ -26,7 +26,8 @@
     "disabled": "Las rutas públicas no están habilitadas en este servidor.",
     "invalid": "La API key no es válida.",
     "board_not_found": "La sala de espera indicada no existe o no está activa.",
-    "not_enabled": "La API key no está habilitada en la sucursal."
+    "not_enabled": "La API key no está habilitada en la sucursal.",
+    "display_empty": "Se debe mostrar al menos el nombre o el documento del paciente."
   },
   "file_upload": {
     "error_size": "Error al subir archivo: El tamaño del archivo excede el límite permitido.",

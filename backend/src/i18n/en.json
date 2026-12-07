@@ -26,7 +26,8 @@
     "disabled": "Public routes are not enabled on this server.",
     "invalid": "The API key is not valid.",
     "board_not_found": "The specified waiting room does not exist or is not active.",
-    "not_enabled": "The API key is not enabled in the branch."
+    "not_enabled": "The API key is not enabled in the branch.",
+    "display_empty": "At least the patient's name or document must be shown."
   },
   "file_upload": {
     "error_size": "Error uploading file: The file size exceeds the allowed limit.",
