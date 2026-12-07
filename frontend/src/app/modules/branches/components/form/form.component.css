@@ -68,3 +68,6 @@
     height: 20px !important;
     color: var(--opposite-color-01) !important;
 }
+.api-key-config {
+    margin-top: 16px;
+}

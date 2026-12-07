@@ -1365,8 +1365,8 @@
     },
     "PATIENT_DATA_OPTIONS": {
       "full_name": "Nome completo",
-      "document": "Documento",
-      "masked_document": "Documento mascarado (*.***.XXX-X)"
+      "document": "CI",
+      "masked_document": "CI mascarada (*.***.XXX-X)"
     },
     "BOARD": {
       "PATIENT": "Paciente",

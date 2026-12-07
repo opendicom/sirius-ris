@@ -25,10 +25,11 @@ const Schema = new mongoose.Schema({
     appointment_footer:         { type: String },
 
     //API Key (Public check-in board):
-    api_key_enabled:            { type: Boolean, default: false },
-    api_key:                    { type: String },
-    api_key_display_name:       { type: String, default: "none" },   // Name format key (formats: api_key/display)
-    api_key_display_document:   { type: String, default: "masked" }    // Document format key (formats: api_key/display)
+    api_key_enabled:        { type: Boolean, default: false },
+    api_key:                { type: String },
+    //Display fields: stored only while the api key is enable:
+    api_key_display_name:       { type: String },   // Name format key 
+    api_key_display_document:   { type: String }    // Document format key 
 },
 { timestamps: true },
 { versionKey: false });
@@ -48,9 +49,6 @@ const ForeignKeys = {
 
 //Register allowed unset values:
 const AllowedUnsetValues = ['OID', 'structure_id', 'suffix', 'base64_logo', 'appointment_footer'];
-
-//Register parameters that cannot be set by the client:
-const BackendOnlyKeys = ['api_key'];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
@@ -123,6 +121,12 @@ const Validator = [
         .withMessage(currentLang.ris.schema_validator.isBoolean + ' | "api_key_enabled" (true or false).')
         .toBoolean(),
 
+    body('api_key')
+        .optional()
+        .trim()
+        .matches(/^[0-9a-f]{64}$/)
+        .withMessage(currentLang.ris.schema_validator.isString + ' | "api_key" (64 hexadecimal characters).'),
+
     body('api_key_display_name')
         .optional()
         .trim()
@@ -141,5 +145,5 @@ const Validator = [
 
 //--------------------------------------------------------------------------------------------------------------------//
 //Export Shcema, Model and Validation Rules:
-module.exports = { Schema, Model, Validator, ForeignKeys, AllowedUnsetValues, BackendOnlyKeys};
+module.exports = { Schema, Model, Validator, ForeignKeys, AllowedUnsetValues };
 //--------------------------------------------------------------------------------------------------------------------//

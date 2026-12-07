@@ -123,6 +123,33 @@
         <mat-radio-button value="false">{{ 'BRANCHES.FORM.STATUS_INACTIVE' | i18n }}</mat-radio-button>
       </mat-radio-group>
 
+      <div class="clear"></div><br/><hr class="dashed" /><br/>
+
+      <!-- API key -->
+      <mat-slide-toggle color="primary" formControlName="api_key_enabled" (change)="onApiKeyToggle($event.checked)">{{ 'API-KEY.CONFIG.ENABLE' | i18n }}</mat-slide-toggle>
+
+      <div *ngIf="form.get('api_key_enabled')?.value === true" class="api-key-config">
+        <ng-container *ngIf="apiKey !== ''">
+          <mat-form-field appearance="fill" class="large">
+            <mat-label>{{ 'API-KEY.CONFIG.KEY' | i18n }}</mat-label>
+            <input matInput type="text" readonly [value]="apiKey" (focus)="$any($event.target).select()">
+            <button mat-icon-button matSuffix type="button" matTooltip="{{ 'API-KEY.CONFIG.COPY' | i18n }}" (click)="copyApiKey()">
+              <mat-icon>content_copy</mat-icon>
+            </button>
+            <button mat-icon-button matSuffix type="button" color="warn" matTooltip="{{ 'API-KEY.CONFIG.REGENERATE' | i18n }}" (click)="regenerateApiKey()">
+              <mat-icon>autorenew</mat-icon>
+            </button>
+          </mat-form-field>
+        </ng-container>
+
+        <mat-form-field appearance="fill" class="large">
+          <mat-label>{{ 'API-KEY.CONFIG.PATIENT_DATA' | i18n }}</mat-label>
+          <mat-select formControlName="api_key_patient_data">
+            <mat-option *ngFor="let currentOption of apiKeyPatientDataOptions" [value]="currentOption">{{ 'API-KEY.PATIENT_DATA_OPTIONS.' + currentOption | i18n }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
     </div> <!-- end fxLayout wrapper -->
 
   </div>

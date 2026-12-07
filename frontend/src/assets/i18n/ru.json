@@ -1365,8 +1365,8 @@
     },
     "PATIENT_DATA_OPTIONS": {
       "full_name": "Полное имя",
-      "document": "Номер документа",
-      "masked_document": "Скрытый номер документа (*.***.XXX-X)"
+      "document": "CI",
+      "masked_document": "CI (скрытый) (*.***.XXX-X)"
     },
     "BOARD": {
       "PATIENT": "Пациент",

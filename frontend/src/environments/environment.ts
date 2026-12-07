@@ -28,6 +28,14 @@ export const objectKeys = {
   apiKeyDisplayDocumentKeys         : ['masked','none','full']
 };
 
+// API key - Patient data shown on screen:
+export const apiKeyPatientData: { [option: string]: { name: string, document: string } } = {
+  full_name       : { name: 'full', document: 'none'   },
+  document        : { name: 'none', document: 'full'   },
+  masked_document : { name: 'none', document: 'masked' }
+};
+export const apiKeyPatientDataDefault: string = 'masked_document';
+
 // Set roles allowed to approve appointment requests (flow state AR08):
 export const appointmentRequestsApprovalRoles: number[] = [1, 2, 3, 4];
 

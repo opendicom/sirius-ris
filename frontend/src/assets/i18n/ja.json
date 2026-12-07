@@ -1365,8 +1365,8 @@
     },
     "PATIENT_DATA_OPTIONS": {
       "full_name": "氏名",
-      "document": "身分証明書番号",
-      "masked_document": "身分証明書番号（マスク）(*.***.XXX-X)"
+      "document": "CI",
+      "masked_document": "CI（マスク） (*.***.XXX-X)"
     },
     "BOARD": {
       "PATIENT": "患者",
