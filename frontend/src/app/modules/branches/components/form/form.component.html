@@ -53,6 +53,47 @@
         <input matInput icNumbersWD type="text" formControlName="suffix" placeholder="{{ 'BRANCHES.FORM.SUFFIX_PLACEHOLDER' | i18n }}">
       </mat-form-field>
 
+      <div class="clear"></div><br/><hr class="dashed" /><br/>
+
+      <!-- API key -->
+      <mat-slide-toggle color="primary" formControlName="api_key_enabled" (change)="onApiKeyToggle($event.checked)">{{ 'API-KEY.CONFIG.ENABLE' | i18n }}</mat-slide-toggle>
+
+      <div *ngIf="form.get('api_key_enabled')?.value === true" class="api-key-config">
+        <ng-container *ngIf="apiKey !== ''">
+          <mat-form-field appearance="fill" class="large">
+            <mat-label>{{ 'API-KEY.CONFIG.KEY' | i18n }}</mat-label>
+            <input matInput type="text" readonly [value]="apiKey" (focus)="$any($event.target).select()">
+            <button mat-icon-button matSuffix type="button" matTooltip="{{ 'API-KEY.CONFIG.COPY' | i18n }}" (click)="copyApiKey()">
+              <mat-icon>content_copy</mat-icon>
+            </button>
+            <button mat-icon-button matSuffix type="button" color="warn" matTooltip="{{ 'API-KEY.CONFIG.REGENERATE' | i18n }}" (click)="regenerateApiKey()">
+              <mat-icon>autorenew</mat-icon>
+            </button>
+          </mat-form-field>
+        </ng-container>
+
+        <div class="clear"></div><br/><hr class="dashed" /><br/>
+
+        <h4>{{ 'API-KEY.CONFIG.PATIENT_DATA' | i18n }} <span class="label-info">{{ 'API-KEY.CONFIG.BOARDS' | i18n }}</span>:</h4>
+        <mat-form-field appearance="fill" class="large">
+          <mat-label>{{ 'API-KEY.CONFIG.DISPLAY_NAME' | i18n }}</mat-label>
+          <mat-select formControlName="api_key_display_name">
+            <div *ngFor="let currentKey of displayNameKeys">
+              <mat-option value="{{ currentKey }}">{{ ('API-KEY.DISPLAY_NAME_OPTIONS.' + currentKey) | i18n }}</mat-option>
+            </div>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="large">
+          <mat-label>{{ 'API-KEY.CONFIG.DISPLAY_DOCUMENT' | i18n }}</mat-label>
+          <mat-select formControlName="api_key_display_document">
+            <div *ngFor="let currentKey of displayDocumentKeys">
+              <mat-option value="{{ currentKey }}">{{ ('API-KEY.DISPLAY_DOCUMENT_OPTIONS.' + currentKey) | i18n }}</mat-option>
+            </div>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
       <br/><br/>
     </div> <!-- end fxLayout wrapper -->
 
@@ -102,45 +143,6 @@
         <mat-radio-button value="true">{{ 'BRANCHES.FORM.STATUS_ACTIVE' | i18n }}</mat-radio-button>
         <mat-radio-button value="false">{{ 'BRANCHES.FORM.STATUS_INACTIVE' | i18n }}</mat-radio-button>
       </mat-radio-group>
-
-      <div class="clear"></div><br/><hr class="dashed" /><br/>
-
-      <!-- API key -->
-      <mat-slide-toggle color="primary" formControlName="api_key_enabled" (change)="onApiKeyToggle($event.checked)">{{ 'API-KEY.CONFIG.ENABLE' | i18n }}</mat-slide-toggle>
-
-      <div *ngIf="form.get('api_key_enabled')?.value === true" class="api-key-config">
-        <ng-container *ngIf="apiKey !== ''">
-          <mat-form-field appearance="fill" class="large">
-            <mat-label>{{ 'API-KEY.CONFIG.KEY' | i18n }}</mat-label>
-            <input matInput type="text" readonly [value]="apiKey" (focus)="$any($event.target).select()">
-            <button mat-icon-button matSuffix type="button" matTooltip="{{ 'API-KEY.CONFIG.COPY' | i18n }}" (click)="copyApiKey()">
-              <mat-icon>content_copy</mat-icon>
-            </button>
-            <button mat-icon-button matSuffix type="button" color="warn" matTooltip="{{ 'API-KEY.CONFIG.REGENERATE' | i18n }}" (click)="regenerateApiKey()">
-              <mat-icon>autorenew</mat-icon>
-            </button>
-          </mat-form-field>
-        </ng-container>
-
-        <h4>{{ 'API-KEY.CONFIG.PATIENT_DATA' | i18n }}:</h4>
-        <mat-form-field appearance="fill" class="large">
-          <mat-label>{{ 'API-KEY.CONFIG.DISPLAY_NAME' | i18n }}</mat-label>
-          <mat-select formControlName="api_key_display_name">
-            <div *ngFor="let currentKey of displayNameKeys">
-              <mat-option value="{{ currentKey }}">{{ ('API-KEY.DISPLAY_NAME_OPTIONS.' + currentKey) | i18n }}</mat-option>
-            </div>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="fill" class="large">
-          <mat-label>{{ 'API-KEY.CONFIG.DISPLAY_DOCUMENT' | i18n }}</mat-label>
-          <mat-select formControlName="api_key_display_document">
-            <div *ngFor="let currentKey of displayDocumentKeys">
-              <mat-option value="{{ currentKey }}">{{ ('API-KEY.DISPLAY_DOCUMENT_OPTIONS.' + currentKey) | i18n }}</mat-option>
-            </div>
-          </mat-select>
-        </mat-form-field>
-      </div>
 
     </div> <!-- end fxLayout wrapper -->
 

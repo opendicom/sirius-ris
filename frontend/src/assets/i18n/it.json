@@ -1340,7 +1340,7 @@
   },
   "API-KEY": {
     "CONFIG": {
-      "ENABLE": "Abilita chiave API (schermo pubblico della sala d'attesa)",
+      "ENABLE": "Abilita chiave API",
       "KEY": "Chiave API",
       "REGENERATE": "Rigenera chiave API",
       "REGENERATE_CONFIRM": "Rigenerando la chiave API, gli schermi che usano la chiave attuale smetteranno di funzionare. Vuoi continuare?",
@@ -1349,7 +1349,8 @@
       "COPIED": "Chiave API copiata negli appunti.",
       "PATIENT_DATA": "Dati del paziente sullo schermo",
       "DISPLAY_NAME": "Nome",
-      "DISPLAY_DOCUMENT": "Numero di documento"
+      "DISPLAY_DOCUMENT": "Numero di documento",
+      "BOARDS": "Sale d'attesa"
     },
     "DISPLAY_NAME_OPTIONS": {
       "none": "Non mostrare",

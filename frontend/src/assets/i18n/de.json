@@ -1340,7 +1340,7 @@
   },
   "API-KEY": {
     "CONFIG": {
-      "ENABLE": "API-Schlüssel aktivieren (öffentlicher Wartezimmer-Bildschirm)",
+      "ENABLE": "API-Schlüssel aktivieren",
       "KEY": "API-Schlüssel",
       "REGENERATE": "API-Schlüssel neu generieren",
       "REGENERATE_CONFIRM": "Wenn der API-Schlüssel neu generiert wird, funktionieren die Bildschirme mit dem aktuellen Schlüssel nicht mehr. Möchten Sie fortfahren?",
@@ -1349,7 +1349,8 @@
       "COPIED": "API-Schlüssel in die Zwischenablage kopiert.",
       "PATIENT_DATA": "Patientendaten auf dem Bildschirm",
       "DISPLAY_NAME": "Name",
-      "DISPLAY_DOCUMENT": "Ausweisnummer"
+      "DISPLAY_DOCUMENT": "Ausweisnummer",
+      "BOARDS": "Wartezimmer"
     },
     "DISPLAY_NAME_OPTIONS": {
       "none": "Nicht anzeigen",

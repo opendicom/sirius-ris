@@ -1340,7 +1340,7 @@
   },
   "API-KEY": {
     "CONFIG": {
-      "ENABLE": "APIキーを有効にする（待合室の公開画面）",
+      "ENABLE": "APIキーを有効にする",
       "KEY": "APIキー",
       "REGENERATE": "APIキーを再生成",
       "REGENERATE_CONFIRM": "APIキーを再生成すると、現在のキーを使用している画面は動作しなくなります。続行しますか？",
@@ -1349,7 +1349,8 @@
       "COPIED": "APIキーをクリップボードにコピーしました。",
       "PATIENT_DATA": "画面に表示する患者情報",
       "DISPLAY_NAME": "氏名",
-      "DISPLAY_DOCUMENT": "身分証明書番号"
+      "DISPLAY_DOCUMENT": "身分証明書番号",
+      "BOARDS": "待合室"
     },
     "DISPLAY_NAME_OPTIONS": {
       "none": "表示しない",

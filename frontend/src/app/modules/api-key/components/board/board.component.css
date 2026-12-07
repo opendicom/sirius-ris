@@ -1,5 +1,5 @@
 .board-screen {
-  --board-accent: #4fc3f7;   /* Highlight color */
+  --board-accent: var(--purple);  
   padding: 32px 48px;
   box-sizing: border-box;
 }
@@ -71,6 +71,7 @@
   padding: 0 0.6em;
   border-radius: 999px;
   background: var(--board-accent);
+  color: #FFFFFF !important;
   color: #111;
   font-weight: bold;
 }

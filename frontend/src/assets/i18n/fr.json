@@ -1340,7 +1340,7 @@
   },
   "API-KEY": {
     "CONFIG": {
-      "ENABLE": "Activer la clé API (écran public de la salle d'attente)",
+      "ENABLE": "Activer la clé API",
       "KEY": "Clé API",
       "REGENERATE": "Régénérer la clé API",
       "REGENERATE_CONFIRM": "En régénérant la clé API, les écrans utilisant la clé actuelle cesseront de fonctionner. Voulez-vous continuer ?",
@@ -1349,7 +1349,8 @@
       "COPIED": "Clé API copiée dans le presse-papiers.",
       "PATIENT_DATA": "Données du patient à l'écran",
       "DISPLAY_NAME": "Nom",
-      "DISPLAY_DOCUMENT": "Numéro d'identité"
+      "DISPLAY_DOCUMENT": "Numéro d'identité",
+      "BOARDS": "Salles de espera"
     },
     "DISPLAY_NAME_OPTIONS": {
       "none": "Ne pas afficher",
