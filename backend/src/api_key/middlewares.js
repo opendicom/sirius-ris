@@ -18,18 +18,20 @@ const regexObjectId = /^[0-9a-fA-F]{24}$/;
 
 //--------------------------------------------------------------------------------------------------------------------//
 // CHECK API KEY:
-// Validates the API key received in the URL (:api_key) against the key defined in main.settings.yaml.
+// Validates the API key received in the URL (:api_key) against the key of the board's branch (req.branch,
+// loaded by checkActiveBoard). A key only opens the boards of its own branch.
 // Important: reqReceived is NOT used here because the URL contains the API key (prevent logging it).
 //--------------------------------------------------------------------------------------------------------------------//
 const checkApiKey = (req, res, next) => {
-    const configuredKey = mainSettings.api_key ? String(mainSettings.api_key) : '';
+    const branch        = req.branch || {};
+    const configuredKey = (branch.api_key_enabled === true && branch.api_key) ? String(branch.api_key) : '';
     const receivedKey   = req.params.api_key ? String(req.params.api_key) : '';
     const clientIP      = mainServices.getIPClient(req);
 
-    //Public routes disabled (API key not configured):
+    //API key not enabled in the board's branch:
     if(configuredKey === ''){
-        mainServices.sendConsoleMessage('WARN', '\napi_key: ' + currentLang.api_key.disabled + '\nfrom: ' + clientIP);
-        return res.status(404).send({ success: false, message: currentLang.api_key.disabled });
+        mainServices.sendConsoleMessage('WARN', '\napi_key: ' + currentLang.api_key.not_enabled + '\nfrom: ' + clientIP);
+        return res.status(404).send({ success: false, message: currentLang.api_key.not_enabled });
     }
 
     //Compare keys in constant time (prevent timing attacks):
