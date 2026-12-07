@@ -25,7 +25,9 @@
   "api_key": {
     "disabled": "Öffentliche Routen sind auf diesem Server nicht aktiviert.",
     "invalid": "Der API-Schlüssel ist ungültig.",
-    "board_not_found": "Das angegebene Wartezimmer existiert nicht oder ist nicht aktiv."
+    "board_not_found": "Das angegebene Wartezimmer existiert nicht oder ist nicht aktiv.",
+    "not_enabled": "Der API-Schlüssel ist in der Filiale nicht aktiviert.",
+    "display_empty": "Es muss mindestens der Name oder das Dokument des Patienten angezeigt werden."
   },
   "file_upload": {
     "error_size": "Fehler beim Hochladen: Die Dateigröße überschreitet das erlaubte Limit.",
@@ -128,6 +130,7 @@
       "isDecimal": "Der angegebene Parameter muss dezimal sein.",
       "isLength": "Der angegebene Parameter ist zu kurz oder zu lang.",
       "isBoolean": "Der angegebene Parameter ist nicht vom Typ Boolean.",
+      "isIn": "Der eingegebene Parameter ist kein zulässiger Wert.",
       "isMongoId": "Der angegebene Parameter ist keine gültige MongoDB-ID.",
       "isEmail": "Der angegebene Parameter ist keine gültige E-Mail-Adresse.",
       "isArray": "Der angegebene Parameter muss ein Array sein.",

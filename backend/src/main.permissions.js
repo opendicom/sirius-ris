@@ -12,7 +12,7 @@ const rolePermissions = {
         sessions                : ['find', 'findOne', 'delete'],
         modalities              : ['find', 'findOne', 'insert', 'update', 'delete'],
         organizations           : ['find', 'findOne', 'insert', 'update', 'delete'],
-        branches                : ['find', 'findOne', 'insert', 'update', 'delete'],
+        branches                : ['find', 'findOne', 'insert', 'update', 'delete', 'generateApiKey'],
         services                : ['find', 'findOne', 'insert', 'update', 'delete'],
         equipments              : ['find', 'findOne', 'insert', 'update', 'delete'],
         slots                   : ['find', 'findOne', 'insert', 'update', 'delete', 'batch/insert', 'batch/delete'],

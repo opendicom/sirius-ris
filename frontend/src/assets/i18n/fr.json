@@ -1339,6 +1339,31 @@
     }
   },
   "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "Activer la clé API",
+      "KEY": "Clé API",
+      "REGENERATE": "Régénérer la clé API",
+      "REGENERATE_CONFIRM": "En régénérant la clé API, les écrans utilisant la clé actuelle cesseront de fonctionner. Voulez-vous continuer ?",
+      "REGENERATED": "La clé API a été régénérée.",
+      "COPY": "Copier la clé API",
+      "COPIED": "Clé API copiée dans le presse-papiers.",
+      "PATIENT_DATA": "Données du patient à l'écran",
+      "DISPLAY_NAME": "Nom",
+      "DISPLAY_DOCUMENT": "Numéro d'identité",
+      "BOARDS": "Salles de espera"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "Ne pas afficher",
+      "first_name_surname": "Prénom et nom (Juan Pérez)",
+      "full_name": "Nom complet (Juan Carlos Pérez García)",
+      "surnames": "Noms de famille uniquement (Pérez García)",
+      "masked": "Nom masqué (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "Masqué (*.***.567-8)",
+      "none": "Ne pas afficher",
+      "full": "Complet (12345678)"
+    },
     "BOARD": {
       "PATIENT": "Patient",
       "ROOM_PLACE": "Salle / lieu",

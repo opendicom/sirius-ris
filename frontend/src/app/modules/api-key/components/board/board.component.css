@@ -1,5 +1,5 @@
 .board-screen {
-  --board-accent: #4fc3f7;   /* Highlight color */
+  --board-accent: var(--purple);  
   padding: 32px 48px;
   box-sizing: border-box;
 }
@@ -71,6 +71,7 @@
   padding: 0 0.6em;
   border-radius: 999px;
   background: var(--board-accent);
+  color: #FFFFFF !important;
   color: #111;
   font-weight: bold;
 }
@@ -87,4 +88,15 @@
   min-height: 60vh;
   font-size: 2rem;
   text-align: center;
+}
+
+/* Patient cell: name on top, document below (smaller) */
+.board-patient {
+  display: flex;
+  flex-direction: column;
+}
+
+.board-document {
+  font-size: 0.6em;
+  opacity: 0.8;
 }

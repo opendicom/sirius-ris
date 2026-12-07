@@ -9,19 +9,27 @@ const { body }      = require('express-validator');
 const mainServices  = require('../../main.services');                           // Main services
 const mainSettings  = mainServices.getFileSettings();                           // File settings (YAML)
 const currentLang   = require('../../main.languages')(mainSettings.language);   // Language Module
+const display       = require('../../api_key/display');                         // API key display service (formats registry)
 
 //Define Schema:
 const Schema = new mongoose.Schema({
-    fk_organization:        { type: mongoose.ObjectId, required: true },
-    name:                   { type: String, required: true },
-    short_name:             { type: String, required: true },
-    OID:                    { type: String },
-    country_code:           { type: String, required: true },
-    structure_id:           { type: String },
-    suffix:                 { type: String },
-    status:                 { type: Boolean, required: true, default: false },
-    base64_logo:            { type: String }, //This parameter is created in backend server (not validate).
-    appointment_footer:     { type: String }
+    fk_organization:            { type: mongoose.ObjectId, required: true },
+    name:                       { type: String, required: true },
+    short_name:                 { type: String, required: true },
+    OID:                        { type: String },
+    country_code:               { type: String, required: true },
+    structure_id:               { type: String },
+    suffix:                     { type: String },
+    status:                     { type: Boolean, required: true, default: false },
+    base64_logo:                { type: String }, //This parameter is created in backend server (not validate).
+    appointment_footer:         { type: String },
+
+    //API Key (Public check-in board):
+    api_key_enabled:        { type: Boolean, default: false },
+    api_key:                { type: String },
+    //Display fields: stored only while the api key is enable:
+    api_key_display_name:       { type: String },   // Name format key 
+    api_key_display_document:   { type: String }    // Document format key 
 },
 { timestamps: true },
 { versionKey: false });
@@ -105,6 +113,33 @@ const Validator = [
             return length >= 3 && length <= 3000;
         })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "appointment_footer" (min: 3, max: 3000 [chars]).'),
+
+    body('api_key_enabled')
+        .optional()
+        .trim()
+        .isBoolean()
+        .withMessage(currentLang.ris.schema_validator.isBoolean + ' | "api_key_enabled" (true or false).')
+        .toBoolean(),
+
+    body('api_key')
+        .optional()
+        .trim()
+        .matches(/^[0-9a-f]{64}$/)
+        .withMessage(currentLang.ris.schema_validator.isString + ' | "api_key" (64 hexadecimal characters).'),
+
+    body('api_key_display_name')
+        .optional()
+        .trim()
+        .isIn(display.getFormats('name'))
+        .withMessage(currentLang.ris.schema_validator.isIn + ' | "api_key_display_name" (' + display.getFormats('name').join(', ') + ').'),
+
+    body('api_key_display_document')
+        .optional()
+        .trim()
+        .isIn(display.getFormats('document'))
+        .withMessage(currentLang.ris.schema_validator.isIn + ' | "api_key_display_document" (' + display.getFormats('document').join(', ') + ').')
+        .custom((value, { req }) => !(value === 'none' && req.body.api_key_display_name === 'none'))
+        .withMessage(currentLang.api_key.display_empty),
 ];
 //--------------------------------------------------------------------------------------------------------------------//
 

@@ -1339,6 +1339,31 @@
     }
   },
   "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "API-Schlüssel aktivieren",
+      "KEY": "API-Schlüssel",
+      "REGENERATE": "API-Schlüssel neu generieren",
+      "REGENERATE_CONFIRM": "Wenn der API-Schlüssel neu generiert wird, funktionieren die Bildschirme mit dem aktuellen Schlüssel nicht mehr. Möchten Sie fortfahren?",
+      "REGENERATED": "Der API-Schlüssel wurde neu generiert.",
+      "COPY": "API-Schlüssel kopieren",
+      "COPIED": "API-Schlüssel in die Zwischenablage kopiert.",
+      "PATIENT_DATA": "Patientendaten auf dem Bildschirm",
+      "DISPLAY_NAME": "Name",
+      "DISPLAY_DOCUMENT": "Ausweisnummer",
+      "BOARDS": "Wartezimmer"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "Nicht anzeigen",
+      "first_name_surname": "Vorname und Nachname (Juan Pérez)",
+      "full_name": "Vollständiger Name (Juan Carlos Pérez García)",
+      "surnames": "Nur Nachnamen (Pérez García)",
+      "masked": "Maskierter Name (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "Maskiert (*.***.567-8)",
+      "none": "Nicht anzeigen",
+      "full": "Vollständig (12345678)"
+    },
     "BOARD": {
       "PATIENT": "Patient",
       "ROOM_PLACE": "Raum / Ort",

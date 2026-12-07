@@ -1339,6 +1339,31 @@
     }
   },
   "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "启用API密钥",
+      "KEY": "API密钥",
+      "REGENERATE": "重新生成API密钥",
+      "REGENERATE_CONFIRM": "重新生成API密钥后，使用当前密钥的屏幕将停止工作。是否继续？",
+      "REGENERATED": "API密钥已重新生成。",
+      "COPY": "复制API密钥",
+      "COPIED": "API密钥已复制到剪贴板。",
+      "PATIENT_DATA": "屏幕上显示的患者数据",
+      "DISPLAY_NAME": "姓名",
+      "DISPLAY_DOCUMENT": "证件号码",
+      "BOARDS": "候诊室"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "不显示",
+      "first_name_surname": "名和姓 (Juan Pérez)",
+      "full_name": "全名 (Juan Carlos Pérez García)",
+      "surnames": "仅姓氏 (Pérez García)",
+      "masked": "姓名（隐藏） (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "隐藏 (*.***.567-8)",
+      "none": "不显示",
+      "full": "完整 (12345678)"
+    },
     "BOARD": {
       "PATIENT": "患者",
       "ROOM_PLACE": "房间 / 位置",

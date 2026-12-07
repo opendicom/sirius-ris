@@ -51,9 +51,6 @@ delete_code: '${SIRIUS_BACKEND_DELETE_CODE}'
 # RABC exclusion code:
 rabc_exclude_code: '${SIRIUS_BACKEND_RABC_EXCLUDE_CODE}'
 
-# Public API Key (empty = public routes disabled):
-api_key: '${SIRIUS_BACKEND_API_KEY}'
-
 # Set your secret token:
 # For your safety change this value please.
 AUTH_JWT_SECRET: '${AUTH_JWT_SECRET}'

@@ -226,7 +226,7 @@ async function insert(req, res, currentSchema, referencedElements = false, succe
         }
 
         //Send DEBUG Message:
-        mainServices.sendConsoleMessage('DEBUG', '\ninsert [processed data]: ' + JSON.stringify(req.body));
+        mainServices.sendConsoleMessage('DEBUG', '\ninsert [processed data]: ' + JSON.stringify(req.body, redactApiKeyLog));
         
         //Check if secure insert:
         if(secureInsert){
@@ -353,7 +353,7 @@ async function update(req, res, currentSchema, referencedElements = false, callb
             }
 
             //Send DEBUG Message:
-            mainServices.sendConsoleMessage('DEBUG', '\nupdate [processed data]: ' + JSON.stringify({ _id: req.body }, updateObj));
+            mainServices.sendConsoleMessage('DEBUG', '\nupdate [processed data]: ' + JSON.stringify({ _id: req.body }, redactApiKeyLog));
 
             //Save data into DB:
             await currentSchema.Model.findOneAndUpdate({ _id: req.body._id }, updateObj, { new: true })
@@ -526,6 +526,28 @@ async function batchDelete(req, res, currentSchema){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// REMOVE API KEYS:
+// The branch "api_key" must never travel inside other modules.
+//--------------------------------------------------------------------------------------------------------------------//
+function removeApiKeys(value){
+    if(Array.isArray(value)){
+        value.forEach(item => removeApiKeys(item));
+    } else if(value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype){
+        delete value.api_key;
+        Object.keys(value).forEach(key => removeApiKeys(value[key]));
+    }
+    return value;
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// REDACT API KEY LOG:
+// JSON.stringify replacer: the branch "api_key" must never be written to the logs.
+//--------------------------------------------------------------------------------------------------------------------//
+const redactApiKeyLog = (key, value) => key === 'api_key' ? '***' : value;
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 // FIND AGGREGATION:
 //--------------------------------------------------------------------------------------------------------------------//
 async function findAggregation(req, res, currentSchema, stats = false){
@@ -572,6 +594,12 @@ async function findAggregation(req, res, currentSchema, stats = false){
             await currentSchema.Model.aggregate(aggregate)
             .exec()
             .then((data) => {
+                //Hide branches api key (Only the superuser can read it, explicitly requested, in the branches find):
+                const keepApiKey = currentSchema.Model.modelName === 'branches'
+                    && req.decoded && req.decoded.session && req.decoded.session.role === 1
+                    && req.query.proj && req.query.proj.api_key !== undefined;
+                if(!keepApiKey){ removeApiKeys(data); }
+
                 //Check if it is a stats query:
                 if(stats === true){
                     //Send successfully stats response:

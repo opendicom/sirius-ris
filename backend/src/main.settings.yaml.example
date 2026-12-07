@@ -73,7 +73,3 @@ signature_length: 4628
 
 # Set the language of the responses:
 language: 'en'
-
-# Public API Key (public routes, e.g. waiting room screens):
-# Leave empty to disable public routes. Use a long random value (e.g. openssl rand -hex 32).
-api_key: ''

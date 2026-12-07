@@ -25,7 +25,9 @@
   "api_key": {
     "disabled": "Les routes publiques ne sont pas activées sur ce serveur.",
     "invalid": "La clé API n'est pas valide.",
-    "board_not_found": "La salle d'attente indiquée n'existe pas ou n'est pas active."
+    "board_not_found": "La salle d'attente indiquée n'existe pas ou n'est pas active.",
+    "not_enabled": "La clé API n'est pas activée dans la succursale.",
+    "display_empty": "Au moins le nom ou le document du patient doit être affiché."
   },
   "file_upload": {
     "error_size": "Erreur lors du téléversement : La taille du fichier dépasse la limite autorisée.",
@@ -128,6 +130,7 @@
       "isDecimal": "Le paramètre fourni doit être décimal.",
       "isLength": "Le paramètre fourni est trop court ou trop long.",
       "isBoolean": "Le paramètre fourni n'est pas de type booléen.",
+      "isIn": "Le paramètre saisi n'est pas une valeur autorisée.",
       "isMongoId": "Le paramètre fourni n'est pas un ID MongoDB valide.",
       "isEmail": "Le paramètre fourni n'est pas une adresse e-mail valide.",
       "isArray": "Le paramètre fourni doit être un tableau.",

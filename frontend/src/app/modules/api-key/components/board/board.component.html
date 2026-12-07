@@ -35,7 +35,10 @@
       </div>
 
       <div class="board-row" *ngFor="let patient of patients; let isFirst = first" [class.board-row-latest]="isFirst">
-        <span>{{ patient.name_01 }} {{ patient.surname_01 }}</span>
+        <span class="board-patient">
+          <span *ngIf="patient.display?.name">{{ patient.display.name }}</span>
+          <span class="board-document" *ngIf="patient.display?.document">{{ patient.display.document }}</span>
+        </span>
         <span class="board-room-col">
           <span class="board-room" *ngIf="patient.room_place">{{ patient.room_place }}</span>
         </span>

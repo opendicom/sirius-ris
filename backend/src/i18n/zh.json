@@ -25,7 +25,9 @@
   "api_key": {
     "disabled": "此服务器未启用公共路由。",
     "invalid": "API 密钥无效。",
-    "board_not_found": "指定的候诊室不存在或未启用。"
+    "board_not_found": "指定的候诊室不存在或未启用。",
+    "not_enabled": "该分支机构未启用API密钥。",
+    "display_empty": "必须至少显示患者的姓名或证件号码。"
   },
   "file_upload": {
     "error_size": "文件上传错误：文件大小超过允许的限制。",
@@ -128,6 +130,7 @@
       "isDecimal": "输入的参数必须为小数。",
       "isLength": "输入的参数长度过短或过长。",
       "isBoolean": "输入的参数类型不是布尔类型。",
+      "isIn": "输入的参数不是允许的值。",
       "isMongoId": "输入的参数不是有效的 MongoDB ID。",
       "isEmail": "输入的参数不是有效的电子邮件地址。",
       "isArray": "输入的参数必须为数组。",
