@@ -1,0 +1,98 @@
+//--------------------------------------------------------------------------------------------------------------------//
+// PERFORMING COMPLETE INSERT HANDLER:
+// Creates a performing in cascade from other systems:
+// person > user > procedure > slot > appointment > performing.
+// Phase 1: read only (resolve, validate and prepare what must be created).
+// Phase 2: write in order. If something fails, rollback of what was created in this request.
+//--------------------------------------------------------------------------------------------------------------------//
+//Import external modules:
+const { validationResult } = require('express-validator');
+
+//Import app modules:
+const mainServices  = require('../../../main.services');                            // Main services
+const mainSettings  = mainServices.getFileSettings();                               // File settings (YAML)
+const currentLang   = require('../../../main.languages')(mainSettings.language);    // Language Module
+
+//Import complete insert blocks and results:
+const blocks    = require('../complete_insert/blocks');
+const { fail }  = require('../complete_insert/result');
+
+module.exports = async (req, res) => {
+    //Check validation result (express-validator).
+    //It is checked here because this endpoint does not use moduleServices.insert():
+    const errors = validationResult(req);
+
+    if(!errors.isEmpty()){
+        return res.status(422).send({
+            success: false,
+            message: currentLang.db.validate_error,
+            validate_errors: errors.array().map(element => element.msg)
+        });
+    }
+
+    //Create request context (shared by all blocks):
+    const ctx = {
+        req         : req,          // For blocks that need the session (req.decoded.session): domain, checkSlot, checkUrgency.
+        input       : req.body,     // Validated and sanitized body.
+        resolved    : {},           // Phase 1: existing elements (key -> document).
+        toCreate    : {},           // Phase 1: documents to create in phase 2 (key -> new Model()).
+        created     : []            // Phase 2: created elements in creation order ({ key, Model, _id }) for rollback.
+    };
+
+    //PHASE 1 (read only):
+    for(const block of blocks.phase1){
+        const result = await runBlock(block, ctx);
+        if(!result.success){ return sendFail(res, result); }
+    }
+
+    //PHASE 2 (write in order):
+    for(const block of blocks.phase2){
+        const result = await runBlock(block, ctx);
+
+        if(!result.success){
+            //Delete what was created in this request (reverse order):
+            await runRollback(ctx);
+            return sendFail(res, result);
+        }
+    }
+
+    //TEMPORARY RESPONSE (block 11 replaces it with the _ids and created / reused):
+    return res.status(200).send({ success: true, data: ctx.input });
+}
+
+//--------------------------------------------------------------------------------------------------------------------//
+// RUN BLOCK:
+// Unexpected errors (exceptions) become a fail result, so the handler always responds only once.
+//--------------------------------------------------------------------------------------------------------------------//
+async function runBlock(block, ctx){
+    try {
+        return await block(ctx);
+    } catch(err) {
+        mainServices.sendConsoleMessage('ERROR', currentLang.db.query_error, err);
+        return fail(500, currentLang.db.query_error, { error: err.message });
+    }
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// RUN ROLLBACK:
+// If the rollback fails, it is logged with what was created (the original error is still returned).
+//--------------------------------------------------------------------------------------------------------------------//
+async function runRollback(ctx){
+    try {
+        await blocks.rollback(ctx);
+    } catch(err) {
+        mainServices.sendConsoleMessage('ERROR', 'complete-insert rollback: ' + JSON.stringify(ctx.created), err);
+    }
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// SEND FAIL:
+// Sends the fail result of a block with the backend format: { success: false, message, ...extra }.
+//--------------------------------------------------------------------------------------------------------------------//
+function sendFail(res, result){
+    const { success, status, ...response } = result;
+    return res.status(status).send({ success: false, ...response });
+}
+//--------------------------------------------------------------------------------------------------------------------//

@@ -17,6 +17,7 @@ const mainMiddlewares = require('../../main.middlewares');
 const findHandler   = require('./handlers/find');
 const saveHandler   = require('./handlers/save');
 const findLockers   = require('./handlers/findLockers');
+const completeInsertHandler = require('./handlers/completeInsert')
 
 //Import Module Services:
 const moduleServices = require('../modules.services');
@@ -71,6 +72,18 @@ router.post(
     (req, res) => {
         //Send to handler:
         saveHandler(req, res, performing, 'insert');
+    }
+);
+
+//COMPLETE INSERT (cascade insert from other systems):
+router.post(
+    '/complete-insert',
+    mainMiddlewares.checkJWT,
+    mainMiddlewares.checkDBConnection,
+    mainMiddlewares.roleAccessBasedControl,
+    (req, res) => {
+        //Send to handler:
+        completeInsertHandler(req, res);
     }
 );
 
