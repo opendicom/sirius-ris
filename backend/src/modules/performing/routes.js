@@ -17,7 +17,7 @@ const mainMiddlewares = require('../../main.middlewares');
 const findHandler   = require('./handlers/find');
 const saveHandler   = require('./handlers/save');
 const findLockers   = require('./handlers/findLockers');
-const completeInsertHandler = require('./handlers/completeInsert')
+const completeInsertHandler = require('./handlers/completeInsert');
 
 //Import Module Services:
 const moduleServices = require('../modules.services');

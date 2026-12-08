@@ -36,7 +36,9 @@ module.exports = async (req, res) => {
         input       : req.body,     // Validated and sanitized body.
         resolved    : {},           // Phase 1: existing elements (key -> document).
         toCreate    : {},           // Phase 1: documents to create in phase 2 (key -> new Model()).
-        created     : []            // Phase 2: created elements in creation order ({ key, Model, _id }) for rollback.
+        toUpdate    : {},           // Phase 1: existing documents to update in phase 2 (key -> { Model, _id, update, revert }).
+        created     : [],           // Phase 2: created elements in creation order ({ key, Model, _id }) for rollback.
+        updated     : []            // Phase 2: applied updates ({ key, Model, _id, revert }) for rollback.
     };
 
     //PHASE 1 (read only):
@@ -82,7 +84,7 @@ async function runRollback(ctx){
     try {
         await blocks.rollback(ctx);
     } catch(err) {
-        mainServices.sendConsoleMessage('ERROR', 'complete-insert rollback: ' + JSON.stringify(ctx.created), err);
+        mainServices.sendConsoleMessage('ERROR', 'complete-insert rollback: ' + JSON.stringify({ created: ctx.created, updated: ctx.updated }), err);
     }
 }
 //--------------------------------------------------------------------------------------------------------------------//
