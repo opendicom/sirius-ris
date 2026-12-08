@@ -1,0 +1,148 @@
+//--------------------------------------------------------------------------------------------------------------------//
+// COMPLETE INSERT HELPERS:
+// Pure functions shared by the blocks. They never use res and never write to the database.
+// Here are:
+//   - Pure versions (return data, the block decides ok/fail).
+//   - runLegacy(): adapter to reuse a legacy helper capturing what it would have sent.
+//--------------------------------------------------------------------------------------------------------------------//
+//Import external modules:
+const mongoose = require('mongoose');
+
+//Import complete insert results:
+const { fail } = require('./result');
+
+//--------------------------------------------------------------------------------------------------------------------//
+// SAME ID:
+// Compares two ObjectIds / strings (ObjectId == ObjectId is false in JS).
+//--------------------------------------------------------------------------------------------------------------------//
+function sameId(a, b){
+    if(a === undefined || a === null || b === undefined || b === null){ return false; }
+    return String(a) === String(b);
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// FIND DUPLICATED (pure isDuplicated):
+// Returns the existing document (or null). The block decides if it is reused or if it is an error.
+//--------------------------------------------------------------------------------------------------------------------//
+async function findDuplicated(Model, filter, proj = {}){
+    return await Model.findOne(filter, proj).exec();
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// FIND BY CODE:
+// Organizations and branches arrive by short_name or OID (both are accepted).
+// Returns { doc } if there is only one match, or { error: fail() } if there are none or more than one.
+//--------------------------------------------------------------------------------------------------------------------//
+async function findByCode(Model, code, extraFilter = {}, label = 'element'){
+    const docs = await Model.find({ ...extraFilter, $or: [ { short_name: code }, { OID: code } ] }).limit(2).exec();
+
+    if(docs.length === 0){ return { error: fail(422, label + ' not found: ' + code) }; }
+    if(docs.length > 1){ return { error: fail(422, label + ' ambiguous (more than one match): ' + code) }; }
+    if(docs[0].status !== true){ return { error: fail(422, label + ' is disabled: ' + code) }; }
+
+    return { doc: docs[0] };
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// GET SESSION DOMAIN (pure domainIs + getCompleteDomain):
+// Returns { type, organization, branch, service } of the authenticated user (strings, undefined if not apply).
+//--------------------------------------------------------------------------------------------------------------------//
+async function getSessionDomain(session){
+    const organizations = require('../../organizations/schemas');
+    const branches      = require('../../branches/schemas');
+    const services      = require('../../services/schemas');
+
+    const domain = session.domain;
+
+    if(await organizations.Model.exists({ _id: domain })){
+        return { type: 'organizations', organization: String(domain) };
+    }
+
+    const branch = await branches.Model.findById(domain, { fk_organization: 1 }).exec();
+    if(branch){
+        return { type: 'branches', organization: String(branch.fk_organization), branch: String(branch._id) };
+    }
+
+    const service = await services.Model.findById(domain, { fk_branch: 1 }).exec();
+    if(service){
+        const serviceBranch = await branches.Model.findById(service.fk_branch, { fk_organization: 1 }).exec();
+        return {
+            type        : 'services',
+            organization: serviceBranch ? String(serviceBranch.fk_organization) : undefined,
+            branch      : String(service.fk_branch),
+            service     : String(service._id)
+        };
+    }
+
+    return { type: undefined };
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// VALIDATE NEW DOCUMENT:
+// Runs the mongoose validation of a document marked "to create" without saving it (phase 1).
+// Returns fail(422) with the errors, or null if it is valid.
+//--------------------------------------------------------------------------------------------------------------------//
+function validateNew(doc, label){
+    const err = doc.validateSync();
+    if(err){
+        return fail(422, label + ' is not valid.', { validate_errors: Object.values(err.errors).map(e => e.message) });
+    }
+    return null;
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// RUN LEGACY (adapter):
+// Calls a helper of modules.services that uses (req, res), with a fake res that captures the response.
+// body: the req.body that the helper expects.
+// Returns { result, response } -> response is { status, body } if the helper "sent" something, otherwise null.
+//--------------------------------------------------------------------------------------------------------------------//
+async function runLegacy(helper, ctx, body, ...args){
+    let response = null;
+
+    const fakeRes = {
+        status(code){ response = { status: code, body: undefined }; return this; },
+        send(data){ if(!response){ response = { status: 200 }; } response.body = data; return this; },
+        json(data){ return this.send(data); }
+    };
+
+    //Copy of req with the body that the helper expects:
+    const fakeReq = Object.assign(Object.create(Object.getPrototypeOf(ctx.req)), ctx.req, { body: body });
+
+    const result = await helper(fakeReq, fakeRes, ...args);
+    return { result, response };
+}
+
+//Converts the captured response of runLegacy into a block fail (or null if nothing was sent):
+function legacyToFail(response){
+    if(!response){ return null; }
+    const { success, message, ...extra } = response.body || {};
+    return fail(response.status || 500, message, extra);
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// TO OBJECT ID:
+//--------------------------------------------------------------------------------------------------------------------//
+function toObjectId(id){
+    return new mongoose.Types.ObjectId(String(id));
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// Export helpers:
+module.exports = {
+    sameId,
+    findDuplicated,
+    findByCode,
+    getSessionDomain,
+    validateNew,
+    runLegacy,
+    legacyToFail,
+    toObjectId
+};
+//--------------------------------------------------------------------------------------------------------------------//
