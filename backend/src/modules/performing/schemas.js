@@ -304,6 +304,224 @@ const Validator = [
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// COMPLETE INSERT - VALIDATION RULES (EXPRESS-VALIDATOR):
+// Nested body of POST /performing/complete-insert. Elements arrive by unique data, not by Mongo _id.
+//--------------------------------------------------------------------------------------------------------------------//
+//Treat empty objects as not sent (e.g. "referring": {}):
+const emptyObjectToUndefined = (value) => {
+    if(value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0){
+        return undefined;
+    }
+    return value;
+};
+
+const CompleteInsertValidator = [
+    //----------------------------------------------------------------------------------------------------------------//
+    // IMAGING (required) | REFERRING and REPORTING (optional, take imaging values if not sent):
+    // Organization and branch: short_name or OID (pending definition). Service: name (optional, deduced if not sent).
+    //----------------------------------------------------------------------------------------------------------------//
+    body('imaging')
+        .isObject()
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "imaging" (Object).'),
+
+    body('imaging.organization')
+        .trim()
+        .isLength({ min: 1, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "imaging.organization" (min: 1, max: 64 [chars]).'),
+
+    body('imaging.branch')
+        .trim()
+        .isLength({ min: 1, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "imaging.branch" (min: 1, max: 64 [chars]).'),
+
+    body('imaging.service')
+        .optional()
+        .trim()
+        .isLength({ min: 3, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "imaging.service" (min: 3, max: 64 [chars]).'),
+
+    body('referring')
+        .customSanitizer(emptyObjectToUndefined)
+        .optional()
+        .isObject()
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "referring" (Object).'),
+
+    body('referring.organization')
+        .if(body('referring').exists())     // Check if parent exists.
+        .trim()
+        .isLength({ min: 1, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "referring.organization" (min: 1, max: 64 [chars]).'),
+
+    body('referring.branch')
+        .if(body('referring').exists())     // Check if parent exists.
+        .trim()
+        .isLength({ min: 1, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "referring.branch" (min: 1, max: 64 [chars]).'),
+
+    body('referring.service')
+        .optional()
+        .trim()
+        .isLength({ min: 3, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "referring.service" (min: 3, max: 64 [chars]).'),
+
+    body('reporting')
+        .customSanitizer(emptyObjectToUndefined)
+        .optional()
+        .isObject()
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "reporting" (Object).'),
+
+    body('reporting.organization')
+        .if(body('reporting').exists())     // Check if parent exists.
+        .trim()
+        .isLength({ min: 1, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "reporting.organization" (min: 1, max: 64 [chars]).'),
+
+    body('reporting.branch')
+        .if(body('reporting').exists())     // Check if parent exists.
+        .trim()
+        .isLength({ min: 1, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "reporting.branch" (min: 1, max: 64 [chars]).'),
+
+    body('reporting.service')
+        .optional()
+        .trim()
+        .isLength({ min: 3, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "reporting.service" (min: 3, max: 64 [chars]).'),
+    //----------------------------------------------------------------------------------------------------------------//
+
+    //----------------------------------------------------------------------------------------------------------------//
+    // PATIENT (same rules and sanitizers as people, so searches by documents[0] match saved values):
+    //----------------------------------------------------------------------------------------------------------------//
+    body('patient')
+        .isObject()
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "patient" (Object).'),
+
+    body('patient.documents')
+        .isArray({ min: 1 })
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "patient.documents" (Array, min: 1).'),
+
+    body('patient.documents.*.doc_country_code')
+        .trim()
+        .isLength({ min: 3, max: 3 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "patient.documents.*.doc_country_code" (min: 3, max: 3 [chars]).')
+        .toLowerCase(),
+
+    body('patient.documents.*.doc_type')
+        .trim()
+        .isInt()
+        .withMessage(currentLang.ris.schema_validator.isRequiredInt + ' | "patient.documents.*.doc_type".')
+        .toInt(),
+
+    body('patient.documents.*.document')
+        .trim()
+        .isLength({ min: 3, max: 25 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "patient.documents.*.document" (min: 3, max: 25 [chars]).')
+        .toUpperCase(),
+
+    body('patient.name_01')
+        .trim()
+        .isLength({ min: 3, max: 30 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "patient.name_01" (min: 3, max: 30 [chars]).')
+        .toUpperCase(),
+
+    body('patient.name_02')
+        .optional()
+        .trim()
+        .isLength({ min: 3, max: 30 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "patient.name_02" (min: 3, max: 30 [chars]).')
+        .toUpperCase(),
+
+    body('patient.surname_01')
+        .trim()
+        .isLength({ min: 3, max: 30 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "patient.surname_01" (min: 3, max: 30 [chars]).')
+        .toUpperCase(),
+
+    body('patient.surname_02')
+        .optional()
+        .trim()
+        .isLength({ min: 3, max: 30 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "patient.surname_02" (min: 3, max: 30 [chars]).')
+        .toUpperCase(),
+
+    body('patient.birth_date')
+        .trim()
+        .isISO8601({ strict: true })
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "patient.birth_date" (YYYY-MM-DD).'),
+
+    body('patient.gender')
+        .trim()
+        .isInt()
+        .withMessage(currentLang.ris.schema_validator.isRequiredInt + ' | "patient.gender".')
+        .toInt(),
+    //----------------------------------------------------------------------------------------------------------------//
+
+    //----------------------------------------------------------------------------------------------------------------//
+    // MODALITY (code_value) | EQUIPMENT (AET or serial_number, pending definition):
+    //----------------------------------------------------------------------------------------------------------------//
+    body('modality')
+        .trim()
+        .isLength({ min: 2, max: 10 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "modality" (code_value | min: 2, max: 10 [chars]).')
+        .toUpperCase(),
+
+    body('equipment')
+        .trim()
+        .isLength({ min: 3, max: 64 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "equipment" (min: 3, max: 64 [chars]).'),
+    //----------------------------------------------------------------------------------------------------------------//
+
+    //----------------------------------------------------------------------------------------------------------------//
+    // PROCEDURE (duration: minutes on the equipment, used to calculate end and to create the procedure):
+    //----------------------------------------------------------------------------------------------------------------//
+    body('procedure')
+        .isObject()
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "procedure" (Object).'),
+
+    body('procedure.name')
+        .trim()
+        .isLength({ min: 3, max: 70 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "procedure.name" (min: 3, max: 70 [chars]).'),
+
+    body('procedure.code')
+        .optional()
+        .trim()
+        .isLength({ min: 3, max: 40 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "procedure.code" (min: 3, max: 40 [chars]).'),
+
+    body('procedure.duration')
+        .trim()
+        .isInt({ min: 1 })
+        .withMessage(currentLang.ris.schema_validator.isRequiredInt + ' | "procedure.duration" (minutes, min: 1).')
+        .toInt(),
+    //----------------------------------------------------------------------------------------------------------------//
+
+    //----------------------------------------------------------------------------------------------------------------//
+    // DATE AND FLAGS:
+    //----------------------------------------------------------------------------------------------------------------//
+    body('date')
+        .trim()
+        .isISO8601({ strict: true })
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "date" (ISO 8601, e.g. 2026-12-10T13:30:00.000Z).'),
+
+    body('urgency')
+        .default(false)
+        .trim()
+        .isBoolean()
+        .withMessage(currentLang.ris.schema_validator.isBoolean + ' | "urgency" (true or false).')
+        .toBoolean(),
+
+    body('overbooking')
+        .default(false)
+        .trim()
+        .isBoolean()
+        .withMessage(currentLang.ris.schema_validator.isBoolean + ' | "overbooking" (true or false).')
+        .toBoolean()
+    //----------------------------------------------------------------------------------------------------------------//
+];
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 //Export Shcema, Model and Validation Rules:
-module.exports = { Schema, Model, Validator, ForeignKeys, AllowedUnsetValues };
+module.exports = { Schema, Model, Validator, CompleteInsertValidator, ForeignKeys, AllowedUnsetValues };
 //--------------------------------------------------------------------------------------------------------------------//

@@ -81,6 +81,7 @@ router.post(
     mainMiddlewares.checkJWT,
     mainMiddlewares.checkDBConnection,
     mainMiddlewares.roleAccessBasedControl,
+    performing.CompleteInsertValidator,
     (req, res) => {
         //Send to handler:
         completeInsertHandler(req, res);
