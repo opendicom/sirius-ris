@@ -5,7 +5,7 @@
 //--------------------------------------------------------------------------------------------------------------------//
 //Phase 1 - read only (nothing is written to the database here):
 const phase1 = [
-    // require('./organization_branch'),    // 1: organization / branch (+ domain check against the session)
+    require('./organization_branch'),       // 1: organization / branch (+ domain check against the session)
     // require('./modality_equipment'),     // 2: modality + equipment (equipment <-> branch <-> modality)
     // require('./service'),                // 3: service (or deduce it by branch + modality + equipment) -> needs 2
     // require('./patient'),                // 4: person + user (patient)
