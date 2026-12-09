@@ -11,7 +11,7 @@ const phase1 = [
     // require('./patient'),                // 4: person + user (patient)
     // require('./procedure'),              // 5: procedure
     require('./start_end'),                 // 6: start / end
-    // require('./slot'),                   // 7: slot, overbooking, urgency and duplicated appointment
+    require('./slot'),                      // 7: slot, overbooking, urgency and duplicated appointment
 ];
 
 //Phase 2 - write in order:

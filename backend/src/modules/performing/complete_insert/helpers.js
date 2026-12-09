@@ -126,6 +126,49 @@ function legacyToFail(response){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// CAN OVERBOOK (pure overbooking condition of checkSlot):
+// True if overbooking was requested and the user can force it (role 1 / 2 or concession 23).
+//--------------------------------------------------------------------------------------------------------------------//
+function canOverbook(overbooking, session){
+    const concession = Array.isArray(session.concession) ? session.concession : [];
+    return overbooking === true && (session.role == 1 || session.role == 2 || concession.includes(23));
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// ALLOWS URGENCY (pure checkUrgency, insert):
+// Urgent appointments can be coordinated in any slot. Not urgent appointments cannot be in an urgency slot.
+//--------------------------------------------------------------------------------------------------------------------//
+function allowsUrgency(slot, urgency){
+    return urgency === true || slot.urgency !== true;
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// FIND OVERLAPPED (pure checkSlot):
+// Returns the first A01 appointment of the slot that overlaps [start, end), or null. Same three cases as checkSlot,
+// but comparing Date objects (without datetimeFulCalendarFormater, that mixes local and UTC time and assumes
+// that end is on the same day).
+//--------------------------------------------------------------------------------------------------------------------//
+async function findOverlapped(slotId, start, end){
+    const appointments = require('../../appointments/schemas');
+
+    return await appointments.Model.findOne({
+        fk_slot     : slotId,
+        flow_state  : 'A01',        // Only coordinated appointments, not canceled or suspended.
+        $or: [
+            // Case 1: the existing appointment starts inside the new one.
+            { start: { $gte: start, $lt: end } },
+            // Case 2: the existing appointment ends inside the new one.
+            { end: { $gt: start, $lte: end } },
+            // Case 3: the existing appointment contains the new one.
+            { start: { $lt: start }, end: { $gt: end } }
+        ]
+    }, { _id: 1 }).exec();
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 // TO OBJECT ID:
 //--------------------------------------------------------------------------------------------------------------------//
 function toObjectId(id){
@@ -143,6 +186,9 @@ module.exports = {
     validateNew,
     runLegacy,
     legacyToFail,
-    toObjectId
+    toObjectId,
+    canOverbook,
+    allowsUrgency,
+    findOverlapped
 };
 //--------------------------------------------------------------------------------------------------------------------//
