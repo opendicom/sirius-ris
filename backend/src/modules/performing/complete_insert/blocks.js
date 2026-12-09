@@ -10,7 +10,7 @@ const phase1 = [
     require('./service'),                   // 3: service (or deduce it by branch + modality + equipment) -> needs 2
     // require('./patient'),                // 4: person + user (patient)
     // require('./procedure'),              // 5: procedure
-    // require('./start_end'),              // 6: start / end
+    require('./start_end'),                 // 6: start / end
     // require('./slot'),                   // 7: slot, overbooking, urgency and duplicated appointment
 ];
 
