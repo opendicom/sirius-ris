@@ -12,12 +12,12 @@ const phase1 = [
     require('./procedure'),                 // 5: procedure
     require('./start_end'),                 // 6: start / end
     require('./slot'),                      // 7: slot, overbooking, urgency and duplicated appointment
+    require('./appointment'),               // 9: study IUID + appointment
 ];
 
 //Phase 2 - write in order:
 const phase2 = [
     require('./create_marked'),             // 8: person > user > procedure > slot
-    // require('./appointment'),            // 9: study IUID + appointment
     // require('./performing'),             // 10: performing
 ];
 

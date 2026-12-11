@@ -7,6 +7,7 @@
 //--------------------------------------------------------------------------------------------------------------------//
 //Import external modules:
 const mongoose = require('mongoose');
+const moment   = require('moment');
 const slots         = require('../../slots/schemas');
 const appointments  = require('../../appointments/schemas');
 
@@ -195,6 +196,39 @@ async function findOverlappedByEquipment(equipmentId, start, end){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// BUILD STUDY IUID (pure setStudyIUID):
+// Same structure as the legacy: 2.16.<country_code>.2.<structure_id>.72769.<timestamp>.<accession_number>[.suffixes]
+// The branch overrides country_code / structure_id of the organization and adds its suffix after the organization one.
+// Uses the documents resolved in phase 1 (no queries). Returns { study_iuid, accession_number, valid }.
+//--------------------------------------------------------------------------------------------------------------------//
+//Same regex as setStudyIUID, without the g flag (a global regex keeps lastIndex between calls):
+const STUDY_IUID_REGEX = /^([0-9].([0-9]){2}.([0-9]){3}.[0-9].([0-9]){8}.([0-9]){5}.([0-9]){14})/;
+
+function buildStudyIUID(organization, branch){
+    const filled = (value) => value !== undefined && value !== null && value !== '';
+
+    let country_code = filled(organization.country_code) ? organization.country_code : undefined;
+    let structure_id = filled(organization.structure_id) ? organization.structure_id : undefined;
+    let suffix       = filled(organization.suffix) ? '.' + organization.suffix : '';
+
+    if(branch){
+        if(filled(branch.country_code)){ country_code = branch.country_code; }
+        if(filled(branch.structure_id)){ structure_id = branch.structure_id; }
+        if(filled(branch.suffix)){ suffix = suffix + '.' + branch.suffix; }
+    }
+
+    //Accession number [OBR-18] (00080050): 16 chars max, four digits of fractional seconds (like the legacy):
+    const now              = moment();
+    const timestamp        = now.format('YYYYMMDDHHmmss', { trim: false });
+    const accession_number = now.format('YYMMDDHHmmssSSSS', { trim: false });
+
+    const study_iuid = '2.16.' + country_code + '.2.' + structure_id + '.72769.' + timestamp + '.' + accession_number + suffix;
+
+    return { study_iuid: study_iuid, accession_number: accession_number, valid: STUDY_IUID_REGEX.test(study_iuid) };
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 // TO OBJECT ID:
 //--------------------------------------------------------------------------------------------------------------------//
 function toObjectId(id){
@@ -216,6 +250,7 @@ module.exports = {
     canOverbook,
     allowsUrgency,
     findOverlapped,
-    findOverlappedByEquipment
+    findOverlappedByEquipment,
+    buildStudyIUID
 };
 //--------------------------------------------------------------------------------------------------------------------//

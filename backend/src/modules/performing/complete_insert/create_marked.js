@@ -1,9 +1,9 @@
 //--------------------------------------------------------------------------------------------------------------------//
 // BLOCK 8 - CREATE MARKED (phase 2):
-// Saves what phase 1 marked to create, in order: person > user > procedure > slot, and applies the update of an
-// existing user (patient permission in the imaging organization). Stops at the first error (the handler runs the rollback).
-// Reads : ctx.toCreate.person / user / procedure / slot | ctx.toUpdate.user
-// Saves : ctx.resolved.person / user / procedure / slot (saved documents) + alias ctx.resolved.patient (user)
+// Saves what phase 1 marked to create, in order: person > user > procedure > slot > appointment, and applies the update
+// of an existing user (patient permission in the imaging organization). Stops at the first error (the handler runs the rollback).
+// Reads : ctx.toCreate.person / user / procedure / slot / appointment | ctx.toUpdate.user
+// Saves : ctx.resolved.person / user / procedure / slot / appointment (saved documents) + alias ctx.resolved.patient (user)
 //         ctx.created | ctx.updated (for the rollback)
 //--------------------------------------------------------------------------------------------------------------------//
 //Import complete insert results and writes:
@@ -11,7 +11,7 @@ const { ok } = require('./result');
 const writes = require('./writes');
 
 //Creation order: the user references the person (fk_person). The _id were generated in phase 1.
-const ORDER = ['person', 'user', 'procedure', 'slot'];
+const ORDER = ['person', 'user', 'procedure', 'slot', 'appointment'];
 
 module.exports = async (ctx) => {
     for(const key of ORDER){
