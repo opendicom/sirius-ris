@@ -722,15 +722,24 @@ const CompleteInsertValidator = [
         .isObject()
         .withMessage(currentLang.ris.schema_validator.isRequired + ' | "procedure" (Object).'),
 
+    //Identification of the procedure (block 5 searches in this order): code (fixed, from the external RIS) > snomed > name.
+    //Only the name is required (every procedure has one, but it can be edited)
+    body('procedure.code')
+        .optional({ checkFalsy: true })
+        .trim()
+        .isLength({ min: 3, max: 40 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "procedure.code" (min: 3, max: 40 [chars]).'),
+
+    body('procedure.snomed')
+        .optional({ checkFalsy: true })
+        .trim()
+        .isLength({ min: 3, max: 40 })
+        .withMessage(currentLang.ris.schema_validator.isLength + ' | "procedure.snomed" (min: 3, max: 40 [chars]).'),
+
     body('procedure.name')
         .trim()
         .isLength({ min: 3, max: 70 })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "procedure.name" (min: 3, max: 70 [chars]).'),
-
-    body('procedure.code')
-        .trim()
-        .isLength({ min: 3, max: 40 })
-        .withMessage(currentLang.ris.schema_validator.isLength + ' | "procedure.code" (min: 3, max: 40 [chars]).'),
 
     //Optional: if sent, it must match the minutes between start and end. If not, block 6 uses end - start:
     body('procedure.duration')
