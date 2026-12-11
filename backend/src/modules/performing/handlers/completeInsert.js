@@ -14,8 +14,9 @@ const mainSettings  = mainServices.getFileSettings();                           
 const currentLang   = require('../../../main.languages')(mainSettings.language);    // Language Module
 
 //Import complete insert blocks and results:
-const blocks    = require('../complete_insert/blocks');
-const { fail }  = require('../complete_insert/result');
+const blocks        = require('../complete_insert/blocks');
+const { fail }      = require('../complete_insert/result');
+const buildResponse = require('../complete_insert/response');
 
 module.exports = async (req, res) => {
     //Check validation result (express-validator).
@@ -58,8 +59,8 @@ module.exports = async (req, res) => {
         }
     }
 
-    //TEMPORARY RESPONSE (block 11 replaces it with the _ids and created / reused):
-    return res.status(200).send({ success: true, data: ctx.input });
+    //RESPONSE (block 11): _id of each element + created / updated / reused:
+    return res.status(200).send({ success: true, message: currentLang.db.insert_success, data: buildResponse(ctx) });
 }
 
 //--------------------------------------------------------------------------------------------------------------------//
