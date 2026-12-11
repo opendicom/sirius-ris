@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------------------------//
 // BLOCK 4 - PATIENT: PERSON + USER (phase 1):
-// Reads : ctx.input.patient | ctx.resolved.imaging.organization
+// Reads : ctx.input.patient.person | ctx.input.patient.user | ctx.resolved.imaging.organization
 // Saves : ctx.resolved.person or ctx.toCreate.person | ctx.resolved.user (+ alias ctx.resolved.patient, used by block 7)
 //         or ctx.toCreate.user | ctx.toUpdate.user
 //--------------------------------------------------------------------------------------------------------------------//
@@ -19,8 +19,13 @@ const users  = require('../../users/schemas');
 const PATIENT_ROLE = 9;
 
 module.exports = async (ctx) => {
-    const patient      = ctx.input.patient;
+    const patient      = ctx.input.patient.person;
+    const userInput    = ctx.input.patient.user || {};
     const organization = ctx.resolved.imaging.organization._id;
+
+    //Patient permission: always at organization level.
+    //(patient permission exception in modules.services). patient.user.permissions only is checked by the validator:
+    const permission = { organization: organization, role: PATIENT_ROLE };
 
     //----------------------------------------------------------------------------------------------------------------//
     // PERSON (documents[0]):
@@ -44,13 +49,14 @@ module.exports = async (ctx) => {
     } else {
         //Not found -> to create (new Model() already has its _id, so the user can reference it):
         person = new people.Model({
-            documents   : patient.documents,
-            name_01     : patient.name_01,
-            name_02     : patient.name_02,
-            surname_01  : patient.surname_01,
-            surname_02  : patient.surname_02,
-            birth_date  : new Date(patient.birth_date),
-            gender      : patient.gender
+            documents       : patient.documents,
+            name_01         : patient.name_01,
+            name_02         : patient.name_02,
+            surname_01      : patient.surname_01,
+            surname_02      : patient.surname_02,
+            birth_date      : new Date(patient.birth_date),
+            gender          : patient.gender,
+            phone_numbers   : patient.phone_numbers
         });
 
         const invalid = helpers.validateNew(person, 'patient (person)');
@@ -68,13 +74,12 @@ module.exports = async (ctx) => {
     if(user){
         //Found -> reuse:
         ctx.resolved.user    = user;
-        ctx.resolved.patient = user;     
+        ctx.resolved.patient = user;
 
         //Without patient permission in this organization -> add it (revert in rollback):
         const hasPermission = user.permissions.some(p => p.role === PATIENT_ROLE && helpers.sameId(p.organization, organization));
 
         if(!hasPermission){
-            const permission = { organization: organization, role: PATIENT_ROLE };
             ctx.toUpdate.user = {
                 Model   : users.Model,
                 _id     : user._id,
@@ -86,8 +91,9 @@ module.exports = async (ctx) => {
         //Not found -> to create:
         const newUser = new users.Model({
             fk_person   : person._id,
-            password    : crypto.randomBytes(24).toString('base64url'),
-            permissions : [ { organization: organization, role: PATIENT_ROLE } ],
+            password    : userInput.password || crypto.randomBytes(24).toString('base64url'),
+            email       : userInput.email || undefined,
+            permissions : [ permission ],
             status      : true
         });
 
@@ -99,4 +105,3 @@ module.exports = async (ctx) => {
 
     return ok();
 };
-
