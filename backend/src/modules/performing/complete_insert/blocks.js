@@ -18,7 +18,7 @@ const phase1 = [
 //Phase 2 - write in order:
 const phase2 = [
     require('./create_marked'),             // 8: person > user > procedure > slot
-    // require('./performing'),             // 10: performing
+    require('./performing'),                // 10: performing
 ];
 
 //Rollback (block 12): reverts ctx.updated (applies each revert) and deletes ctx.created, both in reverse order.
