@@ -47,7 +47,7 @@ module.exports = async (ctx) => {
         const hasEquipment = doc.fk_equipments.some(id => helpers.sameId(id, equipment._id));
 
         if(!hasModality || !hasEquipment){
-            return fail(422, 'imaging.service ' + input.imaging.service + ' does not have the modality ' + input.modality + ' and the equipment ' + input.equipment + '.');
+            return fail(422, 'imaging.service ' + input.imaging.service + ' does not have the modality ' + modality.code_value + ' and the equipment ' + equipment.name + '.');
         }
     } else {
         //Deduced by branch + modality + equipment:
