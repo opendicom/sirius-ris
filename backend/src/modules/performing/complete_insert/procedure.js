@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------------------------//
 // BLOCK 5 - PROCEDURE (phase 1):
-// Searched in imaging organization + branch + modality: by code if sent, otherwise by name (case insensitive).
+// Searched in imaging organization + branch + modality. Priority: code > snomed > name (case insensitive).
 // Reads : ctx.input.procedure | ctx.resolved.imaging / modality / equipment
 // Saves : ctx.resolved.procedure or ctx.toCreate.procedure | ctx.resolved.duration (saved if exists, body if new)
 //--------------------------------------------------------------------------------------------------------------------//
@@ -20,10 +20,34 @@ function sameName(name){
 }
 //--------------------------------------------------------------------------------------------------------------------//
 
+//--------------------------------------------------------------------------------------------------------------------//
+// SEARCH KEY:
+// The first identifier sent is the one used: code > snomed > name.
+//--------------------------------------------------------------------------------------------------------------------//
+function searchKey(input){
+    if(input.code)  { return { field: 'code',   filter: { code: input.code },           label: 'code ' + input.code }; }
+    if(input.snomed){ return { field: 'snomed', filter: { snomed: input.snomed },       label: 'snomed ' + input.snomed }; }
+    return                   { field: 'name',   filter: { name: sameName(input.name) }, label: 'name ' + input.name };
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// BODY DURATION (minutes):
+// procedure.duration if sent (the validator checks it matches start/end), otherwise deduced from end - start.
+//--------------------------------------------------------------------------------------------------------------------//
+function bodyDuration(input){
+    if(input.procedure.duration !== undefined){ return Number(input.procedure.duration); }
+
+    const shared = input.shared || {};
+    return Math.round((new Date(shared.end_datetime) - new Date(shared.start_datetime)) / 60000);
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
 module.exports = async (ctx) => {
     const input = ctx.input.procedure;
     const { imaging, modality, equipment } = ctx.resolved;
-    const label = input.code ? 'code ' + input.code : 'name ' + input.name;
+    const key = searchKey(input);
+    const label = key.label;
 
     //Base filter: same organization, branch and modality:
     const base = {
@@ -33,12 +57,12 @@ module.exports = async (ctx) => {
     };
 
     //----------------------------------------------------------------------------------------------------------------//
-    // SEARCH (by code if sent, otherwise by name):
+    // SEARCH (code > snomed > name):
     //----------------------------------------------------------------------------------------------------------------//
-    const found = await procedures.Model.find({ ...base, ...(input.code ? { code: input.code } : { name: sameName(input.name) }) }).limit(2).exec();
+    const found = await procedures.Model.find({ ...base, ...key.filter }).limit(2).exec();
 
     if(found.length > 1){
-        return fail(422, 'procedure ambiguous (more than one procedure with ' + label + '), send the code.');
+        return fail(422, 'procedure ambiguous (more than one procedure with ' + label + ')' + (key.field === 'code' ? '.' : ', send the code.'));
     }
 
     //----------------------------------------------------------------------------------------------------------------//
@@ -54,7 +78,7 @@ module.exports = async (ctx) => {
         //The equipment must be allowed in the procedure:
         const allowed = procedure.equipments.find(e => helpers.sameId(e.fk_equipment, equipment._id));
         if(!allowed){
-            return fail(422, 'procedure ' + label + ' does not allow the equipment ' + ctx.input.equipment + '.');
+            return fail(422, 'procedure ' + label + ' does not allow the equipment ' + equipment.AET + '.');
         }
 
         ctx.resolved.procedure = procedure;
@@ -65,12 +89,17 @@ module.exports = async (ctx) => {
     //----------------------------------------------------------------------------------------------------------------//
     // NOT FOUND -> to create:
     //----------------------------------------------------------------------------------------------------------------//
-    //Searched by code and not found: the name must not exist:
-    if(input.code){
-        const existing = await helpers.findDuplicated(procedures.Model, { ...base, name: sameName(input.name) }, { _id: 1, code: 1 });
+    //Searched by code or snomed and not found: the name must not exist:
+    if(key.field !== 'name'){
+        const existing = await helpers.findDuplicated(procedures.Model, { ...base, name: sameName(input.name) }, { _id: 1, code: 1, snomed: 1 });
         if(existing){
-            return fail(422, 'procedure ' + input.name + ' already exists with another code (' + (existing.code || 'no code') + ').');
+            return fail(422, 'procedure ' + input.name + ' already exists with another ' + key.field + ' (' + (existing[key.field] || 'no ' + key.field) + ').');
         }
+    }
+
+    const duration = bodyDuration(ctx.input);
+    if(!Number.isInteger(duration) || duration < 1){
+        return fail(422, 'procedure duration is not valid: send "procedure.duration" or a valid start/end.');
     }
 
     const procedure = new procedures.Model({
@@ -78,7 +107,8 @@ module.exports = async (ctx) => {
         fk_modality         : modality._id,
         name                : input.name,
         code                : input.code,
-        equipments          : [ { fk_equipment: equipment._id, duration: input.duration } ],
+        snomed              : input.snomed,
+        equipments         : [ { fk_equipment: equipment._id, duration: duration } ],
         has_interview       : false,
         informed_consent    : false,
         status              : true
@@ -88,7 +118,7 @@ module.exports = async (ctx) => {
     if(invalid){ return invalid; }
 
     ctx.toCreate.procedure = procedure;
-    ctx.resolved.duration  = input.duration;     // New procedure: duration of the body.
+    ctx.resolved.duration  = duration;     // New procedure: duration of the body (sent or deduced from start/end).
 
     return ok();
 };
