@@ -16,7 +16,7 @@ const phase1 = [
 
 //Phase 2 - write in order:
 const phase2 = [
-    // require('./create_marked'),          // 8: person > user > procedure > slot
+    require('./create_marked'),             // 8: person > user > procedure > slot
     // require('./appointment'),            // 9: study IUID + appointment
     // require('./performing'),             // 10: performing
 ];
