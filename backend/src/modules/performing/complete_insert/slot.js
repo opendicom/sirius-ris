@@ -2,7 +2,7 @@
 // BLOCK 7 - SLOT (phase 1):
 // Duplicated appointment, slot that contains the appointment (or minimal slot to create), urgency and overlapping.
 // Reads : ctx.resolved.imaging (organization, branch, service) | equipment | start | end | patient
-//         ctx.input.urgency | ctx.input.overbooking | ctx.req.decoded.session
+//         ctx.input.shared.urgency | ctx.input.shared.overbooking | ctx.req.decoded.session
 // Saves : ctx.resolved.slot (existing document) OR ctx.toCreate.slot (new slots.Model, not saved)
 // Uses the pure versions of isDuplicated, checkSlot and checkUrgency of helpers.js (not the legacy ones).
 //--------------------------------------------------------------------------------------------------------------------//
@@ -29,9 +29,11 @@ function getPatient(ctx){
 //--------------------------------------------------------------------------------------------------------------------//
 
 module.exports = async (ctx) => {
-    const { imaging, equipment, start, end } = ctx.resolved;
-    const urgency     = ctx.input.urgency === true;
-    const overbooking = helpers.canOverbook(ctx.input.overbooking, ctx.req.decoded.session);
+       const { imaging, equipment, start, end } = ctx.resolved;
+    const { shared }  = ctx.input;
+    const urgency     = shared.urgency === true;
+    //Overbooking: not sent or true = allowed | false = not allowed (the user still needs the permission):
+    const overbooking = helpers.canOverbook(shared.overbooking !== false, ctx.req.decoded.session);
 
     //----------------------------------------------------------------------------------------------------------------//
     // DUPLICATED APPOINTMENT
@@ -68,9 +70,24 @@ module.exports = async (ctx) => {
     .exec();
 
     //----------------------------------------------------------------------------------------------------------------//
-    // NO SLOT CONTAINS THE APPOINTMENT -> MINIMAL SLOT TO CREATE:
+    // URGENCY
+    // The first slot (earliest start) that the urgency allows. Urgent: any slot. Not urgent: not an urgency slot.
     //----------------------------------------------------------------------------------------------------------------//
-    if(candidates.length === 0){
+    const slot = candidates.find(candidate => helpers.allowsUrgency(candidate, urgency));
+
+    //----------------------------------------------------------------------------------------------------------------//
+    // NO SLOT (none contains the appointment, or only urgency slots for a not urgent one) -> MINIMAL SLOT TO CREATE
+    // Without overbooking, no A01 appointment of the equipment can overlap it (in any slot).
+    //----------------------------------------------------------------------------------------------------------------//
+    if(!slot){
+        if(!overbooking){
+            const overlapped = await helpers.findOverlappedByEquipment(equipment._id, start, end);
+
+            if(overlapped){
+                return fail(422, currentLang.ris.unavailable_slot + overlapped._id);
+            }
+        }
+
         //new Model() generates the _id, so block 9 can use it as fk_slot before saving:
         const newSlot = new slots.Model({
             domain: {
@@ -81,7 +98,7 @@ module.exports = async (ctx) => {
             fk_equipment    : equipment._id,
             start           : start,
             end             : end,
-            urgency         : urgency
+            urgency         : urgency       // Always false when it comes from the urgency case.
         });
 
         const invalid = helpers.validateNew(newSlot, 'slot');
@@ -92,22 +109,11 @@ module.exports = async (ctx) => {
     }
 
     //----------------------------------------------------------------------------------------------------------------//
-    // URGENCY
-    // The first slot (earliest start) that the urgency allows. Urgent: any slot. Not urgent: not an urgency slot.
-    //----------------------------------------------------------------------------------------------------------------//
-    const slot = candidates.find(candidate => helpers.allowsUrgency(candidate, urgency));
-
-    if(!slot){
-        //Not urgent appointment and only urgency slots contain it:
-        return fail(422, currentLang.ris.only_urgency_slot);
-    }
-
-    //----------------------------------------------------------------------------------------------------------------//
     // OVERLAPPING WITH A01 APPOINTMENTS OF THE SLOT
     // With overbooking (and permission) it is not checked
     //----------------------------------------------------------------------------------------------------------------//
     if(!overbooking){
-        const overlapped = await helpers.findOverlapped(slot._id, start, end);
+        const overlapped = await helpers.findOverlappedByEquipment(equipment._id, start, end);
 
         if(overlapped){
             return fail(422, currentLang.ris.unavailable_slot + overlapped._id);

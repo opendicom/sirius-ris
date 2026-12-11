@@ -7,6 +7,8 @@
 //--------------------------------------------------------------------------------------------------------------------//
 //Import external modules:
 const mongoose = require('mongoose');
+const slots         = require('../../slots/schemas');
+const appointments  = require('../../appointments/schemas');
 
 //Import complete insert results:
 const { fail } = require('./result');
@@ -169,6 +171,30 @@ async function findOverlapped(slotId, start, end){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// FIND OVERLAPPED BY EQUIPMENT:
+// A01 appointment of the equipment that overlaps [start, end], in any slot of that equipment.
+// Appointments do not save the equipment: first the slots of the equipment that touch the range, then their appointments.
+// "start < end AND end > start" is the same as the 3 cases of the legacy, with open borders (consecutive ones do not overlap).
+//--------------------------------------------------------------------------------------------------------------------//
+async function findOverlappedByEquipment(equipmentId, start, end){
+    const touching = await slots.Model.find({
+        fk_equipment    : equipmentId,
+        start           : { $lt: end },
+        end             : { $gt: start }
+    }, { _id: 1 }).exec();
+
+    if(touching.length === 0){ return null; }
+
+    return await appointments.Model.findOne({
+        fk_slot     : { $in: touching.map(element => element._id) },
+        flow_state  : 'A01',        // Only coordinated appointments, not canceled or suspended.
+        start       : { $lt: end },
+        end         : { $gt: start }
+    }, { _id: 1 }).exec();
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 // TO OBJECT ID:
 //--------------------------------------------------------------------------------------------------------------------//
 function toObjectId(id){
@@ -189,6 +215,7 @@ module.exports = {
     toObjectId,
     canOverbook,
     allowsUrgency,
-    findOverlapped
+    findOverlapped,
+    findOverlappedByEquipment
 };
 //--------------------------------------------------------------------------------------------------------------------//
