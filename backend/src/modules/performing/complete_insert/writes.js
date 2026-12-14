@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------------------------//
 // COMPLETE INSERT WRITES:
-// Shared writes of phase 2.
+// Shared writes of phase 2 and their undo (rollback, block 12).
 // Each write is registered in ctx.created / ctx.updated (for the rollback) BEFORE its log, and the saved document
 // goes to ctx.resolved[key], so the next blocks read everything from ctx.resolved.
 // They return ok() or fail().
@@ -15,9 +15,10 @@ const moduleServices    = require('../../modules.services');                    
 const { ok, fail } = require('./result');
 const helpers = require('./helpers');
 
-//Log events (the same that moduleServices.insert / update use):
+//Log events (the same that moduleServices.insert / update / _delete use):
 const LOG_INSERT = 2;
 const LOG_UPDATE = 3;
+const LOG_DELETE = 4;
 
 //--------------------------------------------------------------------------------------------------------------------//
 // SAVE LOG:
@@ -29,6 +30,25 @@ async function saveLog(ctx, event, Model, _id){
     const element = { type: Model.modelName, _id: _id };
     const { result } = await helpers.runLegacy(moduleServices.insertLog, ctx, ctx.req.body, event, element);
     return result === true;
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// SAVE UNDO LOG (rollback):
+// The undo is already done when its log is saved: if the log fails (or throws), it is only reported in the console.
+//--------------------------------------------------------------------------------------------------------------------//
+async function saveUndoLog(ctx, event, Model, _id, key){
+    let saved = false;
+
+    try {
+        saved = await saveLog(ctx, event, Model, _id);
+    } catch(err) {
+        saved = false;
+    }
+
+    if(!saved){
+        mainServices.sendConsoleMessage('ERROR', currentLang.db.insert_error_log + ' [complete-insert rollback: ' + key + ' ' + _id + ']');
+    }
 }
 //--------------------------------------------------------------------------------------------------------------------//
 
@@ -92,6 +112,52 @@ async function applyUpdate(ctx, key, change){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// REMOVE CREATED (rollback):
+// Deletes a document saved in this request: { key, Model, _id } of ctx.created.
+// Direct findOneAndDelete (not the legacy _delete): it responds by itself and checks references, and the rollback
+// deletes in reverse order, so the documents of this request that referenced it are already deleted.
+// If it is not there anymore, there is nothing to undo (ok, without log).
+//--------------------------------------------------------------------------------------------------------------------//
+async function removeCreated(ctx, entry){
+    const { key, Model, _id } = entry;
+    let doc;
+
+    try {
+        doc = await Model.findOneAndDelete({ _id: _id }).exec();
+    } catch(err) {
+        mainServices.sendConsoleMessage('ERROR', currentLang.db.delete_error + ' [complete-insert rollback: ' + key + ' ' + _id + ']', err);
+        return fail(500, currentLang.db.delete_error, { element: key, error: err.message });
+    }
+
+    if(doc){ await saveUndoLog(ctx, LOG_DELETE, Model, _id, key); }
+
+    return ok();
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
+// REVERT UPDATE (rollback):
+// Applies the revert of an update of this request: { key, Model, _id, revert } of ctx.updated.
+// If the document is not there anymore, there is nothing to undo (ok, without log).
+//--------------------------------------------------------------------------------------------------------------------//
+async function revertUpdate(ctx, entry){
+    const { key, Model, _id, revert } = entry;
+    let doc;
+
+    try {
+        doc = await Model.findOneAndUpdate({ _id: _id }, revert, { new: true }).exec();
+    } catch(err) {
+        mainServices.sendConsoleMessage('ERROR', currentLang.db.update_error + ' [complete-insert rollback: ' + key + ' ' + _id + ']', err);
+        return fail(500, currentLang.db.update_error, { element: key, error: err.message });
+    }
+
+    if(doc){ await saveUndoLog(ctx, LOG_UPDATE, Model, _id, key); }
+
+    return ok();
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 // Export writes:
-module.exports = { saveNew, applyUpdate };
+module.exports = { saveNew, applyUpdate, removeCreated, revertUpdate };
 //--------------------------------------------------------------------------------------------------------------------//

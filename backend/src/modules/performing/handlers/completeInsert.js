@@ -53,9 +53,10 @@ module.exports = async (req, res) => {
         const result = await runBlock(block, ctx);
 
         if(!result.success){
-            //Delete what was created in this request (reverse order):
-            await runRollback(ctx);
-            return sendFail(res, result);
+            //Undo what was written in this request (block 12, reverse order).
+            //If something could not be undone, it goes in the response (rollback_pending) with the original error:
+            const pending = await runRollback(ctx);
+            return sendFail(res, pending.length > 0 ? { ...result, rollback_pending: pending } : result);
         }
     }
 
@@ -79,14 +80,26 @@ async function runBlock(block, ctx){
 
 //--------------------------------------------------------------------------------------------------------------------//
 // RUN ROLLBACK:
-// If the rollback fails, it is logged with what was created (the original error is still returned).
+// Returns what could not be undone (empty array = all undone) and reports it in the console.
+// The rollback never throws, but if it did, everything written in this request is reported as pending.
 //--------------------------------------------------------------------------------------------------------------------//
 async function runRollback(ctx){
+    let pending;
+
     try {
-        await blocks.rollback(ctx);
+        pending = await blocks.rollback(ctx);
     } catch(err) {
-        mainServices.sendConsoleMessage('ERROR', 'complete-insert rollback: ' + JSON.stringify({ created: ctx.created, updated: ctx.updated }), err);
+        pending = [
+            ...ctx.created.map(entry => ({ element: entry.key, _id: entry._id, action: 'delete', error: err.message })),
+            ...ctx.updated.map(entry => ({ element: entry.key, _id: entry._id, action: 'revert', error: err.message }))
+        ];
     }
+
+    if(pending.length > 0){
+        mainServices.sendConsoleMessage('ERROR', 'complete-insert rollback pending: ' + JSON.stringify(pending));
+    }
+
+    return pending;
 }
 //--------------------------------------------------------------------------------------------------------------------//
 

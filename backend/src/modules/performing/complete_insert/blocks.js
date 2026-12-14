@@ -21,9 +21,9 @@ const phase2 = [
     require('./performing'),                // 10: performing
 ];
 
-//Rollback (block 12): reverts ctx.updated (applies each revert) and deletes ctx.created, both in reverse order.
-//Empty until block 12 is done:
-const rollback = async (ctx) => {};
+//Rollback (block 12): only if write phase fails. Deletes ctx.created and reverts ctx.updated, both in reverse order.
+//Returns what could not be undone (empty array = all undone):
+const rollback = require('./rollback');     // 12: rollback
 
 //--------------------------------------------------------------------------------------------------------------------//
 // Export blocks:
