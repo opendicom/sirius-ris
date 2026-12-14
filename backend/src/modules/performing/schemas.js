@@ -344,7 +344,8 @@ const dateTimeMessage = (field) => currentLang.ris.schema_validator.isRequired +
 
 //--------------------------------------------------------------------------------------------------------------------//
 // DOMAIN RULES:
-// organization / branch / service of a domain. Imaging: required. Referring and reporting: optional
+// organization / branch / service of a domain. Imaging: organization and branch required, service optional
+// (block 3 deduces it by branch + modality + equipment). Referring and reporting: optional
 // (block 1 takes the imaging values for what is not sent).
 // Same lengths as their modules: organizations and branches short_name (3-32), services name (3-64).
 //--------------------------------------------------------------------------------------------------------------------//
@@ -360,7 +361,10 @@ const domainRules = (prefix, required) => Object.keys(domainLengths).map(field =
     const { min, max } = domainLengths[field];
     const rule = body(prefix + '.' + field);
 
-    return (required ? rule : rule.optional({ checkFalsy: true }))
+    //imaging.service is optional: if it is not sent, block 3 deduces it (branch + modality + equipment):
+    const isRequired = required && field !== 'service';
+
+    return (isRequired ? rule : rule.optional({ checkFalsy: true }))
         .trim()
         .isLength({ min, max })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "' + prefix + '.' + field + '" (min: ' + min + ', max: ' + max + ' [chars]).');
