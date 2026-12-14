@@ -306,7 +306,7 @@ const Validator = [
 //--------------------------------------------------------------------------------------------------------------------//
 // COMPLETE INSERT - VALIDATION RULES (EXPRESS-VALIDATOR):
 // Body of POST /performing/complete-insert (tentative body). Checks that the body brings everything
-// the models need as required. Elements arrive by unique data, not by Mongo _id (they are resolved in phase 1).
+// the models need as required. Elements arrive by unique data, not by Mongo _id (they are resolved in read phase).
 //--------------------------------------------------------------------------------------------------------------------//
 //Validator messages:
 

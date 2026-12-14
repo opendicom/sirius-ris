@@ -1,5 +1,5 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 2 - MODALITY / EQUIPMENT (phase 1):
+// BLOCK 2 - MODALITY / EQUIPMENT (read phase):
 // Reads : ctx.input.modality.code_value | ctx.input.equipment (aet / name) | ctx.resolved.imaging.branch
 // Saves : ctx.resolved.modality | ctx.resolved.equipment  (documents)
 //--------------------------------------------------------------------------------------------------------------------//

@@ -1,5 +1,5 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 7 - SLOT (phase 1):
+// BLOCK 7 - SLOT (read phase):
 // Duplicated appointment, slot that contains the appointment (or minimal slot to create), urgency and overlapping.
 // Reads : ctx.resolved.imaging (organization, branch, service) | equipment | start | end | patient
 //         ctx.input.shared.urgency | ctx.input.shared.overbooking | ctx.req.decoded.session

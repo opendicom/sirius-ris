@@ -1,5 +1,5 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 6 - START / END (phase 1):
+// BLOCK 6 - START / END (read phase):
 // Calculates the start and end of the appointment from "shared.start_datetime" and the duration resolved by block 5.
 // Reads : ctx.input.shared.start_datetime | ctx.resolved.duration
 // Saves : ctx.resolved.start | ctx.resolved.end

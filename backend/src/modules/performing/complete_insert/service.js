@@ -1,5 +1,5 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 3 - SERVICE (phase 1):
+// BLOCK 3 - SERVICE (read phase):
 // Reads : ctx.input.*.service | ctx.resolved.imaging / referring / reporting / modality / equipment / sessionDomain
 // Saves : ctx.resolved.imaging.service | ctx.resolved.reporting.service | ctx.resolved.referring.service
 //--------------------------------------------------------------------------------------------------------------------//

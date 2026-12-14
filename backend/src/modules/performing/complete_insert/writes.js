@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------------------------//
 // COMPLETE INSERT WRITES:
-// Shared writes of phase 2 and their undo (rollback, block 12).
+// Shared writes of write phase and their undo (rollback, block 12).
 // Each write is registered in ctx.created / ctx.updated (for the rollback) BEFORE its log, and the saved document
 // goes to ctx.resolved[key], so the next blocks read everything from ctx.resolved.
 // They return ok() or fail().
@@ -54,7 +54,7 @@ async function saveUndoLog(ctx, event, Model, _id, key){
 
 //--------------------------------------------------------------------------------------------------------------------//
 // SAVE NEW:
-// Saves a document marked "to create" in phase 1 (new Model() with its _id already generated).
+// Saves a document marked "to create" in read phase (new Model() with its _id already generated).
 // It uses save() so the pre save hooks run (e.g. the password hash of users).
 //--------------------------------------------------------------------------------------------------------------------//
 async function saveNew(ctx, key, doc){
@@ -81,7 +81,7 @@ async function saveNew(ctx, key, doc){
 
 //--------------------------------------------------------------------------------------------------------------------//
 // APPLY UPDATE:
-// Applies an update marked in phase 1: { Model, _id, update, revert }.
+// Applies an update marked in read phase: { Model, _id, update, revert }.
 //--------------------------------------------------------------------------------------------------------------------//
 async function applyUpdate(ctx, key, change){
     const { Model, _id, update, revert } = change;
@@ -94,7 +94,7 @@ async function applyUpdate(ctx, key, change){
         return fail(500, currentLang.db.update_error, { element: key, error: err.message });
     }
 
-    //Found in phase 1 but not anymore (deleted between both phases): nothing was modified.
+    //Found in read phase but not anymore (deleted between both phases): nothing was modified.
     if(!doc){
         return fail(500, currentLang.db.update_error, { element: key, error: currentLang.db.id_no_results });
     }

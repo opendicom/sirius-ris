@@ -1,5 +1,5 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 5 - PROCEDURE (phase 1):
+// BLOCK 5 - PROCEDURE (read phase):
 // Searched in imaging organization + branch + modality. Priority: code > snomed > name (case insensitive).
 // Reads : ctx.input.procedure | ctx.resolved.imaging / modality / equipment
 // Saves : ctx.resolved.procedure or ctx.toCreate.procedure | ctx.resolved.duration (saved if exists, body if new)

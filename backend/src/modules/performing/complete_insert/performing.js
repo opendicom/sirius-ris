@@ -1,5 +1,5 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 10 - PERFORMING (phase 2):
+// BLOCK 10 - PERFORMING (write phase):
 // Creates the performing of the appointment.
 // Reads : ctx.resolved.appointment | equipment | procedure | start | ctx.input.shared.urgency
 // Saves : ctx.resolved.performing (saved document) | ctx.created (for the rollback), with its log (writes.saveNew)

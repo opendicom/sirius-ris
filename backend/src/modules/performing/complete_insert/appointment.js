@@ -1,7 +1,7 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 9 - APPOINTMENT (phase 1):
-// Builds the appointment (A01) with everything resolved in phase 1 (study IUID included) and validates it without
-// saving. Block 8 saves it in phase 2, after the slot.
+// BLOCK 9 - APPOINTMENT (read phase):
+// Builds the appointment (A01) with everything resolved in read phase (study IUID included) and validates it without
+// saving. Block 8 saves it in write phase, after the slot.
 // Reads : ctx.resolved.imaging / referring / reporting | patient (or toCreate.user) | slot (or toCreate.slot)
 //         procedure (or toCreate.procedure) | start | end | overbooking | ctx.input.shared.urgency | ctx.input.appointments
 // Saves : ctx.toCreate.appointment (new appointments.Model, not saved)

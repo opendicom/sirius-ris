@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 12 - ROLLBACK (phase 2, only when a creation block fails):
-// Undoes what phase 2 wrote in this request, in reverse order: first it deletes ctx.created (the last created first)
+// BLOCK 12 - ROLLBACK (write phase, only when a creation block fails):
+// Undoes what write phase wrote in this request, in reverse order: first it deletes ctx.created (the last created first)
 // and then it reverts ctx.updated (the last updated first). Today this is exactly the reverse of the write order:
 // an updated user means the person already existed, so everything in ctx.created was saved after it.
 // It stops at the first error: what comes next is what that element references (e.g. the person of a user that could

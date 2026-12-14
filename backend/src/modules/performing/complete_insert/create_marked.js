@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 8 - CREATE MARKED (phase 2):
-// Saves what phase 1 marked to create, in order: person > user > procedure > slot > appointment, and applies the update
+// BLOCK 8 - CREATE MARKED (write phase):
+// Saves what read phase marked to create, in order: person > user > procedure > slot > appointment, and applies the update
 // of an existing user (patient permission in the imaging organization). Stops at the first error (the handler runs the rollback).
 // Reads : ctx.toCreate.person / user / procedure / slot / appointment | ctx.toUpdate.user
 // Saves : ctx.resolved.person / user / procedure / slot / appointment (saved documents) + alias ctx.resolved.patient (user)
@@ -10,12 +10,12 @@
 const { ok } = require('./result');
 const writes = require('./writes');
 
-//Creation order: the user references the person (fk_person). The _id were generated in phase 1.
+//Creation order: the user references the person (fk_person). The _id were generated in read phase.
 const ORDER = ['person', 'user', 'procedure', 'slot', 'appointment'];
 
 module.exports = async (ctx) => {
     for(const key of ORDER){
-        //Marked to create (new Model() of phase 1):
+        //Marked to create (new Model() of read phase):
         if(ctx.toCreate[key]){
             const result = await writes.saveNew(ctx, key, ctx.toCreate[key]);
             if(!result.success){ return result; }

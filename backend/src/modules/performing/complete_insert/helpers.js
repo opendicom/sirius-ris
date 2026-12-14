@@ -86,7 +86,7 @@ async function getSessionDomain(session){
 
 //--------------------------------------------------------------------------------------------------------------------//
 // VALIDATE NEW DOCUMENT:
-// Runs the mongoose validation of a document marked "to create" without saving it (phase 1).
+// Runs the mongoose validation of a document marked "to create" without saving it (read phase).
 // Returns fail(422) with the errors, or null if it is valid.
 //--------------------------------------------------------------------------------------------------------------------//
 function validateNew(doc, label){
@@ -199,7 +199,7 @@ async function findOverlappedByEquipment(equipmentId, start, end){
 // BUILD STUDY IUID (pure setStudyIUID):
 // Same structure as the legacy: 2.16.<country_code>.2.<structure_id>.72769.<timestamp>.<accession_number>[.suffixes]
 // The branch overrides country_code / structure_id of the organization and adds its suffix after the organization one.
-// Uses the documents resolved in phase 1 (no queries). Returns { study_iuid, accession_number, valid }.
+// Uses the documents resolved in read phase (no queries). Returns { study_iuid, accession_number, valid }.
 //--------------------------------------------------------------------------------------------------------------------//
 //Same regex as setStudyIUID, without the g flag (a global regex keeps lastIndex between calls):
 const STUDY_IUID_REGEX = /^([0-9].([0-9]){2}.([0-9]){3}.[0-9].([0-9]){8}.([0-9]){5}.([0-9]){14})/;

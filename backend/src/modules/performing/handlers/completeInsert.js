@@ -2,8 +2,8 @@
 // PERFORMING COMPLETE INSERT HANDLER:
 // Creates a performing in cascade from other systems:
 // person > user > procedure > slot > appointment > performing.
-// Phase 1: read only (resolve, validate and prepare what must be created).
-// Phase 2: write in order. If something fails, rollback of what was created in this request.
+// Read phase: read only (resolve, validate and prepare what must be created).
+// Write phase: write in order. If something fails, rollback of what was created in this request.
 //--------------------------------------------------------------------------------------------------------------------//
 //Import external modules:
 const { validationResult } = require('express-validator');
@@ -35,21 +35,21 @@ module.exports = async (req, res) => {
     const ctx = {
         req         : req,          // For blocks that need the session (req.decoded.session): domain, checkSlot, checkUrgency.
         input       : req.body,     // Validated and sanitized body.
-        resolved    : {},           // Phase 1: existing elements (key -> document).
-        toCreate    : {},           // Phase 1: documents to create in phase 2 (key -> new Model()).
-        toUpdate    : {},           // Phase 1: existing documents to update in phase 2 (key -> { Model, _id, update, revert }).
-        created     : [],           // Phase 2: created elements in creation order ({ key, Model, _id }) for rollback.
-        updated     : []            // Phase 2: applied updates ({ key, Model, _id, revert }) for rollback.
+        resolved    : {},           // Read phase: existing elements (key -> document).
+        toCreate    : {},           // Read phase: documents to create in write phase (key -> new Model()).
+        toUpdate    : {},           // Read phase: existing documents to update in write phase (key -> { Model, _id, update, revert }).
+        created     : [],           // Write phase: created elements in creation order ({ key, Model, _id }) for rollback.
+        updated     : []            // Write phase: applied updates ({ key, Model, _id, revert }) for rollback.
     };
 
-    //PHASE 1 (read only):
-    for(const block of blocks.phase1){
+    //READ PHASE:
+    for(const block of blocks.readBlocks){
         const result = await runBlock(block, ctx);
         if(!result.success){ return sendFail(res, result); }
     }
 
-    //PHASE 2 (write in order):
-    for(const block of blocks.phase2){
+    //WRITE PHASE:
+    for(const block of blocks.writeBlocks){
         const result = await runBlock(block, ctx);
 
         if(!result.success){

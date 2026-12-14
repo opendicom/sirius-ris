@@ -1,5 +1,5 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 4 - PATIENT: PERSON + USER (phase 1):
+// BLOCK 4 - PATIENT: PERSON + USER (read phase):
 // Reads : ctx.input.patient.person | ctx.input.patient.user | ctx.resolved.imaging.organization
 // Saves : ctx.resolved.person or ctx.toCreate.person | ctx.resolved.user (+ alias ctx.resolved.patient, used by block 7)
 //         or ctx.toCreate.user | ctx.toUpdate.user

@@ -1,5 +1,5 @@
 //--------------------------------------------------------------------------------------------------------------------//
-// BLOCK 1 - ORGANIZATION / BRANCH (phase 1):
+// BLOCK 1 - ORGANIZATION / BRANCH (read phase):
 // Resolves organization and branch of imaging, referring and reporting, and the referring / reporting doctors.
 // Reads : ctx.input.imaging | ctx.input.referring | ctx.input.reporting
 // Saves : ctx.resolved.imaging / referring / reporting ({ organization, branch } documents)
