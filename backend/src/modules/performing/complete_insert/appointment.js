@@ -3,7 +3,7 @@
 // Builds the appointment (A01) with everything resolved in phase 1 (study IUID included) and validates it without
 // saving. Block 8 saves it in phase 2, after the slot.
 // Reads : ctx.resolved.imaging / referring / reporting | patient (or toCreate.user) | slot (or toCreate.slot)
-//         procedure (or toCreate.procedure) | start | end | ctx.input.shared.urgency | ctx.input.appointments
+//         procedure (or toCreate.procedure) | start | end | overbooking | ctx.input.shared.urgency | ctx.input.appointments
 // Saves : ctx.toCreate.appointment (new appointments.Model, not saved)
 //--------------------------------------------------------------------------------------------------------------------//
 //Import app modules:
@@ -104,6 +104,7 @@ module.exports = async (ctx) => {
         fk_slot             : slot._id,
         fk_procedure        : procedure._id,
         urgency             : ctx.input.shared.urgency === true,
+        overbooking         : ctx.resolved.overbooking || undefined,     // Only when block 7 forced an overlapping.
         study_iuid          : input.study_iuid || generated.study_iuid,
         accession_number    : generated.accession_number,
         report_before       : report_before,

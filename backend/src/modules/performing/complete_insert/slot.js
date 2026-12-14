@@ -4,6 +4,7 @@
 // Reads : ctx.resolved.imaging (organization, branch, service) | equipment | start | end | patient
 //         ctx.input.shared.urgency | ctx.input.shared.overbooking | ctx.req.decoded.session
 // Saves : ctx.resolved.slot (existing document) OR ctx.toCreate.slot (new slots.Model, not saved)
+//         ctx.resolved.overbooking (true only if an overlapping was forced with overbooking)
 // Uses the pure versions of isDuplicated, checkSlot and checkUrgency of helpers.js (not the legacy ones).
 //--------------------------------------------------------------------------------------------------------------------//
 //Import complete insert results and helpers:
@@ -29,7 +30,7 @@ function getPatient(ctx){
 //--------------------------------------------------------------------------------------------------------------------//
 
 module.exports = async (ctx) => {
-       const { imaging, equipment, start, end } = ctx.resolved;
+    const { imaging, equipment, start, end } = ctx.resolved;
     const { shared }  = ctx.input;
     const urgency     = shared.urgency === true;
     //Overbooking: not sent or true = allowed | false = not allowed (the user still needs the permission):
@@ -76,18 +77,24 @@ module.exports = async (ctx) => {
     const slot = candidates.find(candidate => helpers.allowsUrgency(candidate, urgency));
 
     //----------------------------------------------------------------------------------------------------------------//
-    // NO SLOT (none contains the appointment, or only urgency slots for a not urgent one) -> MINIMAL SLOT TO CREATE
-    // Without overbooking, no A01 appointment of the equipment can overlap it (in any slot).
+    // OVERLAPPING WITH A01 APPOINTMENTS OF THE EQUIPMENT
+    // Same query for an existing slot or a slot to create (any slot of the equipment).
+    // Without overbooking (or permission) it fails. With overbooking it continues and block 9 marks the appointment.
     //----------------------------------------------------------------------------------------------------------------//
-    if(!slot){
-        if(!overbooking){
-            const overlapped = await helpers.findOverlappedByEquipment(equipment._id, start, end);
+    const overlapped = await helpers.findOverlappedByEquipment(equipment._id, start, end);
 
-            if(overlapped){
-                return fail(422, currentLang.ris.unavailable_slot + overlapped._id);
-            }
+    if(overlapped){
+        if(!overbooking){
+            return fail(422, currentLang.ris.unavailable_slot + overlapped._id);
         }
 
+        ctx.resolved.overbooking = true;    // Forced overlapping: block 9 saves it in the appointment.
+    }
+
+    //----------------------------------------------------------------------------------------------------------------//
+    // NO SLOT (none contains the appointment, or only urgency slots for a not urgent one) -> MINIMAL SLOT TO CREATE
+    //----------------------------------------------------------------------------------------------------------------//
+    if(!slot){
         //new Model() generates the _id, so block 9 can use it as fk_slot before saving:
         const newSlot = new slots.Model({
             domain: {
@@ -106,18 +113,6 @@ module.exports = async (ctx) => {
 
         ctx.toCreate.slot = newSlot;
         return ok();
-    }
-
-    //----------------------------------------------------------------------------------------------------------------//
-    // OVERLAPPING WITH A01 APPOINTMENTS OF THE SLOT
-    // With overbooking (and permission) it is not checked
-    //----------------------------------------------------------------------------------------------------------------//
-    if(!overbooking){
-        const overlapped = await helpers.findOverlappedByEquipment(equipment._id, start, end);
-
-        if(overlapped){
-            return fail(422, currentLang.ris.unavailable_slot + overlapped._id);
-        }
     }
 
     ctx.resolved.slot = slot;
