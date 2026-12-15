@@ -25,6 +25,9 @@ export class FormComponent implements OnInit {
   //Set references objects:
   public availableOrganizations : any;
   public availableBranches      : any;
+
+  //Filtered list used by the branch matAutocomplete:
+  public filteredBranches       : any[] = [];
   public availableModalities    : any;
   public availableEquipments    : any;
 
@@ -87,6 +90,7 @@ export class FormComponent implements OnInit {
     //Set Reactive Form (First time):
     this.setReactiveForm({
       domain                      : [ '', [Validators.required] ],
+      domain_input                : [ '' ], //Visible text input for branch matAutocomplete.
       name                        : [ '', [Validators.required] ],
       code                        : [ '' ],
       snomed                      : [ '' ],
@@ -95,9 +99,9 @@ export class FormComponent implements OnInit {
       has_interview               : [ 'false' ],
       informed_consent            : [ 'false' ],
       status                      : [ 'true' ],
-      preparation                 : [ '' ],
-      procedure_template          : [ '' ],
-      report_template             : [ '' ],
+      preparation                 : [ '', [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
+      procedure_template          : [ '', [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
+      report_template             : [ '', [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
       coefficient                 : [ '', [Validators.required] ],
       reporting_delay_controller  : [ 'false' ],
       reporting_delay             : [ '' ],
@@ -144,6 +148,7 @@ export class FormComponent implements OnInit {
             //Send data to the form:
             this.setReactiveForm({
               domain                      : res.data[0].domain.organization + '.' + res.data[0].domain.branch,
+              domain_input                : [ '' ],
               fk_modality                 : res.data[0].fk_modality,
               name                        : res.data[0].name,
               code                        : res.data[0].code,
@@ -152,15 +157,18 @@ export class FormComponent implements OnInit {
               status                      : [ `${res.data[0].status}`, [Validators.required]], //Use back tip notation to convert string
               has_interview               : [ `${res.data[0].has_interview}`, [Validators.required]], //Use back tip notation to convert string
               informed_consent            : [ `${res.data[0].informed_consent}`, [Validators.required]], //Use back tip notation to convert string
-              preparation                 : res.data[0].preparation,
-              procedure_template          : res.data[0].procedure_template,
-              report_template             : res.data[0].report_template,
+              preparation                 : [ res.data[0].preparation, [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
+              procedure_template          : [ res.data[0].procedure_template, [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
+              report_template             : [ res.data[0].report_template, [this.sharedFunctions.visibleLengthValidator(3, 3000)] ],
               coefficient                 : res.data[0].coefficient,
               reporting_delay_controller  : [ 'false' ],
               reporting_delay             : [ '' ],
               wait_time_controller        : [ 'false' ],
               wait_time                   : [ '' ]
             });
+
+            //Set visible branch text (matAutocomplete):
+            this.setBranchInput();
 
             //Set empty array value to prevent "Value must be an array in multiple-selection mode":
             this.form.controls['equipments'].setValue([]);
@@ -326,6 +334,9 @@ export class FormComponent implements OnInit {
   }
 
   async onSubmit(){
+    //Required validator doesn't effect the input fields, if you don't mark them as dirty, when they are in pristine state:
+    this.form.markAllAsTouched();
+
     //Validate coefficient only in PET-CT Procedures:
     if(this.enableCoefPETInput === false){
       this.form.controls['coefficient'].clearValidators();
@@ -340,6 +351,9 @@ export class FormComponent implements OnInit {
     if(this.form.valid){
       //Create save object to preserve data types in form.value (Clone objects with spread operator):
       let procedureSaveData = { ...this.form.value };
+
+      //Remove visible matAutocomplete text :
+      delete procedureSaveData.domain_input;
 
       //Data normalization - Domain:
       const domain = procedureSaveData.domain.split('.');
@@ -415,11 +429,18 @@ export class FormComponent implements OnInit {
     //Find organizations:
     this.sharedFunctions.find('organizations', params, (res) => {
       this.availableOrganizations = res.data;
+
+      //Refresh visible branch text (Labels depend on organizations):
+      this.setBranchInput();
     });
 
     //Find branches:
     this.sharedFunctions.find('branches', params, (res) => {
       this.availableBranches = res.data;
+      this.filteredBranches = res.data || [];
+
+      //Set visible branch text (Update case, if the form data arrived first):
+      this.setBranchInput();
     });
 
     //Find modalities (Only update action - first case):
@@ -429,6 +450,43 @@ export class FormComponent implements OnInit {
       });
     }
   }
+
+  //--------------------------------------------------------------------------------------------------------------------//
+  // FILTER BRANCHES (matAutocomplete):
+  //--------------------------------------------------------------------------------------------------------------------//
+  getBranchLabel(currentBranch: any): string{
+    //Guard against missing item:
+    if(!currentBranch){ return ''; }
+
+    const currentOrganization = (this.availableOrganizations || []).find((currentOrg: any) => currentOrg._id == currentBranch.fk_organization);
+    return `${currentOrganization ? currentOrganization.short_name + ' ► ' : ''}${currentBranch.short_name} (${currentBranch.name})`;
+  }
+
+  filterBranches(event: any){
+    //Set filter value and to upper case:
+    const filterValue = event.target.value.toUpperCase();
+
+    //Filter branches by their built label:
+    this.filteredBranches = (this.availableBranches || []).filter((currentBranch: any) => this.getBranchLabel(currentBranch).toUpperCase().includes(filterValue));
+  }
+
+  selectBranch(currentBranch: any){
+    //Set hidden ObjectId control and visible input text (matAutocomplete):
+    this.form.get('domain')?.setValue(currentBranch.fk_organization + '.' + currentBranch._id);
+    this.form.get('domain_input')?.setValue(this.getBranchLabel(currentBranch));
+
+    //Find dependent references for the selected branch:
+    this.onChangeBranch({ value: this.form.get('domain')?.value });
+  }
+
+  setBranchInput(){
+    //Find the selected branch and set the visible input text:
+    const selectedBranch = (this.availableBranches || []).find((currentBranch: any) => (currentBranch.fk_organization + '.' + currentBranch._id) == this.form.value.domain);
+    if(selectedBranch){
+      this.form.get('domain_input')?.setValue(this.getBranchLabel(selectedBranch));
+    }
+  }
+  //--------------------------------------------------------------------------------------------------------------------//
 
   async setEquipments(updateData: any){
     //Create array to set data into equipments input FormControl (Arrays - Mat-Select Multiple):

@@ -3,18 +3,20 @@ import { Injectable } from '@angular/core';
 //--------------------------------------------------------------------------------------------------------------------//
 // IMPORTS:
 //--------------------------------------------------------------------------------------------------------------------//
-import { ApiClientService } from '@shared/services/api-client.service';       // API Client Service
-import { I18nService } from '@shared/services/i18n.service';                  // I18n Service
-import { MatSnackBar } from '@angular/material/snack-bar';                    // SnackBar (Angular Material)
-import { MatDialog } from '@angular/material/dialog';                         // Dialog (Angular Material)
-import { Sort } from '@angular/material/sort';                                // Angular Material sorting
-import { map, filter, mergeMap, Observable } from 'rxjs';                     // Reactive Extensions (RxJS)
-import { utils, writeFileXLSX } from 'xlsx';                                  // SheetJS CE
-import { regexObjectId } from '@env/environment';                             // Enviroments
+import { ApiClientService } from '@shared/services/api-client.service';           // API Client Service
+import { I18nService } from '@shared/services/i18n.service';                      // I18n Service
+import { MatSnackBar } from '@angular/material/snack-bar';                        // SnackBar (Angular Material)
+import { MatDialog } from '@angular/material/dialog';                             // Dialog (Angular Material)
+import { Sort } from '@angular/material/sort';                                    // Angular Material sorting
+import { map, filter, mergeMap, Observable } from 'rxjs';                         // Reactive Extensions (RxJS)
+import { utils, writeFileXLSX } from 'xlsx';                                      // SheetJS CE
+import { regexObjectId } from '@env/environment';                                 // Enviroments
+import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';  // Reactive form handling tools
 
 // Dialogs components:
 import { DeleteItemsComponent } from '@shared/components/dialogs/delete-items/delete-items.component';
 import { FoundPersonComponent } from '@shared/components/dialogs/found-person/found-person.component';
+import { IdentityCompareComponent } from '@shared/components/dialogs/identity-compare/identity-compare.component';
 import { SlotSelectComponent } from '@shared/components/dialogs/slot-select/slot-select.component';
 import { OverlapEventsComponent } from '@shared/components/dialogs/overlap-events/overlap-events.component';
 import { TentativeExistComponent } from '@shared/components/dialogs/tentative-exist/tentative-exist.component';
@@ -327,6 +329,19 @@ export class SharedFunctionsService {
 
           //Observe content (Subscribe):
           obsDialog.afterClosed().subscribe(result => {
+            //Excecute callback:
+            callback(result);
+          });
+
+          break;
+
+        //DIFFERENCES BETWEEN SIRIUS RIS AND IDENTITY-SERVICE IN USER FORM COMPONENT:
+        case 'identity_compare':
+          //Create dialog observable:
+          const obsIdentityDialog = this.dialog.open(IdentityCompareComponent, { data: operationHandler, width: '700px', disableClose: true });
+
+          //Observe content (Subscribe):
+          obsIdentityDialog.afterClosed().subscribe((result: any) => {
             //Excecute callback:
             callback(result);
           });
@@ -1355,6 +1370,35 @@ export class SharedFunctionsService {
 
 
   //--------------------------------------------------------------------------------------------------------------------//
+  // SET SERVICE CALENDAR OPTIONS (FULLCALENDAR):
+  //--------------------------------------------------------------------------------------------------------------------//
+  setServiceCalendarOptions(calendarOptions: any, service_id: string, callback = (appliedOptions: any) => {}): void {
+    //Get default configuration (Enviroment):
+    const { initialView, slotMinTime, slotMaxTime, slotDuration } = this.mainSettings.FullCalendarOptions;
+    const appliedOptions: any = { initialView, slotMinTime, slotMaxTime, slotDuration };
+
+    //Find service calendar options :
+    this.find('services', { 'filter[_id]': service_id, 'proj[calendarOptions]': 1 }, (res) => {
+      //Replace the default configuration only if the service has calendarOptions:
+      if(res.data && res.data.length > 0 && res.data[0].calendarOptions){
+        const serviceOptions = res.data[0].calendarOptions;
+
+        appliedOptions.initialView  = serviceOptions.initialView;
+        appliedOptions.slotMinTime  = serviceOptions.slotMinTime;
+        appliedOptions.slotMaxTime  = serviceOptions.slotMaxTime;
+        appliedOptions.slotDuration = serviceOptions.slotDuration;
+      }
+
+      //Set options in the calendar:
+      Object.assign(calendarOptions, appliedOptions);
+
+      callback(appliedOptions);
+    }, false, false, false);
+  }
+  //--------------------------------------------------------------------------------------------------------------------//
+
+
+  //--------------------------------------------------------------------------------------------------------------------//
   // GET FRIENDLY PASS:
   //--------------------------------------------------------------------------------------------------------------------//
   getFriendlyPass(): string {
@@ -2180,4 +2224,46 @@ export class SharedFunctionsService {
     return navigator.userAgent.includes('Mac');
   }
   //--------------------------------------------------------------------------------------------------------------------//
+
+  //--------------------------------------------------------------------------------------------------------------------//
+  // GET VISIBLE LENGTH:
+  // Get the length of the visible text of an HTML string (CKEditor fields).
+  //--------------------------------------------------------------------------------------------------------------------//
+  getVisibleLength(html: any): number{
+    if(html === undefined || html === null){ return 0; }
+
+    return String(html)
+      .replace(/<[^>]*>/g, '')            // Remove HTML tags (<p>, <strong>, <li>, ...)
+      .replace(/&nbsp;/g, ' ')            // CKEditor non-breaking space counts as a space
+      .replace(/&[a-zA-Z0-9#]+;/g, '_')   // Any other HTML entity (&amp;, &lt;, ...) counts as one char
+      .trim()
+      .length;
+  }
+  //--------------------------------------------------------------------------------------------------------------------//
+
+  //--------------------------------------------------------------------------------------------------------------------//
+  // VISIBLE LENGTH VALIDATOR:
+  // Validate the min and max visible text length of a CKEditor control.
+  // Empty optional fields are valid: empty fields are deleted before saving (cleanEmptyFields) and the backend skips them.
+  //--------------------------------------------------------------------------------------------------------------------//
+  visibleLengthValidator(min: number, max: number, required: boolean = false): ValidatorFn{
+    return (control: AbstractControl): ValidationErrors | null => {
+      //Empty optional field (no visible text, no embedded content): valid, the backend saves it as null:
+      if(!required && this.isEmptyHtml(control.value)){ return null; }
+
+      const length = this.getVisibleLength(control.value);
+
+      if(length < min){ return { minVisibleLength: { min: min, actual: length } }; }
+      if(length > max){ return { maxVisibleLength: { max: max, actual: length } }; }
+
+      return null;
+    };
+  }
+  //--------------------------------------------------------------------------------------------------------------------//
+
+
+  isEmptyHtml(html: any): boolean {
+    if (this.getVisibleLength(html) > 0) { return false; }
+    return !/<(img|table|figure|iframe|oembed|video|audio)\b/i.test(String(html || ''));
+  }
 }

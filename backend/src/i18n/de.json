@@ -22,6 +22,13 @@
     "check_empty_token": "Ein Authentifizierungstoken ist erforderlich.",
     "check_invalid_token": "Das Token ist ungültig."
   },
+  "api_key": {
+    "disabled": "Öffentliche Routen sind auf diesem Server nicht aktiviert.",
+    "invalid": "Der API-Schlüssel ist ungültig.",
+    "board_not_found": "Das angegebene Wartezimmer existiert nicht oder ist nicht aktiv.",
+    "not_enabled": "Der API-Schlüssel ist in der Filiale nicht aktiviert.",
+    "display_empty": "Es muss mindestens der Name oder das Dokument des Patienten angezeigt werden."
+  },
   "file_upload": {
     "error_size": "Fehler beim Hochladen: Die Dateigröße überschreitet das erlaubte Limit.",
     "error_uncontrolled": "Interner Serverfehler."
@@ -93,6 +100,9 @@
     "procedure_not_found": "Kein Verfahren mit der angegebenen _id gefunden.",
     "modalitiy_not_found": "Keine Modalität mit dem angegebenen Code gefunden.",
     "flow_state_error": "Fehler beim Aktualisieren des Anfrage-Status.",
+    "approval_role_not_allowed": "Nur die Rollen Superuser, Administrator, Supervisor und Arzt können eine Anfrage genehmigen.",
+    "approved_request_locked": "Nur die Rollen Superuser, Administrator, Supervisor und Arzt können eine genehmigte Anfrage ändern.",
+    "request_not_approved": "Termine können nur aus genehmigten Anfragen erstellt werden.",
     "validate": {
       "delete_code_required": "Zum Löschen eines Elements muss ein gültiger Löschcode angegeben werden.",
       "same_dates": "Start- und Enddatum müssen identisch sein.",
@@ -120,6 +130,7 @@
       "isDecimal": "Der angegebene Parameter muss dezimal sein.",
       "isLength": "Der angegebene Parameter ist zu kurz oder zu lang.",
       "isBoolean": "Der angegebene Parameter ist nicht vom Typ Boolean.",
+      "isIn": "Der eingegebene Parameter ist kein zulässiger Wert.",
       "isMongoId": "Der angegebene Parameter ist keine gültige MongoDB-ID.",
       "isEmail": "Der angegebene Parameter ist keine gültige E-Mail-Adresse.",
       "isArray": "Der angegebene Parameter muss ein Array sein.",

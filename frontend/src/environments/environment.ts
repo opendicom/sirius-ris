@@ -4,7 +4,9 @@
 // Set Enviroment:
 export const environment = {
   production: false,
-  version: '1.8.1'
+  version: '1.9.0',
+  // Releases with details in assets/releases/{version}/{lang}.md:
+  releases: ['1.9.0', '1.8.1', '1.8.0', '1.7.0', '1.6.2', '1.6.1', '1.6.0', '1.5.1', '1.5.0', '1.4.3', '1.4.2', '1.4.1', '1.4.0', '1.3.0', '1.1.0', '1.0.1', '1.0.0']
 };
 
 // Set ObjectId regular expression to validate ObjectIds:
@@ -18,11 +20,16 @@ export const objectKeys = {
   userConcessionsKeys               : ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','16','17','20','21','22','23','24', '25', '26', '27', '28'],
   genderTypesKeys                   : ['1','2','3'],
   appointmentsFlowStateKeys         : ['A01','A02'],
-  appointmentRequestsFlowStateKeys  : ['AR01','AR02','AR03','AR04','AR05','AR06','AR07'],
+  appointmentRequestsFlowStateKeys  : ['AR01','AR02','AR03','AR04','AR05','AR06','AR07','AR08'],
   performingFlowStateKeys           : ['P01','P02','P03','P04','P05','P06','P07','P08','P09','P10','P11'],
   cancellationReasonKeys            : ['1','2','3','4','5','6','7','8','9','10','11','12'],
-  inpatientTypesKeys                : ['1','2','3']
+  inpatientTypesKeys                : ['1','2','3'],
+  apiKeyDisplayNameKeys             : ['none','first_name_surname','full_name','surnames','masked'],
+  apiKeyDisplayDocumentKeys         : ['masked','none','full']
 };
+
+// Set roles allowed to approve appointment requests (flow state AR08):
+export const appointmentRequestsApprovalRoles: number[] = [1, 2, 3, 4];
 
 // Country codes (ISO-3166):
 export const ISO_3166 = {

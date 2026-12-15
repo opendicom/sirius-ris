@@ -22,6 +22,13 @@
     "check_empty_token": "需要提供身份验证 token。",
     "check_invalid_token": "token 无效。"
   },
+  "api_key": {
+    "disabled": "此服务器未启用公共路由。",
+    "invalid": "API 密钥无效。",
+    "board_not_found": "指定的候诊室不存在或未启用。",
+    "not_enabled": "该分支机构未启用API密钥。",
+    "display_empty": "必须至少显示患者的姓名或证件号码。"
+  },
   "file_upload": {
     "error_size": "文件上传错误：文件大小超过允许的限制。",
     "error_uncontrolled": "服务器内部错误。"
@@ -93,6 +100,9 @@
     "procedure_not_found": "未找到具有指定 _id 的程序。",
     "modalitiy_not_found": "未找到具有指定 code value 的模态。",
     "flow_state_error": "更新申请流程状态时发生错误。",
+    "approval_role_not_allowed": "只有超级用户、管理员、主管和医生角色可以批准申请。",
+    "approved_request_locked": "只有超级用户、管理员、主管和医生角色可以修改已批准的申请。",
+    "request_not_approved": "只能根据已批准的申请创建预约。",
     "validate": {
       "delete_code_required": "删除元素时必须指定有效的删除代码。",
       "same_dates": "开始日期和结束日期必须相同。",
@@ -120,6 +130,7 @@
       "isDecimal": "输入的参数必须为小数。",
       "isLength": "输入的参数长度过短或过长。",
       "isBoolean": "输入的参数类型不是布尔类型。",
+      "isIn": "输入的参数不是允许的值。",
       "isMongoId": "输入的参数不是有效的 MongoDB ID。",
       "isEmail": "输入的参数不是有效的电子邮件地址。",
       "isArray": "输入的参数必须为数组。",

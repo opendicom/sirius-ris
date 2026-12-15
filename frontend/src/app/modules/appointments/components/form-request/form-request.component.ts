@@ -9,8 +9,9 @@ import { SharedPropertiesService } from '@shared/services/shared-properties.serv
 import { SharedFunctionsService } from '@shared/services/shared-functions.service';     // Shared Functions
 import { I18nService } from '@shared/services/i18n.service';                            // I18n Service
 import { ValidateDocumentsService } from '@shared/services/validate-documents.service'; // Validate documents service
+import { UsersService } from '@modules/users/services/users.service';                   // User Services (Shared identity-service logic)
 import { map, mergeMap } from 'rxjs/operators';                                         // Reactive Extensions (RxJS)
-import { ISO_3166, objectKeys } from '@env/environment';                                // Enviroments
+import { ISO_3166, objectKeys, appointmentRequestsApprovalRoles } from '@env/environment';  // Enviroments
 import * as customBuildEditor from '@assets/plugins/customBuildCKE/ckeditor';           // CKEditor
 //--------------------------------------------------------------------------------------------------------------------//
 
@@ -26,6 +27,15 @@ export class FormRequestComponent implements OnInit {
   public genderTypesKeys                 : string[] = objectKeys.genderTypesKeys;
   public appointmentRequestsFlowStateKeys: string[] = objectKeys.appointmentRequestsFlowStateKeys;
 
+  //Roles allowed to approve appointment requests (AR08):
+  public canApproveRequests: boolean = false;
+
+  //Update case - The saved request has a physician approval:
+  public hasApproval: boolean = false;
+
+  //Flow states that remove the physician approval:
+  private statesRemovingApproval: string[] = ['AR01', 'AR02', 'AR03', 'AR04', 'AR07'];
+
   //Re-define method in component to use in HTML view:
   public getKeys: any;
 
@@ -33,6 +43,10 @@ export class FormRequestComponent implements OnInit {
   public availableOrganizations : any;
   public availableBranches      : any;
   public availableModalities    : any;
+
+  //Filtered lists used by the imaging branch and referring organization matAutocomplete:
+  public filteredBranches       : any[] = [];
+  public filteredOrganizations  : any[] = [];
 
   //Tab validation error flags (Show error icon on the tab label):
   public mainTabErrors   : boolean = false;
@@ -44,6 +58,14 @@ export class FormRequestComponent implements OnInit {
   public registered_doc_type  : boolean = false;
   public validation_result    : boolean = false;
   public disabled_save_button : boolean = false;
+
+  //Last document checked against identity-service (Prevents asking again for the same document):
+  private identityState : { checkedDocument: string } = { checkedDocument: '' };
+
+  //Update case - Patient data saved in the request:
+  private originalPatient     : any = null;
+  private originalDocumentKey : string = '';
+  private lastDocumentKey     : string = '';
 
   //Initializate response & params objects (Used by onSetDocument's duplicate check pipe):
   private response      : any = {};
@@ -77,19 +99,21 @@ export class FormRequestComponent implements OnInit {
       //Imaging institution (Organization and Branch are set together, same as the equipments branch input):
       imaging: this.formBuilder.group({
         organization  : [ (imaging.organization && imaging.organization._id) ? imaging.organization._id : (imaging.organization || ''), [Validators.required] ],
-        branch        : [ (imaging.branch && imaging.branch._id) ? imaging.branch._id : (imaging.branch || ''), [Validators.required] ]
+        branch        : [ (imaging.branch && imaging.branch._id) ? imaging.branch._id : (imaging.branch || ''), [Validators.required] ],
+        branch_input  : [ '' ] //Visible text input for branch matAutocomplete
       }),
 
       //Referring institution (Organization only):
       referring: this.formBuilder.group({
-        organization  : [ (referring.organization && referring.organization._id) ? referring.organization._id : (referring.organization || ''), [Validators.required] ]
+        organization  : [ (referring.organization && referring.organization._id) ? referring.organization._id : (referring.organization || ''), [Validators.required] ],
+        organization_input : [ '' ] //Visible text input for organization matAutocomplete
       }),
 
       flow_state  : [ data.flow_state || 'AR01' ],
       urgency     : [ data.urgency !== undefined ? `${data.urgency}` : 'false', [Validators.required] ],
-      annotations : [ data.annotations || '' ],
-      anamnesis   : [ data.anamnesis || '' ],
-      indications : [ data.indications || '' ],
+      annotations : [ data.annotations || '', [this.sharedFunctions.visibleLengthValidator(3, 2000)] ],
+      anamnesis   : [ data.anamnesis   || '', [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
+      indications : [ data.indications || '', [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
 
       //Study (Requested modality):
       study: this.formBuilder.group({
@@ -128,10 +152,14 @@ export class FormRequestComponent implements OnInit {
     public sharedProp       : SharedPropertiesService,
     public sharedFunctions  : SharedFunctionsService,
     private sharedValidate  : ValidateDocumentsService,
+    private userService     : UsersService,
     private i18n            : I18nService
   ){
     //Get Logged User Information:
     this.sharedProp.userLogged = this.sharedFunctions.getUserInfo();
+
+    //Check if the logged user role is allowed to approve requests (AR08):
+    this.canApproveRequests = appointmentRequestsApprovalRoles.includes(this.sharedProp.userLogged.permissions[0].role);
 
     //Pass Service Method:
     this.getKeys = this.sharedFunctions.getKeys;
@@ -175,8 +203,20 @@ export class FormRequestComponent implements OnInit {
             //Send data to the form:
             this.setReactiveForm(this.buildFormFields(res.data[0]));
 
+            //Set visible branch and organization text (matAutocomplete):
+            this.setBranchInput();
+            this.setOrganizationInput();
+
             //Set out-of-edition flow states:
             if(res.data[0].flow_state == 'AR05' || res.data[0].flow_state == 'AR06'){
+              this.form.controls['flow_state'].disable();
+            }
+
+            //Check if the request has a physician approval (To warn before it is removed):
+            this.hasApproval = !!res.data[0].physician_approval;
+
+            //Approved request (AR08): Only the roles allowed to approve can change it:
+            if(res.data[0].flow_state == 'AR08' && !this.canApproveRequests){
               this.form.controls['flow_state'].disable();
             }
 
@@ -186,6 +226,14 @@ export class FormRequestComponent implements OnInit {
             //Validate document (Set validation icon state for the loaded patient):
             this.validateDocument();
 
+            //Document loaded from the DB:
+            this.identityState.checkedDocument = this.userService.getFormDocument(this.form, 'patient');
+
+            //Preserve the patient data saved in the request:
+            this.originalPatient = res.data[0].patient || null;
+            this.originalDocumentKey = this.getDocumentKey();
+            this.lastDocumentKey = this.originalDocumentKey;
+
           } else {
             //Return to the list with request error message:
             this.sharedFunctions.sendMessage(this.i18n.instant('APPOINTMENTS.FORM_REQUEST.EDIT_ERROR') + res.message);
@@ -193,6 +241,11 @@ export class FormRequestComponent implements OnInit {
           }
         });
       }
+    }
+
+    //Insert case: The flow state is set by the backend:
+    if(this.form_action == 'insert'){
+      this.form.controls['flow_state'].disable();
     }
 
     //Preload the "Physician" tab with the logged user's own data (self-service insert by role Médico):
@@ -205,6 +258,11 @@ export class FormRequestComponent implements OnInit {
       //Add sourceEditing to the toolbar:
       if(!this.sharedProp.mainSettings.CKEditorConfig.toolbar.items.includes('sourceEditing')){ this.sharedProp.mainSettings.CKEditorConfig.toolbar.items.push('sourceEditing'); }
     }
+  }
+
+  //Check if the selected flow state will remove the physician approval:
+  get willRemoveApproval(): boolean {
+    return this.hasApproval && this.statesRemovingApproval.includes(this.form.get('flow_state')?.value);
   }
 
   //Preload requesting physician fields with the logged in Médico's own person and professional data:
@@ -326,6 +384,9 @@ export class FormRequestComponent implements OnInit {
         })
       );
 
+      //Document of this lookup:
+      const documentKey = this.getDocumentKey();
+
       //Observe content (Subscribe):
       obsUser.subscribe({
         next: (res) => {
@@ -340,15 +401,41 @@ export class FormRequestComponent implements OnInit {
 
               if(res.data[0].email){ this.form.get('patient.email')?.setValue(res.data[0].email); }
 
+              //Check person data against identity-service:
+              this.checkIdentityService(res.data[0].person);
+
             //Found person WITHOUT an associated user account (Only person data available):
             } else {
               this.setPatientFromPerson(res.data[0]);
+
+              //Check person data against identity-service:
+              this.checkIdentityService(res.data[0]);
             }
 
           //Genuinely new patient (No person/user found):
           } else {
-            this.clearPatientFields(true);
+            //Update case only (Request loaded from the DB):
+            const isUpdate                = this.originalPatient !== null;
+            const sameDocumentAsLastLookup = isUpdate && documentKey === this.lastDocumentKey;
+            const backToOriginalDocument  = isUpdate && documentKey === this.originalDocumentKey;
+
+            //Same document as the last lookup:
+            if(!sameDocumentAsLastLookup){
+              this.clearPatientFields(true);
+
+              if(backToOriginalDocument){
+                //Back to the original document:
+                this.checkIdentityService(this.restoreOriginalPatient(), true);
+
+              } else {
+                //Person not found in Sirius RIS DB, search in identity-service:
+                this.checkIdentityService(null);
+              }
+            }
           }
+
+          //Preserve the document of this lookup:
+          this.lastDocumentKey = documentKey;
         }
       });
     } else {
@@ -359,6 +446,45 @@ export class FormRequestComponent implements OnInit {
       }
     }
   }
+
+  //Get the document key of the patient form:
+  private getDocumentKey(): string{
+    const patient = this.form.value.patient;
+    return [patient.doc_country_code, patient.doc_type, String(patient.document || '').trim().toUpperCase()].join('|');
+  }
+
+  //Restore the patient data saved in the request and return it as a person:
+  private restoreOriginalPatient(): any{
+    const original = this.originalPatient;
+    const phones = Array.isArray(original.phone_numbers) ? original.phone_numbers : [];
+
+    this.form.get('patient.name_01')?.setValue(original.name_01 || '');
+    this.form.get('patient.name_02')?.setValue(original.name_02 || '');
+    this.form.get('patient.surname_01')?.setValue(original.surname_01 || '');
+    this.form.get('patient.surname_02')?.setValue(original.surname_02 || '');
+    this.form.get('patient.gender')?.setValue((original.gender !== undefined && original.gender !== null) ? `${original.gender}` : '');
+    this.form.get('patient.phone_numbers[0]')?.setValue(phones[0] || '');
+    this.form.get('patient.birth_date')?.setValue(original.birth_date ? new Date(original.birth_date.split('T')[0].replace(/-/g, '/')) : '');
+    this.form.get('patient.email')?.setValue(original.email || '');
+
+    return {
+      name_01     : original.name_01 || '',
+      name_02     : original.name_02 || '',
+      surname_01  : original.surname_01 || '',
+      surname_02  : original.surname_02 || '',
+      gender      : (original.gender !== undefined && original.gender !== null) ? `${original.gender}` : '',
+      birth_date  : original.birth_date || '',
+      phone_numbers: phones
+    };
+  }
+
+  //--------------------------------------------------------------------------------------------------------------------//
+  // CHECK IDENTITY SERVICE:
+  //--------------------------------------------------------------------------------------------------------------------//
+  checkIdentityService(siriusPerson: any | null, fromRequest: boolean = false): void{
+    this.userService.checkIdentity(this.form, siriusPerson, this.identityState, 'patient', fromRequest ? 'DIALOGS.IDENTITY_COMPARE.REQUEST_COLUMN' : undefined);
+  }
+  //--------------------------------------------------------------------------------------------------------------------//
 
   //Check if the entered email already belongs to a registered person/patient (Same duplicate-check pattern as users/form and appointments/set-patient):
   onSetEmail(): void{
@@ -461,15 +587,6 @@ export class FormRequestComponent implements OnInit {
     this.form.get('patient.email')?.setValue('');
   }
 
-  //Set imaging organization from the selected branch (Same behaviour as the equipments branch input):
-  onImagingBranchChange(branch_id: string): void{
-    const currentBranch = (this.availableBranches || []).find((current: any) => current._id === branch_id);
-
-    if(currentBranch){
-      this.form.get('imaging.organization')?.setValue(currentBranch.fk_organization);
-    }
-  }
-
   onSubmit(){
     //Required validator doesn't effect the input fields, if you don't mark them as dirty, when they are in pristine state:
     this.form.markAllAsTouched();
@@ -478,7 +595,7 @@ export class FormRequestComponent implements OnInit {
     this.mainTabErrors = !(
       this.form.controls['imaging'].valid &&
       this.form.controls['referring'].valid &&
-      this.form.controls['flow_state'].valid &&
+      (this.form.controls['flow_state'].valid || this.form.controls['flow_state'].disabled) &&  //A disabled control is never "valid" 
       this.form.controls['urgency'].valid &&
       this.form.controls['annotations'].valid &&
       this.form.controls['anamnesis'].valid &&
@@ -521,6 +638,10 @@ export class FormRequestComponent implements OnInit {
 
       if(saveData.imaging.branch == ''){ delete saveData.imaging.branch; }
 
+      //Remove visible matAutocomplete text:
+      delete saveData.imaging.branch_input;
+      delete saveData.referring.organization_input;
+
       //Save data:
       this.sharedFunctions.save(this.form_action, this.sharedProp.element, this._id, saveData, this.keysWithValues, (res) => {
         //Response the form according to the result:
@@ -552,11 +673,20 @@ export class FormRequestComponent implements OnInit {
     //Find organizations:
     this.sharedFunctions.find('organizations', params, (res) => {
       this.availableOrganizations = res.data;
+      this.filteredOrganizations = res.data || [];
+
+      //Set visible organization and branch text:
+      this.setOrganizationInput();
+      this.setBranchInput();
     });
 
     //Find branches:
     this.sharedFunctions.find('branches', params, (res) => {
       this.availableBranches = res.data;
+      this.filteredBranches = res.data || [];
+
+      //Set visible branch text (Update case, if the form data arrived first):
+      this.setBranchInput();
     });
 
     //Find modalities:
@@ -564,4 +694,69 @@ export class FormRequestComponent implements OnInit {
       this.availableModalities = res.data;
     });
   }
+
+  //--------------------------------------------------------------------------------------------------------------------//
+  // FILTER IMAGING BRANCHES AND REFERRING ORGANIZATIONS (matAutocomplete):
+  //--------------------------------------------------------------------------------------------------------------------//
+  getBranchLabel(currentBranch: any): string{
+    //Guard against missing item:
+    if(!currentBranch){ return ''; }
+
+    const currentOrganization = (this.availableOrganizations || []).find((currentOrg: any) => currentOrg._id == currentBranch.fk_organization);
+    return `${currentOrganization ? currentOrganization.short_name + ' ► ' : ''}${currentBranch.short_name} (${currentBranch.name})`;
+  }
+
+  getOrganizationLabel(currentOrganization: any): string{
+    //Guard against missing item:
+    if(!currentOrganization){ return ''; }
+
+    return `${currentOrganization.short_name} (${currentOrganization.name})`;
+  }
+
+  filterBranches(event: any){
+    //Set filter value and to upper case:
+    const filterValue = event.target.value.toUpperCase();
+
+    //Filter branches by their built label:
+    this.filteredBranches = (this.availableBranches || []).filter((currentBranch: any) => this.getBranchLabel(currentBranch).toUpperCase().includes(filterValue));
+  }
+
+  filterOrganizations(event: any){
+    //Set filter value and to upper case:
+    const filterValue = event.target.value.toUpperCase();
+
+    //Filter organizations by their built label:
+    this.filteredOrganizations = (this.availableOrganizations || []).filter((currentOrganization: any) => this.getOrganizationLabel(currentOrganization).toUpperCase().includes(filterValue));
+  }
+
+  //Set imaging branch and its organization together:
+  selectBranch(currentBranch: any){
+    //Set hidden ObjectId controls and visible input text (matAutocomplete):
+    this.form.get('imaging.branch')?.setValue(currentBranch._id);
+    this.form.get('imaging.organization')?.setValue(currentBranch.fk_organization);
+    this.form.get('imaging.branch_input')?.setValue(this.getBranchLabel(currentBranch));
+  }
+
+  selectOrganization(currentOrganization: any){
+    //Set hidden ObjectId control and visible input text (matAutocomplete):
+    this.form.get('referring.organization')?.setValue(currentOrganization._id);
+    this.form.get('referring.organization_input')?.setValue(this.getOrganizationLabel(currentOrganization));
+  }
+
+  setBranchInput(){
+    //Find the selected branch and set the visible input text:
+    const selectedBranch = (this.availableBranches || []).find((currentBranch: any) => currentBranch._id == this.form.value.imaging?.branch);
+    if(selectedBranch){
+      this.form.get('imaging.branch_input')?.setValue(this.getBranchLabel(selectedBranch));
+    }
+  }
+
+  setOrganizationInput(){
+    //Find the selected organization and set the visible input text:
+    const selectedOrganization = (this.availableOrganizations || []).find((currentOrganization: any) => currentOrganization._id == this.form.value.referring?.organization);
+    if(selectedOrganization){
+      this.form.get('referring.organization_input')?.setValue(this.getOrganizationLabel(selectedOrganization));
+    }
+  }
+  //--------------------------------------------------------------------------------------------------------------------//
 }

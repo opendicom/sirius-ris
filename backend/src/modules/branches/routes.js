@@ -17,6 +17,7 @@ const mainMiddlewares = require('../../main.middlewares');
 //Import Handlers:
 const findHandler   = require('./handlers/find');
 const saveHandler   = require('./handlers/save');
+const apiKeyHandler = require('./handlers/api_key');
 
 //Import Module Services:
 const moduleServices = require('../modules.services');
@@ -93,6 +94,18 @@ router.post(
     (req, res) => { 
         //Send to handler:
         saveHandler(req, res, branches, 'update');
+    }
+);
+
+//GENERATE API KEY. It is not saved: the form sends it when saving:
+router.post(
+    '/generateApiKey',
+    mainMiddlewares.checkJWT,
+    mainMiddlewares.checkDBConnection,
+    mainMiddlewares.roleAccessBasedControl,
+    (req, res) => {
+        //Send to handler:
+        apiKeyHandler.generate(req, res);
     }
 );
 

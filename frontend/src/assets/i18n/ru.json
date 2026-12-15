@@ -113,6 +113,11 @@
       }
     },
     "FORM_INSERT": {
+      "TABS": {
+        "DETAILS": "Детали",
+        "INTERVIEW": "Опрос",
+        "VALIDATION_ERROR_TOOLTIP": "На этой вкладке есть ошибки валидации"
+      },
       "TITLE": "Шаг 04 - Детали записи",
       "SUMMARY": {
         "TITLE": "Сводка:",
@@ -151,8 +156,8 @@
       },
       "REQUESTING_PARTY": {
         "TITLE": "Запрашивающая сторона:",
-        "ORGANIZATION": "Запрашивающая организация:",
-        "ORGANIZATION_PLACEHOLDER": "Выберите запрашивающую организацию"
+        "ORGANIZATION_BRANCH": "Запрашивающая организация | филиал:",
+        "ORGANIZATION_BRANCH_PLACEHOLDER": "Выберите запрашивающую организацию или филиал"
       },
       "INFORMING_PARTY": {
         "TITLE": "Информирующая сторона:",
@@ -238,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Подождите, детали запроса еще не загружены.",
       "STATUS_AND_ANNOTATIONS": "Статус и примечания:",
       "WORKFLOW": "Рабочий процесс:",
+      "APPROVAL_REMOVAL_WARNING": "Внимание: если сохранить заявку с этим состоянием, одобрение врача будет удалено, и её потребуется одобрить заново.",
       "ANNOTATIONS": "Примечания",
       "FORM": {
         "TABS": {
@@ -268,6 +274,7 @@
       "PROCEDURE_LOAD_ERROR": "Ошибка при загрузке связанной процедуры: ",
       "TABS": {
         "DETAILS": "Детали записи",
+        "INTERVIEW": "Опрос",
         "VALIDATION_ERROR_TOOLTIP": "На этой вкладке есть ошибки валидации",
         "COORDINATION_DETAILS": "Детали координации",
         "PREVIOUS_STUDIES": "Предыдущие исследования"
@@ -320,7 +327,8 @@
       "XLSX_SHEET_NAME": "запросы",
       "TOOLTIPS": {
         "DETAILS": "Детали запроса",
-        "CREATE_APPOINTMENT": "Создать запись на основе запроса"
+        "CREATE_APPOINTMENT": "Создать запись на основе запроса",
+        "APPROVED_BY": "Одобрено пользователем:"
       },
       "TABLE": {
         "FLOW_STATE": "Состояние запроса",
@@ -519,6 +527,7 @@
       "ACTIVE": "Активно",
       "INACTIVE": "Неактивно",
       "APPOINTMENT_DETAILS_TAB": "Детали записи",
+      "INTERVIEW_TAB": "Опрос",
       "PROCEDURE_TAB": "Процедура",
       "PREPARATION_DATA": "Данные о подготовке:",
       "PROCEDURE": "Процедура",
@@ -581,8 +590,6 @@
     },
     "TAB_DETAILS": {
       "REQUESTING": "Запрашивающий:",
-      "REQUESTING_ORGANIZATION": "Запрашивающая организация:",
-      "SELECT_REQUESTING_ORGANIZATION": "Выберите запрашивающую организацию",
       "REPORTING": "Составляющий отчет:",
       "REPORTING_SERVICE": "Информирующее отделение:",
       "SELECT_REPORTING_SERVICE": "Выберите информирующее отделение",
@@ -839,7 +846,15 @@
     "DOMAIN": "Домен",
     "ROLE": "Роль",
     "SELECT": "ВЫБРАТЬ",
-    "CANCEL": "ОТМЕНА"
+    "CANCEL": "ОТМЕНА",
+    "RELEASE_NOTES": "Примечания к выпуску",
+    "RELEASE_LATEST": "Последняя",
+    "RELEASE_PREVIOUS_NOTICE": "Вы просматриваете предыдущую версию.",
+    "RELEASE_BACK_TO_CURRENT": "Вернуться к текущей версии",
+    "RELEASE_OLDER": "Более старая версия",
+    "RELEASE_NEWER": "Более новая версия",
+    "RELEASE_SELECT_VERSION": "Версия",
+    "RELEASE_NOT_AVAILABLE": "Сведения о выпуске недоступны."
   },
   "DIALOGS": {
     "DELETE_ITEMS": {
@@ -877,6 +892,7 @@
       "PHYSICIAN_FULL_NAME": "Полное имя:",
       "PHYSICIAN_BOX_NUMBER": "Номер лицензии:",
       "PHYSICIAN_CONTACT": "Контакт:",
+      "PHYSICIAN_APPROVAL": "Одобрено пользователем:",
       "CLOSE": "ЗАКРЫТЬ"
     },
     "EVENT_DETAILS": {
@@ -980,6 +996,26 @@
       "CONFIRM_LOAD": "Вы хотите загрузить данные уже зарегистрированного пользователя в форму?",
       "NO_USE_ANOTHER_EMAIL": "НЕТ, ИСПОЛЬЗОВАТЬ ДРУГОЙ АДРЕС",
       "YES_EDIT_FOUND_USER": "ДА, РЕДАКТИРОВАТЬ НАЙДЕННОГО ПОЛЬЗОВАТЕЛЯ"
+    },
+    "IDENTITY_COMPARE": {
+      "TITLE": "Различия с identity-service",
+      "MESSAGE": "Данные о человеке в Sirius RIS отличаются от данных в identity-service. Выберите, какое значение сохранить для каждого поля:",
+      "FIELD": "Поле",
+      "SIRIUS_COLUMN": "Sirius RIS",
+      "REQUEST_COLUMN": "Заявка",
+      "IDENTITY_COLUMN": "Identity service",
+      "FIELDS": {
+        "name_01": "Имя 1",
+        "name_02": "Имя 2",
+        "surname_01": "Фамилия 1",
+        "surname_02": "Фамилия 2",
+        "gender": "Пол",
+        "birth_date": "Дата рождения"
+      },
+      "USE_ALL_SIRIUS": "ВСЁ ИЗ SIRIUS RIS",
+      "USE_ALL_IDENTITY": "ВСЁ ИЗ IDENTITY SERVICE",
+      "CANCEL": "ОТМЕНА (ОСТАВИТЬ SIRIUS RIS)",
+      "ACCEPT": "ПРИНЯТЬ"
     },
     "PASSWORD_REQUEST": {
       "TITLE": "Запрос пароля",
@@ -1302,6 +1338,42 @@
       }
     }
   },
+  "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "Включить API-ключ",
+      "KEY": "API-ключ",
+      "REGENERATE": "Перегенерировать API-ключ",
+      "REGENERATE_CONFIRM": "После перегенерации API-ключа экраны, использующие текущий ключ, перестанут работать. Продолжить?",
+      "REGENERATED": "API-ключ был перегенерирован.",
+      "COPY": "Копировать API-ключ",
+      "COPIED": "API-ключ скопирован в буфер обмена.",
+      "PATIENT_DATA": "Данные пациента на экране",
+      "DISPLAY_NAME": "Имя",
+      "DISPLAY_DOCUMENT": "Номер документа",
+      "BOARDS": "Залы ожидания"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "Не показывать",
+      "first_name_surname": "Имя и фамилия (Juan Pérez)",
+      "full_name": "Полное имя (Juan Carlos Pérez García)",
+      "surnames": "Только фамилии (Pérez García)",
+      "masked": "Скрытое имя (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "Скрытый (*.***.567-8)",
+      "none": "Не показывать",
+      "full": "Полностью (12345678)"
+    },
+    "BOARD": {
+      "PATIENT": "Пациент",
+      "ROOM_PLACE": "Зал / место",
+      "TIME": "Время",
+      "NO_PATIENTS": "Пока никого из пациентов не вызвали.",
+      "INVALID_KEY": "Ссылка доступа недействительна.",
+      "NOT_FOUND": "Зал ожидания не существует или неактивен.",
+      "OFFLINE": "Нет связи с сервером. Повторная попытка…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "Список табло",
@@ -1524,6 +1596,21 @@
       "STATUS_H4": "Статус:",
       "STATUS_ACTIVE": "Активно",
       "STATUS_INACTIVE": "Неактивно",
+      "CALENDAR_H4": "Календарь:",
+      "CALENDAR_CUSTOM_TOGGLE": "Настроить календарь",
+      "CALENDAR_DEFAULT_INFO": "Используются значения по умолчанию.",
+      "CALENDAR_CUSTOM_INFO": "Все поля обязательны.",
+      "CALENDAR_INITIAL_VIEW_LABEL": "Начальный вид",
+      "CALENDAR_VIEW_DAY": "День",
+      "CALENDAR_VIEW_WEEK": "Неделя",
+      "CALENDAR_SLOT_MIN_TIME_LABEL": "Время начала",
+      "CALENDAR_SLOT_MAX_TIME_LABEL": "Время окончания",
+      "CALENDAR_SLOT_MAX_END_OF_DAY": "До конца дня (24:00:00)",
+      "CALENDAR_SLOT_DURATION_LABEL": "Временной интервал",
+      "CALENDAR_SLOT_DURATION_HINT": "Минуты",
+      "CALENDAR_REQUIRED_ERROR": "Обязательное поле",
+      "CALENDAR_TIME_RANGE_ERROR": "Время окончания должно быть позже времени начала",
+      "CALENDAR_DURATION_ERROR": "Длительность должна быть от 1 до 1439 минут",
       "CANCEL_BUTTON": "ОТМЕНА",
       "SAVE_BUTTON": "СОХРАНИТЬ",
       "EDIT_ERROR": "Ошибка при попытке редактирования элемента: ",
@@ -1795,6 +1882,7 @@
       "PERMISSION_ERROR": "Пользователь должен иметь хотя бы одно разрешение для сохранения.",
       "PASSWORD_MISMATCH_ERROR": "Введенные пароли не совпадают.",
       "EMAIL_IN_USE_MACHINE_ERROR": "Указанный адрес электронной почты НЕ может быть использован, так как он связан с пользователем типа 'машина'.",
+      "IDENTITY_SERVICE_ERROR": "Не удалось обратиться к identity-service, проверены только данные Sirius RIS.",
       "ANONYMOUS": "АНОНИМ",
       "PERSON_TAB": {
         "TITLE": "Человек",
@@ -2191,7 +2279,8 @@
     "AR04": "Задержано в медицинской области",
     "AR05": "Создана текущая запись",
     "AR06": "Запись создана",
-    "AR07": "Отменено"
+    "AR07": "Отменено",
+    "AR08": "Одобрена"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "Регистрация",
@@ -2285,7 +2374,9 @@
     "BLOCKED_ATTRIBUTES": " - Заблокированные атрибуты: ",
     "BLOCKED_UNSET": " - Блокированные удаления: ",
     "MWL_ERROR_DETAIL": "Детали ошибки: ",
-    "ERROR_LABEL": "Ошибка: "
+    "ERROR_LABEL": "Ошибка: ",
+    "VISIBLE_LENGTH_MIN_ERROR": "Текст должен содержать не менее {min} символов.",
+    "VISIBLE_LENGTH_MAX_ERROR": "Текст не должен превышать {max} символов."
   },
   "PDF": {
     "APPOINTMENT": {

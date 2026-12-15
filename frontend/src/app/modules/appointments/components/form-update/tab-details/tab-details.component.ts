@@ -11,7 +11,6 @@ import { AppointmentsService } from '@modules/appointments/services/appointments
 import { FileManagerService } from '@shared/services/file-manager.service';                 // File manager service
 import { I18nService } from '@shared/services/i18n.service';                                // I18n Service
 import { objectKeys } from '@env/environment';                                              // Enviroments
-import * as customBuildEditor from '@assets/plugins/customBuildCKE/ckeditor';               // CKEditor
 //--------------------------------------------------------------------------------------------------------------------//
 
 @Component({
@@ -30,9 +29,6 @@ export class TabDetailsComponent implements OnInit {
 
   //Boolean class binding objects:
   public booleanCancelation : Boolean = false;
-
-  //Create CKEditor component and configure them:
-  public customEditor = customBuildEditor;
 
   //Initializate reporting_delay_controller:
   public reporting_delay_controller : Boolean = false;
@@ -108,9 +104,6 @@ export class TabDetailsComponent implements OnInit {
       //Find references:
       this.appointmentsService.findReferences();
 
-      //Find referring organizations:
-      this.appointmentsService.findReferringOrganizations();
-
       //Set selected reporting:
       const selectedReporting = res.data[0].reporting.organization._id + '.' + res.data[0].reporting.branch._id + '.' + res.data[0].reporting.service._id;
 
@@ -155,14 +148,13 @@ export class TabDetailsComponent implements OnInit {
 
       //Send data to the form:
       this.setReactiveForm({
-        referring_organization    : [ res.data[0].referring.organization._id, [Validators.required]],
-        referring_organization_input : [ this.appointmentsService.getReferringOrganizationFullName(res.data[0].referring.organization) ], // For mat-autocomplete input
+        ...this.appointmentsService.getReferringControls(res.data[0].referring.organization, res.data[0].referring.branch), // referring_organization, referring_branch, referring_input
         reporting_domain          : [ selectedReporting, [Validators.required]],
         reporting_user            : [ [], [Validators.required]],
         reporting_user_input      : [ '' ], // For mat-autocomplete input
 
-        anamnesis                 : res.data[0].anamnesis,
-        indications               : res.data[0].indications,
+        anamnesis                 : [ res.data[0].anamnesis, [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
+        indications               : [ res.data[0].indications, [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
         report_before             : [ new Date(res.data[0].report_before.slice(0, -8)), [Validators.required]],
         contact                   : [ res.data[0].contact, [Validators.required]],
 
@@ -210,7 +202,7 @@ export class TabDetailsComponent implements OnInit {
           pregnancy               : [ res.data[0].private_health.pregnancy, [Validators.required] ],
           other                   : res.data[0].private_health.other,
           otherBoolean            : [ patologiesOther, [Validators.required] ],
-          medication              : res.data[0].private_health.medication,
+          medication              : [ res.data[0].private_health.medication, [this.sharedFunctions.visibleLengthValidator(2, 1000)] ],
           allergies               : res.data[0].private_health.allergies,
 
           implants: this.formBuilder.group({
@@ -289,12 +281,14 @@ export class TabDetailsComponent implements OnInit {
 
   onSubmit(callback = (res: any) => {}, overbooking: Boolean = false){
     //Check that report before is not less than the appointment start date:
-    if(this.reporting_delay_controller === true){
-      const current_report_before = this.sharedFunctions.datetimeFulCalendarFormater(this.form.controls['report_before'].value, this.form.controls['report_before'].value);
+    //Empty or invalid values are handled by the required validator
+    if(this.reporting_delay_controller === true && this.form.controls['report_before'].value instanceof Date){
+      //Compare by calendar day:
+      const reportBeforeValue = this.form.controls['report_before'].value;
+      const reportBeforeDate = new Date(reportBeforeValue.getFullYear(), reportBeforeValue.getMonth(), reportBeforeValue.getDate());
 
-      //Convert text strings to Date objects for comparison:
-      const reportBeforeDate = new Date(current_report_before.start);
-      const currentDateTime = new Date(this.sharedProp.current_datetime.start);
+      const currentStart = new Date(this.sharedProp.current_datetime.start);
+      const currentDateTime = new Date(currentStart.getFullYear(), currentStart.getMonth(), currentStart.getDate());
 
       //Compare dates:
       if (reportBeforeDate < currentDateTime) {
@@ -319,6 +313,9 @@ export class TabDetailsComponent implements OnInit {
         callback(res);
       });
     } else {
+      //Mark all fields as touched to show validation errors:
+      this.form.markAllAsTouched();
+
       //Return false for tab details validate errors:
       callback(false);
     }
@@ -344,14 +341,13 @@ export class TabDetailsComponent implements OnInit {
 
   initializateForm(){
     this.setReactiveForm({
-      referring_organization    : [ '', [Validators.required] ],
-      referring_organization_input : [ '' ], // For mat-autocomplete input
+      ...this.appointmentsService.getReferringControls(), // referring_organization, referring_branch, referring_input
       reporting_domain          : [ '', [Validators.required] ],
       reporting_user            : [ [], [Validators.required] ],
       reporting_user_input      : [ '' ], // For mat-autocomplete input
 
-      anamnesis                 : [ '' ],
-      indications               : [ '' ],
+      anamnesis                 : [ '', [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
+      indications               : [ '', [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
       report_before             : [ '', [Validators.required] ],
       contact                   : [ '', [Validators.required] ],
       status                    : [ 'true', [Validators.required] ],
@@ -398,7 +394,7 @@ export class TabDetailsComponent implements OnInit {
         pregnancy               : [ false, [Validators.required] ],
         other                   : [ '' ],
         otherBoolean            : [ 'false', [Validators.required] ],
-        medication              : [ '' ],
+        medication              : [ '', [this.sharedFunctions.visibleLengthValidator(2, 1000)] ],
         allergies               : [ '' ],
 
         implants: this.formBuilder.group({

@@ -91,6 +91,9 @@ const routes: Routes = [
   // 1: Superusuario, 2: Administrador:
   { path: 'settings', component: SettingsComponent, canActivate: [AuthGuard], data: { array_roles: [1, 2] } },
 
+  // PUBLIC ROUTES (Protected by API key on the backend, NOT by AuthGuard):
+  { path: 'api-key', loadChildren: () => import('@modules/api-key/api-key.module').then( m => m.ApiKeyModule ) },
+
   // Not Found Page (404 Not Found):
   { path: '404', component: NotFoundComponent},
   { path: '**', redirectTo: '/404'},

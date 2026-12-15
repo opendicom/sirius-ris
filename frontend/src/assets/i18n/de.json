@@ -113,6 +113,11 @@
       }
     },
     "FORM_INSERT": {
+      "TABS": {
+        "DETAILS": "Details",
+        "INTERVIEW": "Befragung",
+        "VALIDATION_ERROR_TOOLTIP": "Unter diesem Reiter gibt es Validierungsfehler"
+      },
       "TITLE": "Schritt 04 - Termindetails",
       "SUMMARY": {
         "TITLE": "Zusammenfassung:",
@@ -151,8 +156,8 @@
       },
       "REQUESTING_PARTY": {
         "TITLE": "Anfordernde Partei:",
-        "ORGANIZATION": "Anfordernde Organisation:",
-        "ORGANIZATION_PLACEHOLDER": "Wählen Sie die anfordernde Organisation"
+        "ORGANIZATION_BRANCH": "Anfordernde Organisation | Filiale:",
+        "ORGANIZATION_BRANCH_PLACEHOLDER": "Wählen Sie die anfordernde Organisation oder Filiale"
       },
       "INFORMING_PARTY": {
         "TITLE": "Informierende Partei:",
@@ -238,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Bitte warten, die Anforderungsdetails sind noch nicht geladen.",
       "STATUS_AND_ANNOTATIONS": "Status und Anmerkungen:",
       "WORKFLOW": "Arbeitsablauf:",
+      "APPROVAL_REMOVAL_WARNING": "Warnung: Wenn Sie die Anfrage mit diesem Status speichern, wird die Genehmigung des Arztes entfernt und sie muss erneut genehmigt werden.",
       "ANNOTATIONS": "Anmerkungen",
       "FORM": {
         "TABS": {
@@ -268,6 +274,7 @@
       "PROCEDURE_LOAD_ERROR": "Fehler beim Versuch, die zugehörige Prozedur zu laden: ",
       "TABS": {
         "DETAILS": "Termindetails",
+        "INTERVIEW": "Befragung",
         "VALIDATION_ERROR_TOOLTIP": "Unter diesem Reiter gibt es Validierungsfehler",
         "COORDINATION_DETAILS": "Koordinationsdetails",
         "PREVIOUS_STUDIES": "Frühere Studien"
@@ -320,7 +327,8 @@
       "XLSX_SHEET_NAME": "anforderungen",
       "TOOLTIPS": {
         "DETAILS": "Anforderungsdetails",
-        "CREATE_APPOINTMENT": "Termin aus Anforderung erstellen"
+        "CREATE_APPOINTMENT": "Termin aus Anforderung erstellen",
+        "APPROVED_BY": "Genehmigt von:"
       },
       "TABLE": {
         "FLOW_STATE": "Anforderungsablauf",
@@ -519,6 +527,7 @@
       "ACTIVE": "Aktiv",
       "INACTIVE": "Inaktiv",
       "APPOINTMENT_DETAILS_TAB": "Termindetails",
+      "INTERVIEW_TAB": "Befragung",
       "PROCEDURE_TAB": "Prozedur",
       "PREPARATION_DATA": "Vorbereitungsdaten:",
       "PROCEDURE": "Prozedur",
@@ -581,8 +590,6 @@
     },
     "TAB_DETAILS": {
       "REQUESTING": "Anfordernd:",
-      "REQUESTING_ORGANIZATION": "Anfordernde Organisation:",
-      "SELECT_REQUESTING_ORGANIZATION": "Anfordernde Organisation auswählen",
       "REPORTING": "Berichterstattung:",
       "REPORTING_SERVICE": "Berichterstattungsdienst:",
       "SELECT_REPORTING_SERVICE": "Berichterstattungsdienst auswählen",
@@ -839,7 +846,15 @@
     "DOMAIN": "Domäne",
     "ROLE": "Rolle",
     "SELECT": "AUSWÄHLEN",
-    "CANCEL": "ABBRECHEN"
+    "CANCEL": "ABBRECHEN",
+    "RELEASE_NOTES": "Versionshinweise",
+    "RELEASE_LATEST": "Aktuell",
+    "RELEASE_PREVIOUS_NOTICE": "Sie sehen eine frühere Version.",
+    "RELEASE_BACK_TO_CURRENT": "Zurück zur aktuellen Version",
+    "RELEASE_OLDER": "Ältere Version",
+    "RELEASE_NEWER": "Neuere Version",
+    "RELEASE_SELECT_VERSION": "Version",
+    "RELEASE_NOT_AVAILABLE": "Die Versionsdetails sind nicht verfügbar."
   },
   "DIALOGS": {
     "DELETE_ITEMS": {
@@ -877,6 +892,7 @@
       "PHYSICIAN_FULL_NAME": "Vollständiger Name:",
       "PHYSICIAN_BOX_NUMBER": "Postfachnummer:",
       "PHYSICIAN_CONTACT": "Kontakt:",
+      "PHYSICIAN_APPROVAL": "Genehmigt von:",
       "CLOSE": "SCHLIESSEN"
     },
     "EVENT_DETAILS": {
@@ -980,6 +996,26 @@
       "CONFIRM_LOAD": "Möchten Sie die Daten des bereits registrierten Benutzers in das Formular laden?",
       "NO_USE_ANOTHER_EMAIL": "NEIN, ANDERE E-MAIL VERWENDEN",
       "YES_EDIT_FOUND_USER": "JA, GEFUNDENEN BENUTZER BEARBEITEN"
+    },
+    "IDENTITY_COMPARE": {
+      "TITLE": "Unterschiede zum Identity-Service",
+      "MESSAGE": "Die Daten der Person in Sirius RIS weichen von denen im Identity-Service ab. Wählen Sie für jedes Feld den beizubehaltenden Wert:",
+      "FIELD": "Feld",
+      "SIRIUS_COLUMN": "Sirius RIS",
+      "REQUEST_COLUMN": "Anfrage",
+      "IDENTITY_COLUMN": "Identity-Service",
+      "FIELDS": {
+        "name_01": "Vorname 1",
+        "name_02": "Vorname 2",
+        "surname_01": "Nachname 1",
+        "surname_02": "Nachname 2",
+        "gender": "Geschlecht",
+        "birth_date": "Geburtsdatum"
+      },
+      "USE_ALL_SIRIUS": "ALLES AUS SIRIUS RIS VERWENDEN",
+      "USE_ALL_IDENTITY": "ALLES AUS IDENTITY-SERVICE VERWENDEN",
+      "CANCEL": "ABBRECHEN (SIRIUS RIS BEIBEHALTEN)",
+      "ACCEPT": "ÜBERNEHMEN"
     },
     "PASSWORD_REQUEST": {
       "TITLE": "Passwortanforderung",
@@ -1302,6 +1338,42 @@
       }
     }
   },
+  "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "API-Schlüssel aktivieren",
+      "KEY": "API-Schlüssel",
+      "REGENERATE": "API-Schlüssel neu generieren",
+      "REGENERATE_CONFIRM": "Wenn der API-Schlüssel neu generiert wird, funktionieren die Bildschirme mit dem aktuellen Schlüssel nicht mehr. Möchten Sie fortfahren?",
+      "REGENERATED": "Der API-Schlüssel wurde neu generiert.",
+      "COPY": "API-Schlüssel kopieren",
+      "COPIED": "API-Schlüssel in die Zwischenablage kopiert.",
+      "PATIENT_DATA": "Patientendaten auf dem Bildschirm",
+      "DISPLAY_NAME": "Name",
+      "DISPLAY_DOCUMENT": "Ausweisnummer",
+      "BOARDS": "Wartezimmer"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "Nicht anzeigen",
+      "first_name_surname": "Vorname und Nachname (Juan Pérez)",
+      "full_name": "Vollständiger Name (Juan Carlos Pérez García)",
+      "surnames": "Nur Nachnamen (Pérez García)",
+      "masked": "Maskierter Name (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "Maskiert (*.***.567-8)",
+      "none": "Nicht anzeigen",
+      "full": "Vollständig (12345678)"
+    },
+    "BOARD": {
+      "PATIENT": "Patient",
+      "ROOM_PLACE": "Raum / Ort",
+      "TIME": "Uhrzeit",
+      "NO_PATIENTS": "Es wurden noch keine Patienten aufgerufen.",
+      "INVALID_KEY": "Der Zugangslink ist ungültig.",
+      "NOT_FOUND": "Das Wartezimmer existiert nicht oder ist nicht aktiv.",
+      "OFFLINE": "Keine Verbindung zum Server. Neuer Versuch…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "Liste der Anzeigetafeln",
@@ -1524,6 +1596,21 @@
       "STATUS_H4": "Status:",
       "STATUS_ACTIVE": "Aktiv",
       "STATUS_INACTIVE": "Inaktiv",
+      "CALENDAR_H4": "Kalender:",
+      "CALENDAR_CUSTOM_TOGGLE": "Kalender anpassen",
+      "CALENDAR_DEFAULT_INFO": "Es werden die Standardwerte des Systems verwendet.",
+      "CALENDAR_CUSTOM_INFO": "Alle Felder sind erforderlich.",
+      "CALENDAR_INITIAL_VIEW_LABEL": "Startansicht",
+      "CALENDAR_VIEW_DAY": "Täglich",
+      "CALENDAR_VIEW_WEEK": "Wöchentlich",
+      "CALENDAR_SLOT_MIN_TIME_LABEL": "Startzeit",
+      "CALENDAR_SLOT_MAX_TIME_LABEL": "Endzeit",
+      "CALENDAR_SLOT_MAX_END_OF_DAY": "Bis zum Ende des Tages (24:00:00)",
+      "CALENDAR_SLOT_DURATION_LABEL": "Zeitintervall",
+      "CALENDAR_SLOT_DURATION_HINT": "Minuten",
+      "CALENDAR_REQUIRED_ERROR": "Pflichtfeld",
+      "CALENDAR_TIME_RANGE_ERROR": "Die Endzeit muss nach der Startzeit liegen",
+      "CALENDAR_DURATION_ERROR": "Die Dauer muss zwischen 1 und 1439 Minuten liegen",
       "CANCEL_BUTTON": "ABBRECHEN",
       "SAVE_BUTTON": "SPEICHERN",
       "EDIT_ERROR": "Fehler beim Bearbeiten des Elements: ",
@@ -1795,6 +1882,7 @@
       "PERMISSION_ERROR": "Der Benutzer muss mindestens eine Berechtigung haben, um gespeichert zu werden.",
       "PASSWORD_MISMATCH_ERROR": "Die eingegebenen Passwörter stimmen nicht überein.",
       "EMAIL_IN_USE_MACHINE_ERROR": "Die angegebene E-Mail kann nicht verwendet werden, sie ist einem Maschinentyp-Benutzer zugeordnet.",
+      "IDENTITY_SERVICE_ERROR": "Der Identity-Service konnte nicht abgefragt werden, es wurden nur die Sirius-RIS-Daten geprüft.",
       "ANONYMOUS": "ANONYM",
       "PERSON_TAB": {
         "TITLE": "Person",
@@ -2191,7 +2279,8 @@
     "AR04": "Im medizinischen Bereich gehalten",
     "AR05": "Terminentwurf erstellt",
     "AR06": "Termin erstellt",
-    "AR07": "Storniert"
+    "AR07": "Storniert",
+    "AR08": "Genehmigt"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "Empfang",
@@ -2285,7 +2374,9 @@
     "BLOCKED_ATTRIBUTES": " - Gesperrte Attribute: ",
     "BLOCKED_UNSET": " - Blockierte Löschungen: ",
     "MWL_ERROR_DETAIL": "Fehlerdetails: ",
-    "ERROR_LABEL": "Fehler: "
+    "ERROR_LABEL": "Fehler: ",
+    "VISIBLE_LENGTH_MIN_ERROR": "Der Text muss mindestens {min} Zeichen enthalten.",
+    "VISIBLE_LENGTH_MAX_ERROR": "Der Text darf {max} Zeichen nicht überschreiten."
   },
   "PDF": {
     "APPOINTMENT": {

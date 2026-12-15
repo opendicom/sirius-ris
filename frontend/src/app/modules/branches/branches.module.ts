@@ -10,6 +10,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { ListComponent } from '@modules/branches/components/list/list.component';
 import { FormComponent } from '@modules/branches/components/form/form.component';
+import { RegenerateApiKeyComponent } from '@modules/branches/components/regenerate-api-key/regenerate-api-key.component';
 
 // Import CKEditor Module:
 import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
@@ -17,7 +18,8 @@ import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
 @NgModule({
   declarations: [
     ListComponent,
-    FormComponent
+    FormComponent,
+    RegenerateApiKeyComponent
   ],
   imports: [
     CommonModule,

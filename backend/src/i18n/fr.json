@@ -22,6 +22,13 @@
     "check_empty_token": "Un jeton d'authentification est requis.",
     "check_invalid_token": "Le jeton n'est pas valide."
   },
+  "api_key": {
+    "disabled": "Les routes publiques ne sont pas activées sur ce serveur.",
+    "invalid": "La clé API n'est pas valide.",
+    "board_not_found": "La salle d'attente indiquée n'existe pas ou n'est pas active.",
+    "not_enabled": "La clé API n'est pas activée dans la succursale.",
+    "display_empty": "Au moins le nom ou le document du patient doit être affiché."
+  },
   "file_upload": {
     "error_size": "Erreur lors du téléversement : La taille du fichier dépasse la limite autorisée.",
     "error_uncontrolled": "Erreur interne du serveur."
@@ -93,6 +100,9 @@
     "procedure_not_found": "Aucune procédure trouvée avec l'_id spécifié.",
     "modalitiy_not_found": "Aucune modalité trouvée avec la valeur 'code'.",
     "flow_state_error": "Erreur lors de la mise à jour de l'état du flux.",
+    "approval_role_not_allowed": "Seuls les rôles superutilisateur, administrateur, superviseur et médecin peuvent approuver une demande.",
+    "approved_request_locked": "Seuls les rôles superutilisateur, administrateur, superviseur et médecin peuvent modifier une demande approuvée.",
+    "request_not_approved": "Les rendez-vous ne peuvent être créés qu'à partir de demandes approuvées.",
     "validate": {
       "delete_code_required": "Pour supprimer un élément, vous devez spécifier un code de suppression valide.",
       "same_dates": "La date de début et la date de fin doivent être identiques.",
@@ -120,6 +130,7 @@
       "isDecimal": "Le paramètre fourni doit être décimal.",
       "isLength": "Le paramètre fourni est trop court ou trop long.",
       "isBoolean": "Le paramètre fourni n'est pas de type booléen.",
+      "isIn": "Le paramètre saisi n'est pas une valeur autorisée.",
       "isMongoId": "Le paramètre fourni n'est pas un ID MongoDB valide.",
       "isEmail": "Le paramètre fourni n'est pas une adresse e-mail valide.",
       "isArray": "Le paramètre fourni doit être un tableau.",

@@ -183,6 +183,12 @@
       <small>{{ 'DIALOGS.APPOINTMENT_REQUEST_DETAILS.PHYSICIAN_CONTACT' | i18n }}</small><br/>
       <span class="badge-accent">{{ data.extra.physician_contact }}</span>
     </div>
+
+    <!-- physician_approval (user who authorized the study coordination - AR08) -->
+    <div *ngIf="data.physician_approval" class="current-info text-center">
+      <small>{{ 'DIALOGS.APPOINTMENT_REQUEST_DETAILS.PHYSICIAN_APPROVAL' | i18n }}</small><br/>
+      <span class="badge-approval">{{ data.physician_approval.person?.name_01 }} {{ data.physician_approval.person?.surname_01 }}</span>
+    </div>
   </span>
 
   <div class="clear"></div>

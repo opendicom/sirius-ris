@@ -69,7 +69,8 @@ const ForeignKeys = {
     Reporting   : 'fk_reporting',
     Injection   : 'injection_user',
     Laboratory  : 'laboratory_user',
-    Console     : 'console_technician'
+    Console     : 'console_technician',
+    Approval    : 'physician_approval'
 };
 
 //Register allowed unset values:

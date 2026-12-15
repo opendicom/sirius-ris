@@ -23,6 +23,9 @@ const moduleServices = require('../modules.services');
 //Import schemas:
 const check_in_boards = require('./schemas');
 
+//Import notifier (Public screens real-time updates):
+const checkInBoardsNotifier = require('./notifier');
+
 //Get keys from current schema:
 const allSchemaKeys     = mainServices.getSchemaKeys(check_in_boards);            //All.
 const allowedSchemaKeys = mainServices.getSchemaKeys(check_in_boards, true);      //No parameters that cannot be modified.
@@ -67,6 +70,7 @@ router.post(
     mainMiddlewares.checkDBConnection,
     mainMiddlewares.roleAccessBasedControl,
     check_in_boards.Validator,
+     checkInBoardsNotifier.notifyOnSuccess,
     (req, res) => {
         //Send to handler:
         saveHandler(req, res, check_in_boards, 'insert');
@@ -81,6 +85,7 @@ router.post(
     mainMiddlewares.roleAccessBasedControl,
     mainMiddlewares.allowedValidate(allowedSchemaKeys, check_in_boards.AllowedUnsetValues),
     check_in_boards.Validator,
+     checkInBoardsNotifier.notifyOnSuccess,
     (req, res) => {
         //Send to handler:
         saveHandler(req, res, check_in_boards, 'update');
@@ -94,6 +99,7 @@ router.post(
     mainMiddlewares.checkDBConnection,
     mainMiddlewares.roleAccessBasedControl,
     mainMiddlewares.checkDeleteCode,
+    checkInBoardsNotifier.notifyOnSuccess,
     (req, res) => {
         //Send to module service:
         moduleServices._delete(req, res, check_in_boards);

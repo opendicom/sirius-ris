@@ -14,6 +14,8 @@ import { FooterComponent } from '@shared/components/main-structure/footer/footer
 import { StartPageComponent } from '@shared/components/start-page/start-page.component';
 import { SettingsComponent } from '@shared/components/settings/settings.component';
 import { NotFoundComponent } from '@shared/components/not-found/not-found.component';
+import { ReferringSelectComponent } from '@shared/components/referring-select/referring-select.component';
+import { InterviewDefaultComponent } from '@shared/components/interview-templates/default/default.component';
 
 //DICOM Viewer component (For patients):
 import { DcmViewerComponent } from '@shared/components/dcm-viewer/dcm-viewer.component';
@@ -24,6 +26,7 @@ import { PatientsComponent } from '@shared/components/patients/patients.componen
 //Dialogs components:
 import { DeleteItemsComponent } from '@shared/components/dialogs/delete-items/delete-items.component';
 import { FoundPersonComponent } from '@shared/components/dialogs/found-person/found-person.component';
+import { IdentityCompareComponent } from '@shared/components/dialogs/identity-compare/identity-compare.component';
 import { SlotSelectComponent } from '@shared/components/dialogs/slot-select/slot-select.component';
 import { OverlapEventsComponent } from '@shared/components/dialogs/overlap-events/overlap-events.component';
 import { TentativeExistComponent } from '@shared/components/dialogs/tentative-exist/tentative-exist.component';
@@ -46,9 +49,13 @@ import { HighlighterPipe } from '@shared/pipes/highlighter.pipe';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { AccnoDatePipe } from '@shared/pipes/accno_date.pipe';
 import { SafeURLPipe } from '@shared/pipes/safe_url.pipe';
+import { VisibleLengthPipe } from '@shared/pipes/visible_length.pipe';
 
 // Required for bidirectional binding (ngModule):
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+// Import CKEditor Module:
+import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
 
 // Import all Input Control directives:
 import * as IC from '@shared/directives/input-control.directive';
@@ -63,6 +70,8 @@ import * as IC from '@shared/directives/input-control.directive';
     StartPageComponent,
     SettingsComponent,
     NotFoundComponent,
+    ReferringSelectComponent,
+    InterviewDefaultComponent,
 
     //DICOM Viewer component (For patients):
     DcmViewerComponent,
@@ -73,6 +82,7 @@ import * as IC from '@shared/directives/input-control.directive';
     // Dialogs components:
     DeleteItemsComponent,
     FoundPersonComponent,
+    IdentityCompareComponent,
     SlotSelectComponent,
     OverlapEventsComponent,
     TentativeExistComponent,
@@ -95,6 +105,7 @@ import * as IC from '@shared/directives/input-control.directive';
     TranslatePipe,
     AccnoDatePipe,
     SafeURLPipe,
+    VisibleLengthPipe,
 
     //Input Control:
     IC.numbersDirective,
@@ -110,7 +121,10 @@ import * as IC from '@shared/directives/input-control.directive';
     SharedRoutingModule,
     SharedMaterialModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+
+    //CKEditor (Used by interview templates):
+    CKEditorModule
   ],
   exports: [
     // Shared components:
@@ -121,6 +135,8 @@ import * as IC from '@shared/directives/input-control.directive';
     StartPageComponent,
     SettingsComponent,
     NotFoundComponent,
+    ReferringSelectComponent,
+    InterviewDefaultComponent,
     SharedMaterialModule,
 
     //DICOM Viewer component (For patients):
@@ -132,6 +148,7 @@ import * as IC from '@shared/directives/input-control.directive';
     // Dialogs components:
     DeleteItemsComponent,
     FoundPersonComponent,
+    IdentityCompareComponent,
     SlotSelectComponent,
     OverlapEventsComponent,
     TentativeExistComponent,
@@ -154,6 +171,7 @@ import * as IC from '@shared/directives/input-control.directive';
     TranslatePipe,
     AccnoDatePipe,
     SafeURLPipe,
+    VisibleLengthPipe,
 
     //Input Control:
     IC.numbersDirective,

@@ -36,12 +36,17 @@ export class FormComponent implements OnInit {
 
   //Initializate validation tab errors:
   public detailsTabErrors       : boolean = false;
+  public interviewTabErrors     : boolean = false;
   public injectionTabErrors     : boolean = false;
   public anesthesiaTabErrors    : boolean = false;
   public acquisitionTabErrors   : boolean = false;
 
   //Set loading state:
   public loading: boolean = false;
+
+  //Interview tab:
+  public hasInterview           : boolean = true;
+  public interviewForm?         : FormGroup;
 
   //Initializate available flow states:
   public availableFS            : any = {};
@@ -55,9 +60,6 @@ export class FormComponent implements OnInit {
   //Boolean class binding objects:
   public booleanAnesthesia      : Boolean = false;
   public booleanContrast        : Boolean = false;
-
-  //Create CKEditor validator:
-  public anesthesiaValidator = true;
 
   //Set references objects:
   public availableProcedures    : any;
@@ -146,7 +148,7 @@ export class FormComponent implements OnInit {
       cancellation_reasons      : [ '' ],
       status                    : ['true'],
       urgency                   : ['false'],  // First time preserve appointment value.
-      observations              : [ '' ],
+      observations              : [ '', [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
 
       //Injection fields:
       injection: this.formBuilder.group({
@@ -187,7 +189,7 @@ export class FormComponent implements OnInit {
         'time'                     : [ '' ],
         'console_technician'       : [ '' ],
         'console_technician_input' : [ '' ], //Visible text input for console_technician matAutocomplete.
-        'observations'             : [ '' ]
+        'observations'             : [ '', [this.sharedFunctions.visibleLengthValidator(3, 1000)] ]
       }),
     });
   }
@@ -292,7 +294,7 @@ export class FormComponent implements OnInit {
               cancellation_reasons      : [ '' ],
               status                    : [ `${resPerforming.data[0].status}` ], //Use back tip notation to convert string
               urgency                   : [ `${resPerforming.data[0].urgency}` ], //Use back tip notation to convert string
-              observations              : [ resPerforming.data[0].observations ],
+              observations              : [ resPerforming.data[0].observations, [this.sharedFunctions.visibleLengthValidator(3, 1000)] ],
 
               //Injection fields (They need to exist in advance):
               injection: this.formBuilder.group({
@@ -333,7 +335,7 @@ export class FormComponent implements OnInit {
                 'time'                     : [ '' ],
                 'console_technician'       : [ '' ],
                 'console_technician_input' : [ '' ], //Visible text input for console_technician matAutocomplete.
-                'observations'             : [ '' ]
+                'observations'             : [ '', [this.sharedFunctions.visibleLengthValidator(3, 1000)] ]
               }),
             });
 
@@ -441,20 +443,14 @@ export class FormComponent implements OnInit {
     //Fix Angular validate:
     //Required validator doesn't effect the input fields, if you don't mark them as dirty, when they are in pristine state.
     this.form.markAllAsTouched();
+    this.tabDetails.form.markAllAsTouched();
+    
+    //Check details and interview tab errors:
+    const interviewControls = ['anamnesis', 'indications', 'private_health'];
+    const detailsControls = this.tabDetails.form.controls;
 
-    //Validate CKEditor anesthesia (min length 10 + 7 chars [<p></p>]):
-    if(this.form.value.anesthesia.procedure.length < 17){
-      this.anesthesiaValidator = false;
-    } else {
-      this.anesthesiaValidator = true;
-    }
-
-    //Check details tab errors:
-    if(this.tabDetails.form.status == 'VALID'){
-      this.detailsTabErrors = false;
-    } else {
-      this.detailsTabErrors = true;
-    }
+    this.interviewTabErrors = interviewControls.some((key) => detailsControls[key].invalid);
+    this.detailsTabErrors = Object.keys(detailsControls).some((key) => !interviewControls.includes(key) && detailsControls[key].invalid);
 
     //Check injection tab errors:
     if(this.form.value.hasOwnProperty('injection')){
@@ -466,6 +462,9 @@ export class FormComponent implements OnInit {
     } else {
       this.injectionTabErrors = false;
     }
+
+    //The observations CKEditor is in the injection tab but outside the injection group:
+    if(this.form.controls['observations'].invalid){ this.injectionTabErrors = true; }
 
     //Check anesthesia tab errors:
     if(this.form.controls['anesthesia'].status == 'VALID'){
@@ -485,8 +484,9 @@ export class FormComponent implements OnInit {
       this.acquisitionTabErrors = false;
     }
 
-    //Validate fields:
-    if(this.form.valid){
+    //Validate fields (performing and appointment forms):
+    //If tabDetails is invalid, tabDetails.onSubmit() does nothing, so the performing would be saved without updating the appointment or sending it to the MWL.
+    if(this.form.valid && this.tabDetails.form.valid){
       //Create save object to preserve data types in form.value (Clone objects with spread operator):
       let performingSaveData = { ...this.form.value };
 
@@ -547,8 +547,8 @@ export class FormComponent implements OnInit {
             if(performingSaveData.acquisition[key] === null || performingSaveData.acquisition[key] === undefined || performingSaveData.acquisition[key] === ''){
               delete performingSaveData.acquisition;
             }
-          //Prevent length validation error (min length 10 + 7 chars [<p></p>]):
-          } else if(performingSaveData.acquisition.observations.length < 17) {
+          //Empty CKEditor value (no visible text):
+          } else if(this.sharedFunctions.isEmptyHtml(performingSaveData.acquisition.observations)) {
             delete performingSaveData.acquisition.observations;
           }
         }));
@@ -556,7 +556,7 @@ export class FormComponent implements OnInit {
 
       //Check performing observations:
       //Update case allow empty observations field (unset value case).
-      if(performingSaveData.hasOwnProperty('observations') && performingSaveData.observations.length == 0 && this.form_action == 'insert'){
+      if(performingSaveData.hasOwnProperty('observations') && this.sharedFunctions.isEmptyHtml(performingSaveData.observations) && this.form_action == 'insert'){
         //Delete to prevent validation backend error:
         delete performingSaveData.observations;
       }
@@ -621,6 +621,11 @@ export class FormComponent implements OnInit {
   onCancel(){
     //Redirect to the list:
     this.sharedFunctions.gotoList(this.origin, this.router);
+  }
+
+  onWeightChanged(event: any){
+    //Weight input lives in the interview tab, the dose calculation in tabDetails:
+    this.tabDetails.setWeight(event);
   }
 
   async setCurrentAppointmentData(res: any, callback = () => {}) {
@@ -775,7 +780,7 @@ export class FormComponent implements OnInit {
       this.form.get('anesthesia.document')?.setValidators([Validators.required]);
       this.form.get('anesthesia.name')?.setValidators([Validators.required]);
       this.form.get('anesthesia.surname')?.setValidators([Validators.required]);
-      this.form.get('anesthesia.procedure')?.setValidators([Validators.required]);
+      this.form.get('anesthesia.procedure')?.setValidators([Validators.required, this.sharedFunctions.visibleLengthValidator(3, 1000, true)]);
 
       this.form.get('anesthesia.professional_id')?.updateValueAndValidity();
       this.form.get('anesthesia.document')?.updateValueAndValidity();
@@ -1025,6 +1030,14 @@ export class FormComponent implements OnInit {
   }
 
   async setAvailableFlowStates(currentFS: string, has_interview: any = undefined){
+    //Hide interview tab for procedures without interview:
+    if(has_interview === false && this.hasInterview){
+      this.hasInterview = false;
+
+      //The tabIndex received by routing considers the interview tab:
+      this.tabIndex = Math.max(Number(this.tabIndex) - 1, 0);
+    }
+
     //Initialize found flag:
     let foundFlag = false;
 
@@ -1115,6 +1128,9 @@ export class FormComponent implements OnInit {
         this.setCurrentAppointmentData(resAppointments, () => {
           //Excecute manual onInit childrens components:
           this.tabDetails.manualOnInit(resAppointments);
+
+          //Share the details form with the interview tab:
+          this.interviewForm = this.tabDetails.form;
 
           //Initialize sync_contrast_description field with DB data:
           this.form.get('injection.sync_contrast_description')?.setValue(resAppointments.data[0].contrast.description);

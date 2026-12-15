@@ -113,6 +113,11 @@
       }
     },
     "FORM_INSERT": {
+      "TABS": {
+        "DETAILS": "Details",
+        "INTERVIEW": "Interview",
+        "VALIDATION_ERROR_TOOLTIP": "There are validation errors under this tab"
+      },
       "TITLE": "Step 04 - Appointment Details",
       "SUMMARY": {
         "TITLE": "Summary:",
@@ -151,8 +156,8 @@
       },
       "REQUESTING_PARTY": {
         "TITLE": "Requesting party:",
-        "ORGANIZATION": "Requesting organization:",
-        "ORGANIZATION_PLACEHOLDER": "Select the requesting organization"
+        "ORGANIZATION_BRANCH": "Requesting organization | branch:",
+        "ORGANIZATION_BRANCH_PLACEHOLDER": "Select the requesting organization or branch"
       },
       "INFORMING_PARTY": {
         "TITLE": "Informing party:",
@@ -238,6 +243,7 @@
       "WAITING_FOR_DETAILS": "Please wait, request details are not yet loaded.",
       "STATUS_AND_ANNOTATIONS": "Status and annotations:",
       "WORKFLOW": "Workflow:",
+      "APPROVAL_REMOVAL_WARNING": "Warning: if you save the request with this status, the physician's approval will be removed and it will have to be approved again.",
       "ANNOTATIONS": "Annotations",
       "FORM": {
         "TABS": {
@@ -268,6 +274,7 @@
       "PROCEDURE_LOAD_ERROR": "Error trying to load the associated procedure: ",
       "TABS": {
         "DETAILS": "Appointment Details",
+        "INTERVIEW": "Interview",
         "VALIDATION_ERROR_TOOLTIP": "There are validation errors under this tab",
         "COORDINATION_DETAILS": "Coordination Details",
         "PREVIOUS_STUDIES": "Previous Studies"
@@ -320,7 +327,8 @@
       "XLSX_SHEET_NAME": "requests",
       "TOOLTIPS": {
         "DETAILS": "Request details",
-        "CREATE_APPOINTMENT": "Create appointment from request"
+        "CREATE_APPOINTMENT": "Create appointment from request",
+        "APPROVED_BY": "Approved by:"
       },
       "TABLE": {
         "FLOW_STATE": "Request flow",
@@ -519,6 +527,7 @@
       "ACTIVE": "Active",
       "INACTIVE": "Inactive",
       "APPOINTMENT_DETAILS_TAB": "Appointment Details",
+      "INTERVIEW_TAB": "Interview",
       "PROCEDURE_TAB": "Procedure",
       "PREPARATION_DATA": "Preparation Data:",
       "PROCEDURE": "Procedure",
@@ -581,8 +590,6 @@
     },
     "TAB_DETAILS": {
       "REQUESTING": "Requesting:",
-      "REQUESTING_ORGANIZATION": "Requesting Organization:",
-      "SELECT_REQUESTING_ORGANIZATION": "Select Requesting Organization",
       "REPORTING": "Reporting:",
       "REPORTING_SERVICE": "Reporting Service:",
       "SELECT_REPORTING_SERVICE": "Select Reporting Service",
@@ -839,7 +846,15 @@
     "DOMAIN": "Domain",
     "ROLE": "Role",
     "SELECT": "SELECT",
-    "CANCEL": "CANCEL"
+    "CANCEL": "CANCEL",
+    "RELEASE_NOTES": "Release notes",
+    "RELEASE_LATEST": "Latest",
+    "RELEASE_PREVIOUS_NOTICE": "You are viewing a previous release.",
+    "RELEASE_BACK_TO_CURRENT": "Back to current version",
+    "RELEASE_OLDER": "Older version",
+    "RELEASE_NEWER": "Newer version",
+    "RELEASE_SELECT_VERSION": "Version",
+    "RELEASE_NOT_AVAILABLE": "Release details are not available."
   },
   "DIALOGS": {
     "DELETE_ITEMS": {
@@ -877,6 +892,7 @@
       "PHYSICIAN_FULL_NAME": "Full name:",
       "PHYSICIAN_BOX_NUMBER": "Box number:",
       "PHYSICIAN_CONTACT": "Contact:",
+      "PHYSICIAN_APPROVAL": "Approved by:",
       "CLOSE": "CLOSE"
     },
     "EVENT_DETAILS": {
@@ -980,6 +996,26 @@
       "CONFIRM_LOAD": "Do you want to load the data of the already registered user into the form?",
       "NO_USE_ANOTHER_EMAIL": "NO, USE ANOTHER EMAIL",
       "YES_EDIT_FOUND_USER": "YES, EDIT FOUND USER"
+    },
+    "IDENTITY_COMPARE": {
+      "TITLE": "Differences with identity-service",
+      "MESSAGE": "The person's data in Sirius RIS differs from the data in the identity-service. Select which value to keep for each field:",
+      "FIELD": "Field",
+      "SIRIUS_COLUMN": "Sirius RIS",
+      "REQUEST_COLUMN": "Request",
+      "IDENTITY_COLUMN": "Identity service",
+      "FIELDS": {
+        "name_01": "Name 1",
+        "name_02": "Name 2",
+        "surname_01": "Surname 1",
+        "surname_02": "Surname 2",
+        "gender": "Gender",
+        "birth_date": "Birth date"
+      },
+      "USE_ALL_SIRIUS": "USE ALL FROM SIRIUS RIS",
+      "USE_ALL_IDENTITY": "USE ALL FROM IDENTITY SERVICE",
+      "CANCEL": "CANCEL (KEEP SIRIUS RIS)",
+      "ACCEPT": "ACCEPT"
     },
     "PASSWORD_REQUEST": {
       "TITLE": "Password request",
@@ -1302,6 +1338,42 @@
       }
     }
   },
+  "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "Enable API key",
+      "KEY": "API key",
+      "REGENERATE": "Regenerate API key",
+      "REGENERATE_CONFIRM": "When the API key is regenerated, the screens using the current key will stop working. Do you want to continue?",
+      "REGENERATED": "The API key was regenerated.",
+      "COPY": "Copy API key",
+      "COPIED": "API key copied to the clipboard.",
+      "PATIENT_DATA": "Patient data on screen",
+      "DISPLAY_NAME": "Name",
+      "DISPLAY_DOCUMENT": "ID number",
+      "BOARDS": "Waiting rooms"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "Do not show",
+      "first_name_surname": "First name and surname (Juan Pérez)",
+      "full_name": "Full name (Juan Carlos Pérez García)",
+      "surnames": "Surnames only (Pérez García)",
+      "masked": "Masked name (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "Masked (*.***.567-8)",
+      "none": "Do not show",
+      "full": "Full (12345678)"
+    },
+    "BOARD": {
+      "PATIENT": "Patient",
+      "ROOM_PLACE": "Room / place",
+      "TIME": "Time",
+      "NO_PATIENTS": "No patients have been called yet.",
+      "INVALID_KEY": "The access link is not valid.",
+      "NOT_FOUND": "The waiting room does not exist or is not active.",
+      "OFFLINE": "No connection to the server. Retrying…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "Boards list",
@@ -1524,6 +1596,21 @@
       "STATUS_H4": "Status:",
       "STATUS_ACTIVE": "Active",
       "STATUS_INACTIVE": "Inactive",
+      "CALENDAR_H4": "Calendar:",
+      "CALENDAR_CUSTOM_TOGGLE": "Customize calendar",
+      "CALENDAR_DEFAULT_INFO": "System default values are used.",
+      "CALENDAR_CUSTOM_INFO": "All fields are required.",
+      "CALENDAR_INITIAL_VIEW_LABEL": "Initial view",
+      "CALENDAR_VIEW_DAY": "Daily",
+      "CALENDAR_VIEW_WEEK": "Weekly",
+      "CALENDAR_SLOT_MIN_TIME_LABEL": "Start time",
+      "CALENDAR_SLOT_MAX_TIME_LABEL": "End time",
+      "CALENDAR_SLOT_MAX_END_OF_DAY": "Until the end of the day (24:00:00)",
+      "CALENDAR_SLOT_DURATION_LABEL": "Time interval",
+      "CALENDAR_SLOT_DURATION_HINT": "Minutes",
+      "CALENDAR_REQUIRED_ERROR": "Required field",
+      "CALENDAR_TIME_RANGE_ERROR": "The end time must be later than the start time",
+      "CALENDAR_DURATION_ERROR": "The duration must be between 1 and 1439 minutes",
       "CANCEL_BUTTON": "CANCEL",
       "SAVE_BUTTON": "SAVE",
       "EDIT_ERROR": "Error trying to edit the element: ",
@@ -1795,6 +1882,7 @@
       "PERMISSION_ERROR": "The user must have at least one permission to be saved.",
       "PASSWORD_MISMATCH_ERROR": "The entered passwords do not match each other.",
       "EMAIL_IN_USE_MACHINE_ERROR": "The indicated email cannot be used, it is associated with a machine type user.",
+      "IDENTITY_SERVICE_ERROR": "The identity-service could not be reached, only Sirius RIS data was checked.",
       "ANONYMOUS": "ANONYMOUS",
       "PERSON_TAB": {
         "TITLE": "Person",
@@ -2191,7 +2279,8 @@
     "AR04": "Held in medical area",
     "AR05": "Appointment draft created",
     "AR06": "Appointment created",
-    "AR07": "Canceled"
+    "AR07": "Canceled",
+    "AR08": "Approved"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "Reception",
@@ -2285,7 +2374,9 @@
     "BLOCKED_ATTRIBUTES": " - Blocked attributes: ",
     "BLOCKED_UNSET": " - Blocked deletions: ",
     "MWL_ERROR_DETAIL": "Error detail: ",
-    "ERROR_LABEL": "Error: "
+    "ERROR_LABEL": "Error: ",
+    "VISIBLE_LENGTH_MIN_ERROR": "The text must have at least {min} characters.",
+    "VISIBLE_LENGTH_MAX_ERROR": "The text cannot exceed {max} characters."
   },
   "PDF": {
     "APPOINTMENT": {

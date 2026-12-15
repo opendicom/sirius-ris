@@ -113,6 +113,11 @@
       }
     },
     "FORM_INSERT": {
+      "TABS": {
+        "DETAILS": "详情",
+        "INTERVIEW": "问诊",
+        "VALIDATION_ERROR_TOOLTIP": "此选项卡下存在验证错误"
+      },
       "TITLE": "步骤 04 - 预约详情",
       "SUMMARY": {
         "TITLE": "摘要:",
@@ -151,8 +156,8 @@
       },
       "REQUESTING_PARTY": {
         "TITLE": "请求方:",
-        "ORGANIZATION": "请求组织:",
-        "ORGANIZATION_PLACEHOLDER": "选择请求组织"
+        "ORGANIZATION_BRANCH": "请求组织 | 分支:",
+        "ORGANIZATION_BRANCH_PLACEHOLDER": "选择请求组织或分支"
       },
       "INFORMING_PARTY": {
         "TITLE": "报告方:",
@@ -238,6 +243,7 @@
       "WAITING_FOR_DETAILS": "请稍候，请求详情尚未加载。",
       "STATUS_AND_ANNOTATIONS": "状态和注释:",
       "WORKFLOW": "工作流程:",
+      "APPROVAL_REMOVAL_WARNING": "警告：若以此状态保存申请，医师的批准将被删除，需重新批准。",
       "ANNOTATIONS": "注释",
       "FORM": {
         "TABS": {
@@ -268,6 +274,7 @@
       "PROCEDURE_LOAD_ERROR": "尝试加载关联程序时出错: ",
       "TABS": {
         "DETAILS": "预约详情",
+        "INTERVIEW": "问诊",
         "VALIDATION_ERROR_TOOLTIP": "此选项卡下存在验证错误",
         "COORDINATION_DETAILS": "协调详情",
         "PREVIOUS_STUDIES": "以前的研究"
@@ -320,7 +327,8 @@
       "XLSX_SHEET_NAME": "请求",
       "TOOLTIPS": {
         "DETAILS": "请求详情",
-        "CREATE_APPOINTMENT": "根据请求创建预约"
+        "CREATE_APPOINTMENT": "根据请求创建预约",
+        "APPROVED_BY": "批准人:"
       },
       "TABLE": {
         "FLOW_STATE": "请求流程",
@@ -519,6 +527,7 @@
       "ACTIVE": "活动",
       "INACTIVE": "非活动",
       "APPOINTMENT_DETAILS_TAB": "预约详情",
+      "INTERVIEW_TAB": "问诊",
       "PROCEDURE_TAB": "程序",
       "PREPARATION_DATA": "准备数据:",
       "PROCEDURE": "程序",
@@ -581,8 +590,6 @@
     },
     "TAB_DETAILS": {
       "REQUESTING": "请求者:",
-      "REQUESTING_ORGANIZATION": "请求组织:",
-      "SELECT_REQUESTING_ORGANIZATION": "选择请求组织",
       "REPORTING": "报告者:",
       "REPORTING_SERVICE": "报告服务:",
       "SELECT_REPORTING_SERVICE": "选择报告服务",
@@ -839,7 +846,15 @@
     "DOMAIN": "域",
     "ROLE": "角色",
     "SELECT": "选择",
-    "CANCEL": "取消"
+    "CANCEL": "取消",
+    "RELEASE_NOTES": "发行说明",
+    "RELEASE_LATEST": "最新",
+    "RELEASE_PREVIOUS_NOTICE": "您正在查看历史版本。",
+    "RELEASE_BACK_TO_CURRENT": "返回当前版本",
+    "RELEASE_OLDER": "较旧版本",
+    "RELEASE_NEWER": "较新版本",
+    "RELEASE_SELECT_VERSION": "版本",
+    "RELEASE_NOT_AVAILABLE": "暂无版本详情。"
   },
   "DIALOGS": {
     "DELETE_ITEMS": {
@@ -877,6 +892,7 @@
       "PHYSICIAN_FULL_NAME": "全名:",
       "PHYSICIAN_BOX_NUMBER": "执业证号:",
       "PHYSICIAN_CONTACT": "联系人:",
+      "PHYSICIAN_APPROVAL": "批准人:",
       "CLOSE": "关闭"
     },
     "EVENT_DETAILS": {
@@ -980,6 +996,26 @@
       "CONFIRM_LOAD": "您想在表单中加载已注册用户的数据吗？",
       "NO_USE_ANOTHER_EMAIL": "不，使用其他电子邮件",
       "YES_EDIT_FOUND_USER": "是的，编辑找到的用户"
+    },
+    "IDENTITY_COMPARE": {
+      "TITLE": "与 identity-service 的差异",
+      "MESSAGE": "Sirius RIS 中该人员的数据与 identity-service 中的数据不同。请为每个字段选择要保留的值：",
+      "FIELD": "字段",
+      "SIRIUS_COLUMN": "Sirius RIS",
+      "REQUEST_COLUMN": "申请",
+      "IDENTITY_COLUMN": "Identity service",
+      "FIELDS": {
+        "name_01": "名 1",
+        "name_02": "名 2",
+        "surname_01": "姓 1",
+        "surname_02": "姓 2",
+        "gender": "性别",
+        "birth_date": "出生日期"
+      },
+      "USE_ALL_SIRIUS": "全部使用 SIRIUS RIS",
+      "USE_ALL_IDENTITY": "全部使用 IDENTITY SERVICE",
+      "CANCEL": "取消（保留 SIRIUS RIS）",
+      "ACCEPT": "确定"
     },
     "PASSWORD_REQUEST": {
       "TITLE": "密码请求",
@@ -1302,6 +1338,42 @@
       }
     }
   },
+  "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "启用API密钥",
+      "KEY": "API密钥",
+      "REGENERATE": "重新生成API密钥",
+      "REGENERATE_CONFIRM": "重新生成API密钥后，使用当前密钥的屏幕将停止工作。是否继续？",
+      "REGENERATED": "API密钥已重新生成。",
+      "COPY": "复制API密钥",
+      "COPIED": "API密钥已复制到剪贴板。",
+      "PATIENT_DATA": "屏幕上显示的患者数据",
+      "DISPLAY_NAME": "姓名",
+      "DISPLAY_DOCUMENT": "证件号码",
+      "BOARDS": "候诊室"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "不显示",
+      "first_name_surname": "名和姓 (Juan Pérez)",
+      "full_name": "全名 (Juan Carlos Pérez García)",
+      "surnames": "仅姓氏 (Pérez García)",
+      "masked": "姓名（隐藏） (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "隐藏 (*.***.567-8)",
+      "none": "不显示",
+      "full": "完整 (12345678)"
+    },
+    "BOARD": {
+      "PATIENT": "患者",
+      "ROOM_PLACE": "房间 / 位置",
+      "TIME": "时间",
+      "NO_PATIENTS": "目前还没有叫号的患者。",
+      "INVALID_KEY": "访问链接无效。",
+      "NOT_FOUND": "候诊室不存在或未启用。",
+      "OFFLINE": "无法连接服务器，正在重试…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "显示屏列表",
@@ -1524,6 +1596,21 @@
       "STATUS_H4": "状态:",
       "STATUS_ACTIVE": "活动",
       "STATUS_INACTIVE": "非活动",
+      "CALENDAR_H4": "日历:",
+      "CALENDAR_CUSTOM_TOGGLE": "自定义日历",
+      "CALENDAR_DEFAULT_INFO": "使用系统默认值。",
+      "CALENDAR_CUSTOM_INFO": "所有字段均为必填项。",
+      "CALENDAR_INITIAL_VIEW_LABEL": "初始视图",
+      "CALENDAR_VIEW_DAY": "日",
+      "CALENDAR_VIEW_WEEK": "周",
+      "CALENDAR_SLOT_MIN_TIME_LABEL": "开始时间",
+      "CALENDAR_SLOT_MAX_TIME_LABEL": "结束时间",
+      "CALENDAR_SLOT_MAX_END_OF_DAY": "直到一天结束 (24:00:00)",
+      "CALENDAR_SLOT_DURATION_LABEL": "时间间隔",
+      "CALENDAR_SLOT_DURATION_HINT": "分钟",
+      "CALENDAR_REQUIRED_ERROR": "必填字段",
+      "CALENDAR_TIME_RANGE_ERROR": "结束时间必须晚于开始时间",
+      "CALENDAR_DURATION_ERROR": "时长必须在 1 到 1439 分钟之间",
       "CANCEL_BUTTON": "取消",
       "SAVE_BUTTON": "保存",
       "EDIT_ERROR": "尝试编辑项目时出错: ",
@@ -1795,6 +1882,7 @@
       "PERMISSION_ERROR": "用户必须至少拥有一个权限才能保存。",
       "PASSWORD_MISMATCH_ERROR": "输入的密码不匹配。",
       "EMAIL_IN_USE_MACHINE_ERROR": "指定的电子邮件无法使用，它与机器类型的用户相关联。",
+      "IDENTITY_SERVICE_ERROR": "无法访问 identity-service，仅检查了 Sirius RIS 的数据。",
       "ANONYMOUS": "匿名",
       "PERSON_TAB": {
         "TITLE": "个人",
@@ -2191,7 +2279,8 @@
     "AR04": "在医疗区保留",
     "AR05": "已创建进行中的预约",
     "AR06": "已创建预约",
-    "AR07": "已取消"
+    "AR07": "已取消",
+    "AR08": "已批准"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "接待",
@@ -2285,7 +2374,9 @@
     "BLOCKED_ATTRIBUTES": " - 被锁定的属性: ",
     "BLOCKED_UNSET": " - 被阻止的删除: ",
     "MWL_ERROR_DETAIL": "错误详情：",
-    "ERROR_LABEL": "错误: "
+    "ERROR_LABEL": "错误: ",
+    "VISIBLE_LENGTH_MIN_ERROR": "文本至少需要 {min} 个字符。",
+    "VISIBLE_LENGTH_MAX_ERROR": "文本不能超过 {max} 个字符。"
   },
   "PDF": {
     "APPOINTMENT": {

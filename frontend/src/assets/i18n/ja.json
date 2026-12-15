@@ -113,6 +113,11 @@
       }
     },
     "FORM_INSERT": {
+      "TABS": {
+        "DETAILS": "詳細",
+        "INTERVIEW": "問診",
+        "VALIDATION_ERROR_TOOLTIP": "このタブには検証エラーが存在します"
+      },
       "TITLE": "ステップ04 - 予約詳細",
       "SUMMARY": {
         "TITLE": "概要：",
@@ -151,8 +156,8 @@
       },
       "REQUESTING_PARTY": {
         "TITLE": "依頼元：",
-        "ORGANIZATION": "依頼元組織：",
-        "ORGANIZATION_PLACEHOLDER": "依頼元組織を選択してください"
+        "ORGANIZATION_BRANCH": "依頼元組織 | 支店：",
+        "ORGANIZATION_BRANCH_PLACEHOLDER": "依頼元組織または支店を選択してください"
       },
       "INFORMING_PARTY": {
         "TITLE": "報告者：",
@@ -238,6 +243,7 @@
       "WAITING_FOR_DETAILS": "お待ちください、依頼の詳細はまだ読み込まれていません。",
       "STATUS_AND_ANNOTATIONS": "ステータスと注釈：",
       "WORKFLOW": "ワークフロー：",
+      "APPROVAL_REMOVAL_WARNING": "警告：この状態で依頼を保存すると、医師の承認が削除され、再度承認が必要になります。",
       "ANNOTATIONS": "注釈",
       "FORM": {
         "TABS": {
@@ -268,6 +274,7 @@
       "PROCEDURE_LOAD_ERROR": "関連する手技の読み込み試行中にエラーが発生しました：",
       "TABS": {
         "DETAILS": "予約詳細",
+        "INTERVIEW": "問診",
         "VALIDATION_ERROR_TOOLTIP": "このタブには検証エラーが存在します",
         "COORDINATION_DETAILS": "調整詳細",
         "PREVIOUS_STUDIES": "過去の検査"
@@ -320,7 +327,8 @@
       "XLSX_SHEET_NAME": "依頼",
       "TOOLTIPS": {
         "DETAILS": "依頼詳細",
-        "CREATE_APPOINTMENT": "依頼から予約を作成"
+        "CREATE_APPOINTMENT": "依頼から予約を作成",
+        "APPROVED_BY": "承認者："
       },
       "TABLE": {
         "FLOW_STATE": "依頼フロー",
@@ -519,6 +527,7 @@
       "ACTIVE": "アクティブ",
       "INACTIVE": "非アクティブ",
       "APPOINTMENT_DETAILS_TAB": "予約詳細",
+      "INTERVIEW_TAB": "問診",
       "PROCEDURE_TAB": "手技",
       "PREPARATION_DATA": "準備データ：",
       "PROCEDURE": "手技",
@@ -581,8 +590,6 @@
     },
     "TAB_DETAILS": {
       "REQUESTING": "依頼元：",
-      "REQUESTING_ORGANIZATION": "依頼元組織：",
-      "SELECT_REQUESTING_ORGANIZATION": "依頼元組織を選択してください",
       "REPORTING": "報告者：",
       "REPORTING_SERVICE": "報告サービス：",
       "SELECT_REPORTING_SERVICE": "報告サービスを選択してください",
@@ -839,7 +846,15 @@
     "DOMAIN": "ドメイン",
     "ROLE": "役割",
     "SELECT": "選択",
-    "CANCEL": "キャンセル"
+    "CANCEL": "キャンセル",
+    "RELEASE_NOTES": "リリースノート",
+    "RELEASE_LATEST": "最新",
+    "RELEASE_PREVIOUS_NOTICE": "以前のバージョンを表示しています。",
+    "RELEASE_BACK_TO_CURRENT": "現在のバージョンに戻る",
+    "RELEASE_OLDER": "古いバージョン",
+    "RELEASE_NEWER": "新しいバージョン",
+    "RELEASE_SELECT_VERSION": "バージョン",
+    "RELEASE_NOT_AVAILABLE": "リリースの詳細は利用できません。"
   },
   "DIALOGS": {
     "DELETE_ITEMS": {
@@ -877,6 +892,7 @@
       "PHYSICIAN_FULL_NAME": "氏名：",
       "PHYSICIAN_BOX_NUMBER": "登録番号：",
       "PHYSICIAN_CONTACT": "連絡先：",
+      "PHYSICIAN_APPROVAL": "承認者：",
       "CLOSE": "閉じる"
     },
     "EVENT_DETAILS": {
@@ -980,6 +996,26 @@
       "CONFIRM_LOAD": "フォームに登録済みのユーザーデータを読み込みますか？",
       "NO_USE_ANOTHER_EMAIL": "いいえ、別のメールを使用します",
       "YES_EDIT_FOUND_USER": "はい、見つかったユーザーを編集します"
+    },
+    "IDENTITY_COMPARE": {
+      "TITLE": "identity-service との相違",
+      "MESSAGE": "Sirius RIS の人物データが identity-service のデータと異なります。各項目について保持する値を選択してください：",
+      "FIELD": "項目",
+      "SIRIUS_COLUMN": "Sirius RIS",
+      "REQUEST_COLUMN": "依頼",
+      "IDENTITY_COLUMN": "Identity service",
+      "FIELDS": {
+        "name_01": "名 1",
+        "name_02": "名 2",
+        "surname_01": "姓 1",
+        "surname_02": "姓 2",
+        "gender": "性別",
+        "birth_date": "生年月日"
+      },
+      "USE_ALL_SIRIUS": "すべて Sirius RIS を使用",
+      "USE_ALL_IDENTITY": "すべて IDENTITY SERVICE を使用",
+      "CANCEL": "キャンセル（Sirius RIS を維持）",
+      "ACCEPT": "承諾"
     },
     "PASSWORD_REQUEST": {
       "TITLE": "パスワードリクエスト",
@@ -1302,6 +1338,42 @@
       }
     }
   },
+  "API-KEY": {
+    "CONFIG": {
+      "ENABLE": "APIキーを有効にする",
+      "KEY": "APIキー",
+      "REGENERATE": "APIキーを再生成",
+      "REGENERATE_CONFIRM": "APIキーを再生成すると、現在のキーを使用している画面は動作しなくなります。続行しますか？",
+      "REGENERATED": "APIキーを再生成しました。",
+      "COPY": "APIキーをコピー",
+      "COPIED": "APIキーをクリップボードにコピーしました。",
+      "PATIENT_DATA": "画面に表示する患者情報",
+      "DISPLAY_NAME": "氏名",
+      "DISPLAY_DOCUMENT": "身分証明書番号",
+      "BOARDS": "待合室"
+    },
+    "DISPLAY_NAME_OPTIONS": {
+      "none": "表示しない",
+      "first_name_surname": "名と姓 (Juan Pérez)",
+      "full_name": "フルネーム (Juan Carlos Pérez García)",
+      "surnames": "姓のみ (Pérez García)",
+      "masked": "氏名（マスク） (J. Pérez García)"
+    },
+    "DISPLAY_DOCUMENT_OPTIONS": {
+      "masked": "マスク (*.***.567-8)",
+      "none": "表示しない",
+      "full": "すべて表示 (12345678)"
+    },
+    "BOARD": {
+      "PATIENT": "患者",
+      "ROOM_PLACE": "部屋 / 場所",
+      "TIME": "時刻",
+      "NO_PATIENTS": "まだ呼び出された患者はいません。",
+      "INVALID_KEY": "アクセスリンクが無効です。",
+      "NOT_FOUND": "待合室が存在しないか、有効になっていません。",
+      "OFFLINE": "サーバーに接続できません。再試行中…"
+    }
+  },
   "BOARDS": {
     "LIST": {
       "TITLE": "ボード一覧",
@@ -1524,6 +1596,21 @@
       "STATUS_H4": "ステータス：",
       "STATUS_ACTIVE": "アクティブ",
       "STATUS_INACTIVE": "非アクティブ",
+      "CALENDAR_H4": "カレンダー：",
+      "CALENDAR_CUSTOM_TOGGLE": "カレンダーをカスタマイズ",
+      "CALENDAR_DEFAULT_INFO": "システムのデフォルト値が使用されます。",
+      "CALENDAR_CUSTOM_INFO": "すべての項目が必須です。",
+      "CALENDAR_INITIAL_VIEW_LABEL": "初期表示",
+      "CALENDAR_VIEW_DAY": "日",
+      "CALENDAR_VIEW_WEEK": "週",
+      "CALENDAR_SLOT_MIN_TIME_LABEL": "開始時刻",
+      "CALENDAR_SLOT_MAX_TIME_LABEL": "終了時刻",
+      "CALENDAR_SLOT_MAX_END_OF_DAY": "一日の終わりまで (24:00:00)",
+      "CALENDAR_SLOT_DURATION_LABEL": "時間間隔",
+      "CALENDAR_SLOT_DURATION_HINT": "分",
+      "CALENDAR_REQUIRED_ERROR": "必須項目です",
+      "CALENDAR_TIME_RANGE_ERROR": "終了時刻は開始時刻より後にしてください",
+      "CALENDAR_DURATION_ERROR": "長さは1〜1439分の間で指定してください",
       "CANCEL_BUTTON": "キャンセル",
       "SAVE_BUTTON": "保存",
       "EDIT_ERROR": "アイテムの編集試行中にエラーが発生しました：",
@@ -1795,6 +1882,7 @@
       "PERMISSION_ERROR": "保存するには、ユーザーに少なくとも1つの権限が必要です。",
       "PASSWORD_MISMATCH_ERROR": "入力されたパスワードが一致しません。",
       "EMAIL_IN_USE_MACHINE_ERROR": "指定されたメールは使用できません。マシンタイプのユーザーに関連付けられています。",
+      "IDENTITY_SERVICE_ERROR": "identity-service に接続できなかったため、Sirius RIS のデータのみ確認しました。",
       "ANONYMOUS": "匿名",
       "PERSON_TAB": {
         "TITLE": "人物",
@@ -2191,7 +2279,8 @@
     "AR04": "医療エリアで保留",
     "AR05": "進行中の予約作成済み",
     "AR06": "予約作成済み",
-    "AR07": "キャンセル済み"
+    "AR07": "キャンセル済み",
+    "AR08": "承認済み"
   },
   "PERFORMING_FLOW_STATES": {
     "P01": "受付",
@@ -2285,7 +2374,9 @@
     "BLOCKED_ATTRIBUTES": " - ブロックされた属性: ",
     "BLOCKED_UNSET": " - ブロックされた削除: ",
     "MWL_ERROR_DETAIL": "エラーの詳細: ",
-    "ERROR_LABEL": "エラー: "
+    "ERROR_LABEL": "エラー: ",
+    "VISIBLE_LENGTH_MIN_ERROR": "テキストは{min}文字以上で入力してください。",
+    "VISIBLE_LENGTH_MAX_ERROR": "テキストは{max}文字以内で入力してください。"
   },
   "PDF": {
     "APPOINTMENT": {

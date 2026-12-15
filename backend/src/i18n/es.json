@@ -22,6 +22,13 @@
     "check_empty_token": "Es necesario un token de autenticación.",
     "check_invalid_token": "El token no es válido."
   },
+  "api_key": {
+    "disabled": "Las rutas públicas no están habilitadas en este servidor.",
+    "invalid": "La API key no es válida.",
+    "board_not_found": "La sala de espera indicada no existe o no está activa.",
+    "not_enabled": "La API key no está habilitada en la sucursal.",
+    "display_empty": "Se debe mostrar al menos el nombre o el documento del paciente."
+  },
   "file_upload": {
     "error_size": "Error al subir archivo: El tamaño del archivo excede el límite permitido.",
     "error_uncontrolled": "Error interno del servidor."
@@ -93,6 +100,9 @@
     "procedure_not_found": "No se encontró un procedimiento con el _id especificado.",
     "modalitiy_not_found": "No se encontró una modalidad con el code value especificado.",
     "flow_state_error": "Error al actualizar estado de flujo de la solicitud.",
+    "approval_role_not_allowed": "Solo los roles superusuario, administrador, supervisor y médico pueden aprobar una solicitud.",
+    "approved_request_locked": "Solo los roles superusuario, administrador, supervisor y médico pueden modificar una solicitud aprobada.",
+    "request_not_approved": "Solo se pueden crear citas a partir de solicitudes aprobadas.",
     "validate": {
       "delete_code_required": "Para eliminar un elemento debe especificar el código de eliminación válido.",
       "same_dates": "La fecha de inicio y la de fin deben de ser la misma.",
@@ -120,6 +130,7 @@
       "isDecimal": "El parámetro ingresado debe ser decimal.",
       "isLength": "El parámetro ingresado es demasiado corto o demasiado largo.",
       "isBoolean": "El parámetro ingresado no es de tipo booleano.",
+      "isIn": "El parámetro ingresado no es un valor permitido.",
       "isMongoId": "El parámetro ingresado no es un ID MongoDB válido.",
       "isEmail": "El parámetro ingresado no es una dirección de correo electrónico válida.",
       "isArray": "El parámetro ingresado debe ser un array.",

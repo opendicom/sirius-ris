@@ -279,6 +279,7 @@ The following references were defined to be able to establish the **flow control
 | AR05 | Cita en curso creada `Controlled from backend` |
 | AR06 | Cita creada `Controlled from backend`          |
 | AR07 | Cancelada                                      |
+| AR08 | Aprobada `Only roles 1, 2, 3 and 4`            |
 
 
 

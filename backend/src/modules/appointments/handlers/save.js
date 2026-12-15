@@ -75,6 +75,15 @@ module.exports = async (req, res, currentSchema, operation) => {
             //Excecute main query:
             switch(operation){
                 case 'insert':
+                    //Only approved appointment requests can be used to create an appointment:
+                    //AR08 or AR05 (the draft was created from an approved request).
+                    if(req.body.fk_appointment_request){
+                        const request_flow_state = await moduleServices.getFlowState(req.body.fk_appointment_request, 'appointment_requests');
+                        if(request_flow_state !== 'AR08' && request_flow_state !== 'AR05'){
+                            return res.status(422).send({ success: false, message: currentLang.ris.request_not_approved });
+                        }
+                    }
+
                     //Set Study IUID:
                     const operation_status = await moduleServices.setStudyIUID(req, res);
 
