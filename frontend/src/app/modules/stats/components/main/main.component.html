@@ -39,10 +39,8 @@
         <!-- PERFORMING TAB: --------------------------------------------------------------------------------------------------------------------------- -->
 
         <!-- AVG DELAY TAB: ---------------------------------------------------------------------------------------------------------------------------- -->
-        <!-- 1: Superusuario (En desarrollo): -->
-        <mat-tab *ngIf="sharedProp.userLogged.permissions[0].role == 1">
         <!-- 1: Superusuario, 2: Administrador, Concesiones: [26: Estadísticas sobre demora de citas coordinadas, 27: Estadísticas sobre demora de estudios] -->
-        <!--<mat-tab *ngIf="sharedProp.userLogged.permissions[0].role == 1 || sharedProp.userLogged.permissions[0].role == 2 || (sharedProp.userLogged.permissions[0].concession && sharedFunctions.checkConcessions(sharedProp, [26, 27]))">-->
+        <mat-tab *ngIf="sharedProp.userLogged.permissions[0].role == 1 || sharedProp.userLogged.permissions[0].role == 2 || (sharedProp.userLogged.permissions[0].concession && sharedFunctions.checkConcessions(sharedProp, [26, 27]))">
             <ng-template mat-tab-label>
               <mat-icon class="tab-icon">hourglass_bottom</mat-icon> {{ 'STATS.AVG_DELAY' | i18n }}
             </ng-template>
