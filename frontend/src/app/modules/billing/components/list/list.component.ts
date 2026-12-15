@@ -144,6 +144,7 @@ export class ListComponent implements OnInit, DoCheck {
       'procedure.name': 1,
       'procedure.code': 1,
       'procedure.reporting_delay': 1,
+      'injection': 1,
       'modality': 1,
       'anesthesia': 1,
       'urgency': 1

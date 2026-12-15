@@ -254,18 +254,21 @@
           <mat-chip-list *ngIf="element.appointment">
             <span *ngIf="element.appointment.contrast">
                 <div *ngIf="element.appointment.contrast.use_contrast; then thenBlockContrast else elseBlockContrast"></div>
-                <ng-template #thenBlockContrast><mat-chip class="bg-color-ok mat-chip-boolean">{{ 'BILLING.LIST.CHIPS.YES' | i18n }}</mat-chip></ng-template>
-                <ng-template #elseBlockContrast><mat-chip class="bg-color-fail mat-chip-boolean">{{ 'BILLING.LIST.CHIPS.NO' | i18n }}</mat-chip></ng-template>
-                
-                <!-- contrast description -->
-                <span *ngIf="element.modality;">
-                  <span *ngIf="element.appointment.contrast.use_contrast && element.modality.code_value !== 'PT';">
-                    &nbsp; <!-- export xsl space -->
-                    <div class="clear"></div>
-                    <small><span class="badge-primary badge-contrast">{{ element.appointment.contrast.description }}</span></small>
+                <ng-template #thenBlockContrast>
+                  <!-- contrast description -->
+                  <span *ngIf="element.modality;">
+                    <span *ngIf="element.appointment.contrast.use_contrast && element.modality.code_value !== 'PT'; then thenBlockNoPT else elseBlockPT"></span>
+                      <ng-template #thenBlockNoPT>
+                        <span class="badge-primary badge-contrast">{{ element.appointment.contrast.description }}</span>
+                        <div class="clear"></div><hr class="dashed" />
+                        <span class="badge badge-contrast" *ngIf="element.injection.administered_volume">{{ element.injection.administered_volume }} mg</span>
+                      </ng-template>
+                      <ng-template #elseBlockPT>
+                        <mat-chip class="bg-color-ok mat-chip-boolean">{{ 'BILLING.LIST.CHIPS.YES' | i18n }}</mat-chip>
+                      </ng-template>
                   </span>
-                </span>
-                
+                </ng-template>
+                <ng-template #elseBlockContrast><mat-chip class="bg-color-fail mat-chip-boolean">{{ 'BILLING.LIST.CHIPS.NO' | i18n }}</mat-chip></ng-template>
             </span>
           </mat-chip-list>
         </td>
