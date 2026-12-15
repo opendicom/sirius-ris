@@ -23,7 +23,9 @@ export const objectKeys = {
   appointmentRequestsFlowStateKeys  : ['AR01','AR02','AR03','AR04','AR05','AR06','AR07','AR08'],
   performingFlowStateKeys           : ['P01','P02','P03','P04','P05','P06','P07','P08','P09','P10','P11'],
   cancellationReasonKeys            : ['1','2','3','4','5','6','7','8','9','10','11','12'],
-  inpatientTypesKeys                : ['1','2','3']
+  inpatientTypesKeys                : ['1','2','3'],
+  apiKeyDisplayNameKeys             : ['none','first_name_surname','full_name','surnames','masked'],
+  apiKeyDisplayDocumentKeys         : ['masked','none','full']
 };
 
 // Set roles allowed to approve appointment requests (flow state AR08):
