@@ -75,6 +75,8 @@
     "same_document": "Não é possível atualizar os dados informados. Já existe outra pessoa com o mesmo documento.",
     "unavailable_slot": "O horário inicial e/ou final informado não está disponível. Utilizado pela consulta _id: ",
     "wrong_date_format_slot": "O formato da data de início e/ou fim NÃO é válido.",
+    "appointment_out_of_slot": "A consulta não cabe no horário do turno.",
+    "wrong_slot_position": "O início da consulta não coincide com uma das posições do turno.",
     "batch_processed": "Lote processado com sucesso.",
     "only_urgency_slot": "Não é possível agendar uma consulta em um turno de urgência a menos que seja uma urgência.",
     "study_iuid_error": "Problema ao tentar gerar o Study IUID: ",

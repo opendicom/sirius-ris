@@ -75,6 +75,8 @@
     "same_document": "No se puede actualizar la información ingresada. Ya existe otra persona con el mismo documento en la base de datos.",
     "unavailable_slot": "El inicio y/o fin indicado no se encuentra disponible en el turno. Utilizado por la cita _id: ",
     "wrong_date_format_slot": "El formato de la fecha de inicio y/o fin NO es correcto.",
+    "appointment_out_of_slot": "La cita no entra en el horario del turno.",
+    "wrong_slot_position": "El inicio de la cita no coincide con una de las posiciones del turno.",
     "batch_processed": "Lote procesado correctamente.",
     "only_urgency_slot": "No se puede coordinar la cita sobre un turno de urgencias a menos que la misma sea una urgencia.",
     "study_iuid_error": "Hubo algún problema al intentar generar el Study IUID: ",

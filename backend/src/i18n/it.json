@@ -75,6 +75,8 @@
     "same_document": "Impossibile aggiornare i dati inseriti: esiste già un'altra persona con lo stesso documento.",
     "unavailable_slot": "L'ora di inizio e/o fine indicata non è disponibile. Usato dall'appuntamento _id: ",
     "wrong_date_format_slot": "Il formato dell'ora di inizio e/o fine non è corretto.",
+    "appointment_out_of_slot": "L'appuntamento non rientra nell'orario della fascia.",
+    "wrong_slot_position": "L'inizio dell'appuntamento non coincide con una delle posizioni della fascia.",
     "batch_processed": "Lotto elaborato con successo.",
     "only_urgency_slot": "Non è possibile programmare un appuntamento in una fascia di urgenza a meno che non si tratti di un'urgenza reale.",
     "study_iuid_error": "Si è verificato un problema durante la generazione dello Study IUID: ",

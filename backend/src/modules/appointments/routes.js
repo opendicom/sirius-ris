@@ -125,8 +125,8 @@ router.post(
             let available_slot = true;
             let urgency_check = true;
 
-            //Check Slot:
-            if(req.body.fk_slot != ''){
+            //Check Slot (new slot or new datetime on the saved slot):
+            if(req.body.fk_slot != '' || (req.body.start != '' && req.body.end != '')){
                 //Check if slot is available or not:
                 available_slot = await moduleServices.checkSlot(req, res);
             }

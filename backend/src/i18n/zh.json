@@ -75,6 +75,8 @@
     "same_document": "无法更新信息。数据库中已存在另一位具有相同证件号码的人。",
     "unavailable_slot": "指定的起始时间和/或结束时间不可用。用于预约 _id：",
     "wrong_date_format_slot": "起始时间和/或结束时间的格式不正确。",
+    "appointment_out_of_slot": "预约超出了时段的时间范围。",
+    "wrong_slot_position": "预约的开始时间与时段内的任何起始位置都不匹配。",
     "batch_processed": "批量处理成功。",
     "only_urgency_slot": "只有在真正属于紧急情况时，才能在紧急时段安排预约。",
     "study_iuid_error": "生成 Study IUID 时出现问题：",

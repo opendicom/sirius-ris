@@ -1566,9 +1566,77 @@ async function isDuplicated(req, res, currentSchema, params, message = ''){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// CHECK SLOT FIT:
+// Slots with suggested procedure (fk_procedure): the appointment must be inside the slot and start on one of its
+// positions (from the start of the slot, every duration of the suggested procedure on the slot equipment).
+//--------------------------------------------------------------------------------------------------------------------//
+async function checkSlotFit(req, res){
+    //Import schemas:
+    const appointments  = require('./appointments/schemas');
+    const slots         = require('./slots/schemas');
+    const procedures    = require('./procedures/schemas');
+
+    //Set in date format:
+    const start = new Date(req.body.start);
+    const end   = new Date(req.body.end);
+
+    //Initialize slot to check:
+    let fk_slot = req.body.fk_slot;
+
+    try {
+        //UPDATE: Compare with the saved appointment (the request can include datetime and slot without changes):
+        if(req.body._id !== undefined){
+            const saved = await appointments.Model.findById(req.body._id, { start: 1, end: 1, fk_slot: 1 }).exec();
+
+            //Nonexistent appointment (the update handler responds):
+            if(!saved){ return true; }
+
+            //Only datetime in the request (keeps the saved slot):
+            if(!fk_slot){ fk_slot = saved.fk_slot; }
+
+            //Check if there are changes:
+            const same_datetime = saved.start.getTime() === start.getTime() && saved.end.getTime() === end.getTime();
+            if(same_datetime && String(saved.fk_slot) === String(fk_slot)){ return true; }
+        }
+
+        //Find slot:
+        const slot = await slots.Model.findById(fk_slot, { start: 1, end: 1, fk_equipment: 1, fk_procedure: 1 }).exec();
+
+        //Nonexistent slot (the save handler checks references) or without suggested procedure:
+        if(!slot || !slot.fk_procedure){ return true; }
+
+        //Check that the appointment is inside the slot:
+        if(!(start >= slot.start && end <= slot.end)){
+            res.status(422).send({ success: false, message: currentLang.ris.appointment_out_of_slot });
+            return false;
+        }
+
+        //Get duration of the suggested procedure on the slot equipment (minutes):
+        const procedure = await procedures.Model.findById(slot.fk_procedure, { equipments: 1 }).exec();
+        const equipment = procedure ? procedure.equipments.find((current) => String(current.fk_equipment) === String(slot.fk_equipment)) : undefined;
+
+        //Check that the appointment starts on a slot position (only if the duration is known):
+        if(equipment && equipment.duration > 0 && (start - slot.start) % (equipment.duration * 60000) !== 0){
+            res.status(422).send({ success: false, message: currentLang.ris.wrong_slot_position });
+            return false;
+        }
+
+        return true;
+    } catch(err) {
+        //Send error:
+        mainServices.sendError(res, currentLang.db.query_error, err);
+        return false;
+    }
+}
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 // CHECK SLOT:
 //--------------------------------------------------------------------------------------------------------------------//
 async function checkSlot(req, res){
+    //Initialize result (available):
+    let result = true;
+
     //Get authenticated user information (Decoded JWT):
     const userAuth = {
         _id: req.decoded.sub,
@@ -1580,19 +1648,22 @@ async function checkSlot(req, res){
     //Check overbooking in request and if the user has a overbooking concession:
     if(mainServices.stringToBoolean(req.body.overbooking) === true && ( userAuth.role == 1 || userAuth.role == 2 || userAuth.concession.includes(23))){
         //Dont check slot (Force insert, overbooking):
-        result = true;
+        return true;
     } else {
         //Import schema:
         const appointments = require('./appointments/schemas');
-
-        //Initialize result (available):
-        result = true;
 
         //Set datetime backend format regex:
         const datetimeRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z$/i;
 
         //Check start and end datetimes format:
         if(datetimeRegex.test(req.body.start) && datetimeRegex.test(req.body.end)){
+            //Check that the appointment fits in the slot:
+            if(await checkSlotFit(req, res) === false){ return false; }
+
+            //Update without slot in the request (overlapping is only checked with slot):
+            if(!req.body.fk_slot){ return true; }
+
             //Get current dates from the request:
             const currentStart = req.body.start;
             const currentEnd = req.body.end;

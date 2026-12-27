@@ -75,6 +75,8 @@
     "same_document": "Unable to update entered information. There is already another person with the same document in the database.",
     "unavailable_slot": "The indicated start and/or end is not available in the slot. Used by the appointment _id: ",
     "wrong_date_format_slot": "The format of the start and/or end datetime is wrong.",
+    "appointment_out_of_slot": "The appointment does not fit within the slot schedule.",
+    "wrong_slot_position": "The start of the appointment does not match one of the slot positions.",
     "batch_processed": "Batch processed successfully.",
     "only_urgency_slot": "The appointment cannot be coordinated on an urgency slot unless it is an urgencies.",
     "study_iuid_error": "There was some problem trying to generate the Study IUID: ",

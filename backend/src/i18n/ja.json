@@ -75,6 +75,8 @@
         "same_document": "入力された情報を更新できません。同じ書類番号を持つ別の人物がすでに存在します。",
         "unavailable_slot": "指定された開始または終了時間はスロットで利用できません。使用中の予約 _id: ",
         "wrong_date_format_slot": "開始または終了日時の形式が正しくありません。",
+        "appointment_out_of_slot": "予約がスロットの時間内に収まりません。",
+        "wrong_slot_position": "予約の開始時間がスロット内の開始位置と一致しません。",
         "batch_processed": "バッチが正常に処理されました。",
         "only_urgency_slot": "緊急枠には緊急予約のみを登録できます。",
         "study_iuid_error": "Study IUID の生成中に問題が発生しました: ",

@@ -75,6 +75,8 @@
     "same_document": "Die eingegebenen Daten können nicht aktualisiert werden. Eine andere Person mit demselben Dokument existiert bereits.",
     "unavailable_slot": "Der angegebene Start- und/oder Endzeitpunkt ist nicht verfügbar. Verwendet von Termin _id: ",
     "wrong_date_format_slot": "Das Format von Start- oder Endzeitpunkt ist ungültig.",
+    "appointment_out_of_slot": "Der Termin passt nicht in den Zeitraum des Slots.",
+    "wrong_slot_position": "Der Beginn des Termins entspricht keiner der Positionen des Slots.",
     "batch_processed": "Batch erfolgreich verarbeitet.",
     "only_urgency_slot": "Ein Termin kann nur in einem Notfall-Slot geplant werden, wenn es sich tatsächlich um einen Notfall handelt.",
     "study_iuid_error": "Beim Generieren des Study IUID ist ein Problem aufgetreten: ",

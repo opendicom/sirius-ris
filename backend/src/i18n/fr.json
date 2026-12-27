@@ -75,6 +75,8 @@
     "same_document": "Impossible de mettre à jour les informations : une autre personne avec le même document existe déjà.",
     "unavailable_slot": "L'heure de début et/ou de fin indiquée n'est pas disponible. Utilisé par le rendez-vous _id : ",
     "wrong_date_format_slot": "Le format de la date/heure de début ou de fin n'est pas correct.",
+    "appointment_out_of_slot": "Le rendez-vous ne tient pas dans l'horaire du créneau.",
+    "wrong_slot_position": "Le début du rendez-vous ne correspond à aucune des positions du créneau.",
     "batch_processed": "Lot traité avec succès.",
     "only_urgency_slot": "Impossible de programmer un rendez-vous sur un créneau d'urgence sauf s'il s'agit d'une véritable urgence.",
     "study_iuid_error": "Un problème est survenu lors de la génération du Study IUID : ",
