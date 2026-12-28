@@ -24,6 +24,7 @@ module.exports = async function() {
     const peopleRoutes                  = require('./modules/people/routes');
     const usersRoutes                   = require('./modules/users/routes');
     const slotsRoutes                   = require('./modules/slots/routes');
+    const slots_templatesRoutes         = require('./modules/slots_templates/routes');
     const proceduresRoutes              = require('./modules/procedures/routes');
     const procedure_categoriesRoutes    = require('./modules/procedure_categories/routes');
     const filesRoutes                   = require('./modules/files/routes');
@@ -164,6 +165,7 @@ module.exports = async function() {
     app.use('/people',                  peopleRoutes);
     app.use('/users',                   usersRoutes);
     app.use('/slots',                   slotsRoutes);
+    app.use('/slots_templates',         slots_templatesRoutes);
     app.use('/procedures',              proceduresRoutes);
     app.use('/procedure_categories',    procedure_categoriesRoutes);
     app.use('/files',                   filesRoutes);
