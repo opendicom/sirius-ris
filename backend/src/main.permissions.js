@@ -16,6 +16,7 @@ const rolePermissions = {
         services                : ['find', 'findOne', 'insert', 'update', 'delete'],
         equipments              : ['find', 'findOne', 'insert', 'update', 'delete'],
         slots                   : ['find', 'findOne', 'insert', 'update', 'delete', 'batch/insert', 'batch/delete'],
+        slots_templates         : ['find', 'findOne', 'insert', 'update', 'delete', 'apply'],
         procedures              : ['find', 'findOne', 'insert', 'update', 'delete'],
         procedure_categories    : ['find', 'findOne', 'insert', 'update', 'delete', 'batch/delete'],
         files                   : ['find', 'findOne', 'insert', 'delete', 'batch/delete'],
@@ -47,6 +48,7 @@ const rolePermissions = {
         services                : ['find', 'findOne', 'insert', 'update'],
         equipments              : ['find', 'findOne'],
         slots                   : ['find', 'findOne', 'insert', 'update', 'delete', 'batch/insert', 'batch/delete'],
+        slots_templates         : ['find', 'findOne', 'insert', 'update', 'delete', 'apply'],
         procedures              : ['find', 'findOne', 'insert', 'update', 'delete'],
         procedure_categories    : ['find', 'findOne', 'insert', 'update', 'delete', 'batch/delete'],
         files                   : ['find', 'findOne', 'insert', 'delete', 'batch/delete'],
@@ -78,6 +80,7 @@ const rolePermissions = {
         services                : ['find', 'findOne'],
         equipments              : ['find', 'findOne'],
         slots                   : ['find', 'findOne'],
+        slots_templates         : ['find', 'findOne'],
         procedures              : ['find', 'findOne'],
         procedure_categories    : ['find', 'findOne'],
         files                   : ['find', 'findOne', 'insert', 'delete', 'batch/delete'],
@@ -109,6 +112,7 @@ const rolePermissions = {
         services                : ['find', 'findOne'],
         equipments              : ['find', 'findOne'],
         slots                   : ['find', 'findOne'],
+        slots_templates         : ['find', 'findOne'],
         procedures              : ['find', 'findOne'],
         procedure_categories    : ['find', 'findOne'],
         files                   : ['find', 'findOne', 'insert', 'delete', 'batch/delete'],
@@ -140,6 +144,7 @@ const rolePermissions = {
         services                : ['find', 'findOne'],
         equipments              : ['find', 'findOne'],
         slots                   : ['find', 'findOne'],
+        slots_templates         : ['find', 'findOne'],
         procedures              : ['find', 'findOne'],
         procedure_categories    : ['find', 'findOne'],
         files                   : ['find', 'findOne', 'insert', 'delete', 'batch/delete'],
@@ -171,6 +176,7 @@ const rolePermissions = {
         services                : ['find', 'findOne'],
         equipments              : ['find', 'findOne'],
         slots                   : ['find', 'findOne'],
+        slots_templates         : ['find', 'findOne'],
         procedures              : ['find', 'findOne'],
         procedure_categories    : ['find', 'findOne'],
         files                   : ['find', 'findOne', 'insert', 'delete', 'batch/delete'],
@@ -202,6 +208,7 @@ const rolePermissions = {
         services                : ['find', 'findOne'],
         equipments              : ['find', 'findOne'],
         slots                   : ['find', 'findOne', 'insert', 'update', 'delete', 'batch/insert', 'batch/delete'],
+        slots_templates         : ['find', 'findOne', 'insert', 'update', 'delete', 'apply'],
         procedures              : ['find', 'findOne'],
         procedure_categories    : ['find', 'findOne'],
         files                   : ['find', 'findOne', 'insert', 'delete', 'batch/delete'],
@@ -233,6 +240,7 @@ const rolePermissions = {
         services                : ['find', 'findOne'],
         equipments              : ['find', 'findOne'],
         slots                   : ['find', 'findOne'],
+        slots_templates         : ['find', 'findOne'],
         procedures              : ['find', 'findOne'],
         procedure_categories    : ['find', 'findOne'],
         files                   : ['find', 'findOne', 'insert', 'delete', 'batch/delete'],
@@ -263,6 +271,7 @@ const rolePermissions = {
         services                : ['find', 'findOne'],
         equipments              : ['find', 'findOne'],
         slots                   : ['find', 'findOne'],
+        slots_templates         : [],
         procedures              : ['find', 'findOne'],
         procedure_categories    : ['find', 'findOne'],
         files                   : [],
@@ -294,6 +303,7 @@ const rolePermissions = {
         services                : [],
         equipments              : [],
         slots                   : [],
+        slots_templates         : [],
         procedures              : [],
         procedure_categories    : [],
         files                   : [],
@@ -319,6 +329,7 @@ const concessionPermissions = {
     // 1 : Gestión de turnos:
     1: {
         slots                   : ['find', 'findOne', 'insert', 'update', 'delete', 'batch/insert', 'batch/delete'],
+        slots_templates         : ['find', 'findOne', 'insert', 'update', 'delete', 'apply'],
     },
 
     // 2 : Gestión de citas:
@@ -326,6 +337,7 @@ const concessionPermissions = {
         people                  : ['find', 'findOne', 'insert', 'update'],
         users                   : ['find', 'findOne', 'findByService', 'findByBranch', 'findByRoleInReport', 'insert', 'update'],
         slots                   : ['find', 'findOne'],
+        slots_templates         : ['find', 'findOne'],
         appointments            : ['find', 'findOne', 'insert', 'update'],
         appointments_drafts     : ['find', 'findOne', 'insert', 'delete'],
         appointment_requests    : ['find', 'findOne', 'update'],
@@ -336,6 +348,7 @@ const concessionPermissions = {
     // 3 : Calendario de citas:
     3: {
         slots                   : ['find', 'findOne'],
+        slots_templates         : ['find', 'findOne'],
         appointments            : ['find', 'findOne'],
         appointments_drafts     : ['find', 'findOne']
     },

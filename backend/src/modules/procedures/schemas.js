@@ -52,7 +52,8 @@ const Model = mongoose.model('procedures', Schema, 'procedures');  //Specify col
 const ForeignKeys = {
     Singular    : 'fk_procedure',
     Plural      : 'fk_procedures',
-    Extra       : 'extra_procedures'
+    Extra       : 'extra_procedures',
+    Template    : 'slots.fk_procedure'
 };
 
 //Register allowed unset values:

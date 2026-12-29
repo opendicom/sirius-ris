@@ -30,6 +30,12 @@ try { db.slots.createIndex({ "domain.service": 1 }); print("Índice creado: slot
 try { db.slots.createIndex({ fk_equipment: 1 }); print("Índice creado: slots.fk_equipment"); } catch (e) { print("Error en slots.fk_equipment: " + e); }
 try { db.slots.createIndex({ fk_procedure: 1 }); print("Índice creado: slots.fk_procedure"); } catch (e) { print("Error en slots.fk_procedure: " + e); }
 
+try { db.slots_templates.createIndex({ "domain.organization": 1 }); print("Índice creado: slots_templates.domain.organization"); } catch (e) { print("Error en slots_templates.domain.organization: " + e); }
+try { db.slots_templates.createIndex({ "domain.branch": 1 }); print("Índice creado: slots_templates.domain.branch"); } catch (e) { print("Error en slots_templates.domain.branch: " + e); }
+try { db.slots_templates.createIndex({ "domain.service": 1 }); print("Índice creado: slots_templates.domain.service"); } catch (e) { print("Error en slots_templates.domain.service: " + e); }
+try { db.slots_templates.createIndex({ fk_equipment: 1 }); print("Índice creado: slots_templates.fk_equipment"); } catch (e) { print("Error en slots_templates.fk_equipment: " + e); }
+try { db.slots_templates.createIndex({ "slots.fk_procedure": 1 }); print("Índice creado: slots_templates.slots.fk_procedure"); } catch (e) { print("Error en slots_templates.slots.fk_procedure: " + e); }
+
 try { db.files.createIndex({ "domain.organization": 1 }); print("Índice creado: files.domain.organization"); } catch (e) { print("Error en files.domain.organization: " + e); }
 try { db.files.createIndex({ "domain.branch": 1 }); print("Índice creado: files.domain.branch"); } catch (e) { print("Error en files.domain.branch: " + e); }
 
