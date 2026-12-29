@@ -208,11 +208,11 @@ export class SlotsAppointmentsComponent implements OnInit {
       }
 
       //Initialize Slot Background color:
-      let slotBackgroundColor = '#05ff9f49';
+      let slotBackgroundColor = '#05ff9f16';
 
       //Check urgency:
       if(urgency){
-        slotBackgroundColor = '#f44336a1'
+        slotBackgroundColor = '#f4433630'
       }
 
       //Set max date filter format:
@@ -234,7 +234,9 @@ export class SlotsAppointmentsComponent implements OnInit {
         'proj[end]': 1,
         'proj[urgency]': 1,
         'proj[equipment._id]': 1,
-        'proj[equipment.name]': 1
+        'proj[equipment.name]': 1,
+        'proj[procedure._id]': 1,
+        'proj[procedure.name]': 1
       };
 
       //Set appointments params (Events):
@@ -340,6 +342,7 @@ export class SlotsAppointmentsComponent implements OnInit {
                   resourceId: res.data[key].equipment._id,
                   start: res.data[key].start.slice(0, -5),  //Remove last 5 chars '.000Z'
                   end: res.data[key].end.slice(0, -5),      //Remove last 5 chars '.000Z'
+                  title: res.data[key].procedure?.name ?? '',  //Suggested procedure (Optional)
                   display: 'background',
                   backgroundColor: slotBackgroundColor
                 });

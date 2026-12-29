@@ -1170,10 +1170,15 @@ ckeditor.ng-invalid.ng-touched .ck-editor {
   font-weight: 500 !important;
 }
 
+.fc .fc-bg-event {
+  opacity: 1 !important;
+}
+
 .fc-bg-event > .fc-event-title {
-  color: #17191a !important;
+  color: var(--opposite-color-01) !important;
   font-weight: bold !important;
   font-style: normal !important;
+  pointer-events: none;
 }
 /*----------------------------------------------------------------------------------------------------------------------*/
 
