@@ -921,6 +921,7 @@
     },
     "OVERLAP_EVENTS": {
       "TITLE": "Chevauchement d'événements",
+      "OUT_OF_SLOT_TITLE": "Le rendez-vous ne tient pas dans le créneau",
       "MESSAGE": "Il n'y a pas assez de temps pour planifier la procédure en cours dans le créneau sélectionné.",
       "DURATION": "La procédure en cours a une durée de",
       "MINUTES": "minutes",

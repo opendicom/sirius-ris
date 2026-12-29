@@ -921,6 +921,7 @@
     },
     "OVERLAP_EVENTS": {
       "TITLE": "Sovrapposizione di eventi",
+      "OUT_OF_SLOT_TITLE": "L'appuntamento non rientra nella fascia",
       "MESSAGE": "Non c'è tempo sufficiente per prenotare la procedura attuale nello spazio selezionato.",
       "DURATION": "La procedura attuale ha una durata di",
       "MINUTES": "minuti",

@@ -921,6 +921,7 @@
     },
     "OVERLAP_EVENTS": {
       "TITLE": "Superposición de eventos",
+      "OUT_OF_SLOT_TITLE": "La cita no entra en el turno",
       "MESSAGE": "No hay tiempo suficiente para agendar el procedimiento actual dentro del espacio seleccionado.",
       "DURATION": "El procedimiento actual posee una duración de",
       "MINUTES": "minutos",
