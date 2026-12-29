@@ -1,7 +1,7 @@
-<h1 mat-dialog-title class="underline-fail"><mat-icon>event_busy</mat-icon>&nbsp; {{ 'DIALOGS.OVERLAP_EVENTS.TITLE' | i18n }}</h1>
+<h1 mat-dialog-title class="underline-fail"><mat-icon>event_busy</mat-icon>&nbsp; {{ (data.out_of_slot ? 'DIALOGS.OVERLAP_EVENTS.OUT_OF_SLOT_TITLE' : 'DIALOGS.OVERLAP_EVENTS.TITLE') | i18n }}</h1>
 <div mat-dialog-content>
   <h3>{{ 'DIALOGS.OVERLAP_EVENTS.MESSAGE' | i18n }}</h3>
-  {{ 'DIALOGS.OVERLAP_EVENTS.DURATION' | i18n }} <strong>{{ data }} {{ 'DIALOGS.OVERLAP_EVENTS.MINUTES' | i18n }}</strong> {{ 'DIALOGS.OVERLAP_EVENTS.EQUIPMENT' | i18n }}
+  {{ 'DIALOGS.OVERLAP_EVENTS.DURATION' | i18n }} <strong>{{ data.duration }} {{ 'DIALOGS.OVERLAP_EVENTS.MINUTES' | i18n }}</strong> {{ 'DIALOGS.OVERLAP_EVENTS.EQUIPMENT' | i18n }}
 </div>
 <div mat-dialog-actions>
   <span class="mat-spacer"></span>
