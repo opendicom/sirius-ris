@@ -1567,8 +1567,8 @@ async function isDuplicated(req, res, currentSchema, params, message = ''){
 
 //--------------------------------------------------------------------------------------------------------------------//
 // CHECK SLOT FIT:
-// Slots with suggested procedure (fk_procedure): the appointment must be inside the slot and start on one of its
-// positions (from the start of the slot, every duration of the suggested procedure on the slot equipment).
+// Slots with suggested procedure (fk_procedure): the appointment must be inside the slot. If it is for the suggested
+// procedure, it must also start on a slot position (from the start of the slot, every duration of the procedure).
 //--------------------------------------------------------------------------------------------------------------------//
 async function checkSlotFit(req, res){
     //Import schemas:
@@ -1580,19 +1580,21 @@ async function checkSlotFit(req, res){
     const start = new Date(req.body.start);
     const end   = new Date(req.body.end);
 
-    //Initialize slot to check:
+    //Initialize slot and procedure to check:
     let fk_slot = req.body.fk_slot;
+    let fk_procedure = req.body.fk_procedure;
 
     try {
         //UPDATE: Compare with the saved appointment (the request can include datetime and slot without changes):
         if(req.body._id !== undefined){
-            const saved = await appointments.Model.findById(req.body._id, { start: 1, end: 1, fk_slot: 1 }).exec();
+            const saved = await appointments.Model.findById(req.body._id, { start: 1, end: 1, fk_slot: 1, fk_procedure: 1 }).exec();
 
             //Nonexistent appointment (the update handler responds):
             if(!saved){ return true; }
 
-            //Only datetime in the request (keeps the saved slot):
+            //Not included in the request (keeps the saved values):
             if(!fk_slot){ fk_slot = saved.fk_slot; }
+            if(!fk_procedure){ fk_procedure = saved.fk_procedure; }
 
             //Check if there are changes:
             const same_datetime = saved.start.getTime() === start.getTime() && saved.end.getTime() === end.getTime();
@@ -1610,6 +1612,9 @@ async function checkSlotFit(req, res){
             res.status(422).send({ success: false, message: currentLang.ris.appointment_out_of_slot });
             return false;
         }
+
+        //Other procedures only have to fit in the slot:
+        if(String(fk_procedure) !== String(slot.fk_procedure)){ return true; }
 
         //Get duration of the suggested procedure on the slot equipment (minutes):
         const procedure = await procedures.Model.findById(slot.fk_procedure, { equipments: 1 }).exec();
