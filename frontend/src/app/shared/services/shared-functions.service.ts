@@ -364,10 +364,23 @@ export class SharedFunctionsService {
         //OVERLAP EVENTS:
         case 'overlap_events':
           //Create dialog observable:
-          const obsOverlapEvents = this.dialog.open(OverlapEventsComponent, { data: operationHandler });
+          const obsOverlapEvents = this.dialog.open(OverlapEventsComponent, { data: { duration: operationHandler, out_of_slot: false } });
 
           //Observe content (Subscribe):
           obsOverlapEvents.afterClosed().subscribe(result => {
+            //Excecute callback:
+            callback(result);
+          });
+
+          break;
+
+        //THE APPOINTMENT DOES NOT FIT IN THE SLOT:
+        case 'out_of_slot':
+          //Create dialog observable:
+          const obsOutOfSlot = this.dialog.open(OverlapEventsComponent, { data: { duration: operationHandler, out_of_slot: true } });
+
+          //Observe content (Subscribe):
+          obsOutOfSlot.afterClosed().subscribe(result => {
             //Excecute callback:
             callback(result);
           });
@@ -1394,6 +1407,45 @@ export class SharedFunctionsService {
 
       callback(appliedOptions);
     }, false, false, false);
+  }
+  //--------------------------------------------------------------------------------------------------------------------//
+
+
+  //--------------------------------------------------------------------------------------------------------------------//
+  // SET SLOT DATETIME:
+  // Calculates start and end of the appointment from the clicked time and checks if it fits in the slot.
+  setSlotDatetime(clicked: Date, duration: any, slotEvent: any, fk_procedure: string, calendarOptions: any, overbooking: Boolean): any {
+    //Set times in milliseconds:
+    const toMilliseconds = (time: string) => {
+      const [hours, minutes] = time.split(':').map(Number);
+      return (hours * 60 + minutes) * 60000;
+    };
+    const durationMs  = parseInt(duration, 10) * 60000;
+    const gridMs      = toMilliseconds(calendarOptions.slotDuration);
+    const gridStart   = new Date(clicked).setUTCHours(0, 0, 0, 0) + toMilliseconds(calendarOptions.slotMinTime);
+
+    //Set start on the calendar grid (Default case):
+    let start = gridStart + Math.floor((clicked.getTime() - gridStart) / gridMs) * gridMs;
+    let fits = true;
+
+    //Check suggested procedure of the slot:
+    const suggested = slotEvent?.extendedProps.fk_procedure;
+    if(suggested && !overbooking){
+      const slotStart = slotEvent._instance.range.start.getTime();
+      const slotEnd   = slotEvent._instance.range.end.getTime();
+
+      if(suggested === fk_procedure){
+        start = slotStart + Math.floor(Math.max(clicked.getTime() - slotStart, 0) / durationMs) * durationMs;
+      } else {
+        //The slot can start between two grid lines:
+        start = Math.max(start, slotStart);
+      }
+
+      fits = start + durationMs <= slotEnd;
+    }
+
+    //Return result:
+    return { start: new Date(start), end: new Date(start + durationMs), fits: fits };
   }
   //--------------------------------------------------------------------------------------------------------------------//
 
