@@ -921,6 +921,7 @@
     },
     "OVERLAP_EVENTS": {
       "TITLE": "事件重叠",
+      "OUT_OF_SLOT_TITLE": "预约超出时段",
       "MESSAGE": "在所选时段内没有足够的时间安排当前程序。",
       "DURATION": "当前程序的持续时间为",
       "MINUTES": "分钟",

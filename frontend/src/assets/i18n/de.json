@@ -921,6 +921,7 @@
     },
     "OVERLAP_EVENTS": {
       "TITLE": "Ereignisüberschneidung",
+      "OUT_OF_SLOT_TITLE": "Der Termin passt nicht in den Slot",
       "MESSAGE": "Es ist nicht genügend Zeit, um die aktuelle Prozedur innerhalb des ausgewählten Zeitfensters zu planen.",
       "DURATION": "Die aktuelle Prozedur hat eine Dauer von",
       "MINUTES": "Minuten",

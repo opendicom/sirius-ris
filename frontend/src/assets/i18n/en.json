@@ -921,6 +921,7 @@
     },
     "OVERLAP_EVENTS": {
       "TITLE": "Event overlap",
+      "OUT_OF_SLOT_TITLE": "The appointment does not fit in the slot",
       "MESSAGE": "There is not enough time to schedule the current procedure within the selected slot.",
       "DURATION": "The current procedure has a duration of",
       "MINUTES": "minutes",

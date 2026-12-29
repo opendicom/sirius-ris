@@ -921,6 +921,7 @@
     },
     "OVERLAP_EVENTS": {
       "TITLE": "Sobreposição de eventos",
+      "OUT_OF_SLOT_TITLE": "A consulta não cabe no turno",
       "MESSAGE": "Não há tempo suficiente para agendar o procedimento atual no horário selecionado.",
       "DURATION": "O procedimento atual tem uma duração de",
       "MINUTES": "minutos",
