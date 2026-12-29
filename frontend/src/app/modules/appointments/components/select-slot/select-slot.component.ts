@@ -161,6 +161,9 @@ export class SelectSlotComponent implements OnInit {
       }
     }
 
+    //Get the clicked minute (setSlotDatetime adjusts it to the slot or to the calendar grid):
+    this.calendarOptions.snapDuration = '00:01:00';
+
     //Bind dateClick event:
     this.calendarOptions.dateClick = this.onClickSlot.bind(this);
 
@@ -219,11 +222,11 @@ export class SelectSlotComponent implements OnInit {
       }
 
       //Initialize Slot Background color:
-      let slotBackgroundColor = '#05ff9f49';
+      let slotBackgroundColor = '#05ff9f16';
 
       //Check urgency:
       if(urgency){
-        slotBackgroundColor = '#f44336a1'
+        slotBackgroundColor = '#f4433630'
       }
 
       //Set max date filter format:
@@ -245,7 +248,9 @@ export class SelectSlotComponent implements OnInit {
         'proj[end]': 1,
         'proj[urgency]': 1,
         'proj[equipment._id]': 1,
-        'proj[equipment.name]': 1
+        'proj[equipment.name]': 1,
+        'proj[procedure._id]': 1,
+        'proj[procedure.name]': 1
       };
 
       //Set appointments params (Events):
@@ -354,8 +359,10 @@ export class SelectSlotComponent implements OnInit {
                   resourceId: res.data[key].equipment._id,
                   start: res.data[key].start.slice(0, -5),  //Remove last 5 chars '.000Z'
                   end: res.data[key].end.slice(0, -5),      //Remove last 5 chars '.000Z'
+                  title: res.data[key].procedure?.name ?? '',  //Suggested procedure (Optional)
                   display: 'background',
-                  backgroundColor: slotBackgroundColor
+                  backgroundColor: slotBackgroundColor,
+                  extendedProps: { fk_procedure: res.data[key].procedure?._id }
                 });
 
               }));
@@ -574,21 +581,26 @@ export class SelectSlotComponent implements OnInit {
           this.selectedSlot = slotResult;
         }
 
-        //Set selected start:
-        let stringDate = arg.dateStr.slice(0, -6);
-        this.selectedStart = new Date(stringDate + '.000Z');
-
         //Search selected equipment (resource) in current procedure (await foreach):
         await Promise.all(Object.keys(this.sharedProp.current_procedure.equipments).map((key) => {
           if(this.sharedProp.current_procedure.equipments[key].fk_equipment == arg.resource._resource.id){
             //Set selected equipment:
             this.selectedEquipment = this.sharedProp.current_procedure.equipments[key];
-
-            //Set calculated selected end:
-            this.selectedEnd = new Date(stringDate + '.000Z');
-            this.selectedEnd.setMinutes(this.selectedEnd.getMinutes() + parseInt(this.sharedProp.current_procedure.equipments[key].duration, 10) );
           }
         }));
+
+        //Set selected start and end (Check if the appointment fits in the slot):
+        const slotEvent = calendarEvents.find((event: EventApi) => event.classNames.includes(this.selectedSlot));
+        const slotDatetime = this.sharedFunctions.setSlotDatetime(
+          new Date(arg.dateStr.slice(0, -6) + '.000Z'),
+          this.selectedEquipment.duration,
+          slotEvent,
+          this.sharedProp.current_procedure._id,
+          this.calendarOptions,
+          this.overbooking
+        );
+        this.selectedStart = slotDatetime.start;
+        this.selectedEnd = slotDatetime.end;
 
         //Set date and time in FullCalendar format:
         const formattedDateTime = this.sharedFunctions.datetimeFulCalendarFormater(this.selectedStart, this.selectedEnd);
@@ -596,8 +608,19 @@ export class SelectSlotComponent implements OnInit {
         //Check if the event is overlapped:
         const isOverlapping = await this.isOverlapping(formattedDateTime, this.selectedEquipment.fk_equipment);
 
+        //If does not fit in the slot:
+        if(!slotDatetime.fits) {
+          //Get time required:
+          let timeRequired = this.selectedEquipment.duration;
+
+          //Clear selected elements:
+          this.clearSelectedElements();
+
+          //Open dialog:
+          this.sharedFunctions.openDialog('out_of_slot', timeRequired);
+
         //If is overlapped:
-        if(isOverlapping) {
+        } else if(isOverlapping) {
           //Get time required:
           let timeRequired = this.selectedEquipment.duration;
 
@@ -808,6 +831,12 @@ export class SelectSlotComponent implements OnInit {
     } else {
       //Remove all events:
       this.calendarComponent.getApi().removeAllEvents();
+
+      //Clear selected elements (Only slots with suggested procedure):
+      const slotEvent = calendarEvents.find((event: EventApi) => event.classNames.includes(this.selectedSlot));
+      if(slotEvent?.extendedProps['fk_procedure']){
+        this.clearSelectedElements();
+      }
 
       //Re-initialize slot tab:
       this.ngOnInit();
