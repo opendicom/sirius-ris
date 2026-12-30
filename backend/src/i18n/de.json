@@ -111,7 +111,7 @@
       "start_date_lte_end_date": "Das Startdatum muss vor dem Enddatum liegen.",
       "start_time_lte_end_time": "Die Startzeit muss vor der Endzeit liegen.",
       "disabled_element": "Das angegebene Element ist deaktiviert.",
-      "wrong_domain": "Organisation, Filiale und Dienst passen nicht zueinander.",
+      "repeated_equipment": "Das Gerät ist in der Vorlage mehrfach vorhanden.",
       "equipment_not_in_service": "Das Gerät gehört nicht zum Dienst.",
       "procedure_not_in_service": "Die Prozedur gehört nicht zur Filiale oder zur Modalität des Dienstes.",
       "procedure_without_duration": "Für die Prozedur ist auf diesem Gerät keine Dauer hinterlegt.",

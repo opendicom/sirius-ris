@@ -111,7 +111,7 @@
       "start_date_lte_end_date": "La date de début doit être antérieure à la date de fin.",
       "start_time_lte_end_time": "L'heure de début doit être antérieure à l'heure de fin.",
       "disabled_element": "L'élément indiqué est désactivé.",
-      "wrong_domain": "L'organisation, la succursale et le service ne correspondent pas entre eux.",
+      "repeated_equipment": "L'équipement est répété dans le modèle.",
       "equipment_not_in_service": "L'équipement n'appartient pas au service.",
       "procedure_not_in_service": "La procédure n'appartient pas à la succursale ou à la modalité du service.",
       "procedure_without_duration": "La procédure n'a pas de durée définie pour l'équipement.",

@@ -111,7 +111,7 @@
       "start_date_lte_end_date": "A data de início deve ser menor que a data de fim.",
       "start_time_lte_end_time": "O horário de início deve ser menor que o horário de fim.",
       "disabled_element": "O elemento indicado está inativo.",
-      "wrong_domain": "A organização, a filial e o serviço não correspondem entre si.",
+      "repeated_equipment": "O equipamento está repetido no modelo.",
       "equipment_not_in_service": "O equipamento não pertence ao serviço.",
       "procedure_not_in_service": "O procedimento não pertence à filial ou à modalidade do serviço.",
       "procedure_without_duration": "O procedimento não tem duração definida para o equipamento.",

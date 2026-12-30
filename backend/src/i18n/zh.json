@@ -111,7 +111,7 @@
       "start_date_lte_end_date": "开始日期必须早于结束日期。",
       "start_time_lte_end_time": "开始时间必须早于结束时间。",
       "disabled_element": "指定的元素已停用。",
-      "wrong_domain": "组织、分支机构和服务之间不匹配。",
+      "repeated_equipment": "模板中的设备重复。",
       "equipment_not_in_service": "设备不属于该服务。",
       "procedure_not_in_service": "该程序不属于该服务的分支机构或模态。",
       "procedure_without_duration": "该程序未设置在此设备上的时长。",

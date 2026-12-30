@@ -53,7 +53,7 @@ const ForeignKeys = {
     Singular    : 'fk_procedure',
     Plural      : 'fk_procedures',
     Extra       : 'extra_procedures',
-    Template    : 'slots.fk_procedure'
+    Template    : 'equipments.slots.fk_procedure'
 };
 
 //Register allowed unset values:

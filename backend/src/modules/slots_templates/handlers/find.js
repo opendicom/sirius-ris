@@ -29,36 +29,29 @@ module.exports = async (req, res, currentSchema) => {
 
     //Add schema pipe aggregation:
     req.query.aggregate.push(
-        //Organizations lookup:
+        //Services lookup:
         { $lookup: {
-            from: 'organizations',
-            localField: 'domain.organization',
+            from: 'services',
+            localField: 'fk_service',
             foreignField: '_id',
-            as: 'organization',
+            as: 'service',
         }},
+        { $unwind: { path: "$service", preserveNullAndEmptyArrays: true } },
 
         //Branches lookup:
         { $lookup: {
             from: 'branches',
-            localField: 'domain.branch',
+            localField: 'service.fk_branch',
             foreignField: '_id',
             as: 'branch',
         }},
 
-        //Services lookup:
+        //Organizations lookup:
         { $lookup: {
-            from: 'services',
-            localField: 'domain.service',
+            from: 'organizations',
+            localField: 'branch.fk_organization',
             foreignField: '_id',
-            as: 'service',
-        }},
-
-        //Equipments lookup:
-        { $lookup: {
-            from: 'equipments',
-            localField: 'fk_equipment',
-            foreignField: '_id',
-            as: 'equipment',
+            as: 'organization',
         }},
 
         //Modalities lookup:
@@ -69,20 +62,27 @@ module.exports = async (req, res, currentSchema) => {
             as: 'modality',
         }},
 
+        //Equipments of the service lookup [Array]:
+        //All of them, including the ones without slots in the template. Match them with equipments.fk_equipment by _id.
+        { $lookup: {
+            from: 'equipments',
+            localField: 'service.fk_equipments',
+            foreignField: '_id',
+            as: 'service.equipments',
+        }},
+
         //Procedures lookup [Array]:
         //One element per different procedure of the slots (not in the same order), match them by _id.
         { $lookup: {
             from: 'procedures',
-            localField: 'slots.fk_procedure',
+            localField: 'equipments.slots.fk_procedure',
             foreignField: '_id',
             as: 'procedures',
         }},
 
         //Unwind:
-        { $unwind: { path: "$organization", preserveNullAndEmptyArrays: true } },
         { $unwind: { path: "$branch", preserveNullAndEmptyArrays: true } },
-        { $unwind: { path: "$service", preserveNullAndEmptyArrays: true } },
-        { $unwind: { path: "$equipment", preserveNullAndEmptyArrays: true } },
+        { $unwind: { path: "$organization", preserveNullAndEmptyArrays: true } },
         { $unwind: { path: "$modality", preserveNullAndEmptyArrays: true } },
 
         //------------------------------------------------------------------------------------------------------------//
@@ -110,15 +110,15 @@ module.exports = async (req, res, currentSchema) => {
             'service.updatedAt': 0,
             'service.__v': 0,
 
+            //Equipments of the service:
+            'service.equipments.createdAt': 0,
+            'service.equipments.updatedAt': 0,
+            'service.equipments.__v': 0,
+
             //Modality:
             'modality.createdAt': 0,
             'modality.updatedAt': 0,
             'modality.__v': 0,
-
-            //Equipment:
-            'equipment.createdAt': 0,
-            'equipment.updatedAt': 0,
-            'equipment.__v': 0,
 
             //Procedures:
             'procedures.preparation': 0,
@@ -138,7 +138,7 @@ module.exports = async (req, res, currentSchema) => {
         filter = await moduleServices.adjustDataTypes(filter, 'organizations', 'organization');
         filter = await moduleServices.adjustDataTypes(filter, 'branches', 'branch');
         filter = await moduleServices.adjustDataTypes(filter, 'services', 'service');
-        filter = await moduleServices.adjustDataTypes(filter, 'equipments', 'equipment');
+        filter = await moduleServices.adjustDataTypes(filter, 'equipments', 'service.equipments');
         filter = await moduleServices.adjustDataTypes(filter, 'modalities', 'modality');
         filter = await moduleServices.adjustDataTypes(filter, 'procedures', 'procedures');
 

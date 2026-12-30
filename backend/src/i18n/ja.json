@@ -111,7 +111,7 @@
             "start_date_lte_end_date": "開始日は終了日より前である必要があります。",
             "start_time_lte_end_time": "開始時刻は終了時刻より前である必要があります。",
             "disabled_element": "指定された要素は無効になっています。",
-            "wrong_domain": "組織、支店、サービスが互いに対応していません。",
+            "repeated_equipment": "テンプレート内で機器が重複しています。",
             "equipment_not_in_service": "機器はこのサービスに属していません。",
             "procedure_not_in_service": "手技はサービスの支店またはモダリティに属していません。",
             "procedure_without_duration": "この機器に対する手技の所要時間が設定されていません。",

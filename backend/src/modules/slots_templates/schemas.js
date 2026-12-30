@@ -1,6 +1,7 @@
 //--------------------------------------------------------------------------------------------------------------------//
 // SLOTS TEMPLATES SCHEMA:
-// A template is a typical day of one equipment, without date. It's a list of slots, each one with its suggested procedure.
+// A template is a typical day of one service, without date. Each equipment has its own list of slots, each slot with
+// its suggested procedure.
 //--------------------------------------------------------------------------------------------------------------------//
 //Import modules:
 const mongoose      = require('mongoose');
@@ -11,14 +12,6 @@ const mainServices  = require('../../main.services');                           
 const mainSettings  = mainServices.getFileSettings();                           // File settings (YAML)
 const currentLang   = require('../../main.languages')(mainSettings.language);   // Language Module
 
-//Define Domain Sub-Schema:
-const subSchemaDomain = new mongoose.Schema({
-    organization:   { type: mongoose.ObjectId, required: true },
-    branch:         { type: mongoose.ObjectId, required: true },
-    service:        { type: mongoose.ObjectId, required: true },
-},
-{ _id : false });
-
 //Define Slots Sub-Schema (start and end are times without date, HH:MM):
 const subSchemaSlots = new mongoose.Schema({
     start:          { type: String, required: true },
@@ -27,12 +20,19 @@ const subSchemaSlots = new mongoose.Schema({
 },
 { _id : false });
 
+//Define Equipments Sub-Schema (an equipment without slots is allowed):
+const subSchemaEquipments = new mongoose.Schema({
+    fk_equipment:   { type: mongoose.ObjectId, required: true },
+    slots:          { type: [subSchemaSlots], required: true },
+},
+{ _id : false });
+
 //Define Schema:
 const Schema = new mongoose.Schema({
-    domain:         { type: subSchemaDomain, required: true },
-    fk_equipment:   { type: mongoose.ObjectId, required: true },
+    fk_service:     { type: mongoose.ObjectId, required: true },
     name:           { type: String, required: true },
-    slots:          { type: [subSchemaSlots], required: true },
+    status:         { type: Boolean, required: true, default: false },
+    equipments:     { type: [subSchemaEquipments], required: true },
 },
 { timestamps: true },
 { versionKey: false });
@@ -57,54 +57,58 @@ const AllowedUnsetValues = [];
 const timeRegex = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
 
 const Validator = [
-    body('domain.organization')
+    body('fk_service')
         .trim()
         .isMongoId()
-        .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "domain.organization" (ObjectId).'),
-
-    body('domain.branch')
-        .trim()
-        .isMongoId()
-        .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "domain.branch" (ObjectId).'),
-
-    body('domain.service')
-        .trim()
-        .isMongoId()
-        .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "domain.service" (ObjectId).'),
-
-    body('fk_equipment')
-        .trim()
-        .isMongoId()
-        .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "fk_equipment" (ObjectId).'),
+        .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "fk_service" (ObjectId).'),
 
     body('name')
         .trim()
         .isLength({ min: 3, max: 64 })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "name" (min: 3, max: 64 [chars]).'),
 
-    body('slots')
-        .isArray({ min: 1 })
-        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "slots" (Array, min: 1).'),
+    body('status')
+        .trim()
+        .isBoolean()
+        .withMessage(currentLang.ris.schema_validator.isBoolean + ' | "status" (true or false).')
+        .toBoolean(),
 
-    //The message is a function to indicate which slot is wrong (path example: slots[2].start):
-    body('slots.*.start')
+    body('equipments')
+        .isArray({ min: 1 })
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "equipments" (Array, min: 1).')
+        .bail()
+        .custom(equipments => equipments.some(current => !Array.isArray(current?.slots) || current.slots.length > 0))   //A wrong list is already reported by its own rule.
+        .withMessage(currentLang.ris.schema_validator.isRequired + ' | "equipments.*.slots" (min: 1 slot).'),
+
+    //The message is a function to indicate which element is wrong (path example: equipments[0].slots[2].start):
+    body('equipments.*.fk_equipment')
+        .trim()
+        .isMongoId()
+        .withMessage((value, { path }) => currentLang.ris.schema_validator.isMongoId + ' | "' + path + '" (ObjectId).'),
+
+    body('equipments.*.slots')
+        .isArray()
+        .withMessage((value, { path }) => currentLang.ris.schema_validator.isRequired + ' | "' + path + '" (Array).'),
+
+    body('equipments.*.slots.*.start')
         .trim()
         .matches(timeRegex)
         .withMessage((value, { path }) => currentLang.ris.schema_validator.isRequiredTime + ' | "' + path + '" [Format: HH:MM | 24 hs].'),
 
-    body('slots.*.end')
+    body('equipments.*.slots.*.end')
         .trim()
         .matches(timeRegex)
         .withMessage((value, { path }) => currentLang.ris.schema_validator.isRequiredTime + ' | "' + path + '" [Format: HH:MM | 24 hs].')
         .bail()
         .custom((end, { req, path }) => {
             //Get start of the same slot (HH:MM strings with leading 0 can be compared directly):
-            const start = req.body.slots[path.match(/\d+/)[0]].start;
+            const [ equipmentIndex, slotIndex ] = path.match(/\d+/g);
+            const start = req.body.equipments[equipmentIndex].slots[slotIndex].start;
             return !timeRegex.test(start) || start < end;   //A wrong start is already reported by its own rule.
         })
         .withMessage((value, { path }) => currentLang.ris.validate.start_time_lte_end_time + ' | "' + path + '".'),
 
-    body('slots.*.fk_procedure')
+    body('equipments.*.slots.*.fk_procedure')
         .trim()
         .isMongoId()
         .withMessage((value, { path }) => currentLang.ris.schema_validator.isMongoId + ' | "' + path + '" (ObjectId).')

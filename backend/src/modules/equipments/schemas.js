@@ -28,7 +28,8 @@ const Model = mongoose.model('equipments', Schema, 'equipments');  //Specify col
 //Add fk names (Sirius RIS logic):
 const ForeignKeys = {
     Singular    : 'fk_equipment',
-    Plural      : 'fk_equipments'
+    Plural      : 'fk_equipments',
+    Template    : 'equipments.fk_equipment'
 };
 
 //Register allowed unset values:

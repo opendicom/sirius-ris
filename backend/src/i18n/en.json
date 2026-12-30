@@ -111,7 +111,7 @@
       "start_date_lte_end_date": "The start date must be less than the end date.",
       "start_time_lte_end_time": "The start time must be less than the end time.",
       "disabled_element": "The indicated element is disabled.",
-      "wrong_domain": "The organization, the branch and the service do not match each other.",
+      "repeated_equipment": "The equipment is repeated in the template.",
       "equipment_not_in_service": "The equipment does not belong to the service.",
       "procedure_not_in_service": "The procedure does not belong to the branch or the modality of the service.",
       "procedure_without_duration": "The procedure does not have a duration set for the equipment.",

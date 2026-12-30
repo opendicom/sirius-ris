@@ -8,7 +8,6 @@ const mainSettings  = mainServices.getFileSettings();                           
 const currentLang   = require('../../main.languages')(mainSettings.language);   // Language Module
 
 //Import schemas:
-const branches      = require('../branches/schemas');
 const services      = require('../services/schemas');
 const equipments    = require('../equipments/schemas');
 const procedures    = require('../procedures/schemas');
@@ -37,44 +36,47 @@ function sameId(a, b){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
-// GET REFERENCES:
-// Find the elements used by the template that are needed to check its rules. Only read operations.
+// GET PROCEDURES IDS:
+// All the procedures used by the template, without duplicates.
 //--------------------------------------------------------------------------------------------------------------------//
-async function getReferences(template){
-    const [ branch, service, equipment, templateProcedures ] = await Promise.all([
-        branches.Model.findById(template.domain.branch, { fk_organization: 1 }).exec(),
-        services.Model.findById(template.domain.service, { fk_branch: 1, fk_modality: 1, fk_equipments: 1, status: 1 }).exec(),
-        equipments.Model.findById(template.fk_equipment, { status: 1 }).exec(),
-        procedures.Model.find({ _id: { $in: template.slots.map(slot => slot.fk_procedure) } }, { domain: 1, fk_modality: 1, equipments: 1, status: 1 }).exec()
-    ]);
-
-    return { branch, service, equipment, procedures: templateProcedures };
+function getProceduresIds(template){
+    return [ ...new Set(template.equipments.flatMap(current => current.slots.map(slot => String(slot.fk_procedure)))) ];
 }
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
-// CHECK ELEMENTS:
-// The organization, branch, service and equipment must match each other, and service and equipment must be enabled.
+// GET REFERENCES:
+// Find the elements used by the template that are needed to check its rules. Only read operations.
 //--------------------------------------------------------------------------------------------------------------------//
-function checkElements(template, { branch, service, equipment }){
-    const errors = [];
+async function getReferences(template){
+    const [ service, templateEquipments, templateProcedures ] = await Promise.all([
+        services.Model.findById(template.fk_service, { fk_branch: 1, fk_modality: 1, fk_equipments: 1, status: 1 }).exec(),
+        equipments.Model.find({ _id: { $in: template.equipments.map(current => current.fk_equipment) } }, { status: 1 }).exec(),
+        procedures.Model.find({ _id: { $in: getProceduresIds(template) } }, { domain: 1, fk_modality: 1, equipments: 1, status: 1 }).exec()
+    ]);
 
-    //Check domain (service of the branch and branch of the organization):
-    if(!sameId(branch.fk_organization, template.domain.organization) || !sameId(service.fk_branch, template.domain.branch)){
-        errors.push(currentLang.ris.validate.wrong_domain + ' | "domain".');
-    }
+    return { service, equipments: templateEquipments, procedures: templateProcedures };
+}
+//--------------------------------------------------------------------------------------------------------------------//
 
-    //Check service:
-    if(service.status !== true){
-        errors.push(currentLang.ris.validate.disabled_element + ' | "domain.service".');
-    }
+//--------------------------------------------------------------------------------------------------------------------//
+// CHECK EQUIPMENT:
+// The equipment must belong to the service and appear only once. It must be enabled only if it has slots, so an
+// equipment under maintenance does not block the template of the whole service.
+//--------------------------------------------------------------------------------------------------------------------//
+function checkEquipment(current, index, template, { service, equipments }){
+    const errors    = [];
+    const param     = ' | "equipments[' + index + '].fk_equipment".';
+    const equipment = equipments.find(element => sameId(element._id, current.fk_equipment));
 
-    //Check equipment:
-    if(equipment.status !== true){
-        errors.push(currentLang.ris.validate.disabled_element + ' | "fk_equipment".');
+    if(template.equipments.findIndex(other => sameId(other.fk_equipment, current.fk_equipment)) !== index){
+        errors.push(currentLang.ris.validate.repeated_equipment + param);
     }
-    if(!service.fk_equipments.some(fk_equipment => sameId(fk_equipment, template.fk_equipment))){
-        errors.push(currentLang.ris.validate.equipment_not_in_service + ' | "fk_equipment".');
+    if(!service.fk_equipments.some(fk_equipment => sameId(fk_equipment, current.fk_equipment))){
+        errors.push(currentLang.ris.validate.equipment_not_in_service + param);
+    }
+    if(equipment.status !== true && current.slots.length > 0){
+        errors.push(currentLang.ris.validate.disabled_element + param);
     }
 
     return errors;
@@ -83,9 +85,10 @@ function checkElements(template, { branch, service, equipment }){
 
 //--------------------------------------------------------------------------------------------------------------------//
 // CHECK OVERLAPS:
-// Each slot is compared with the previous ones of the list. A slot can start just when another one ends.
+// Each slot is compared with the previous ones of the same equipment. A slot can start just when another one ends.
+// path is the position of the list in the template (example: equipments[0].slots).
 //--------------------------------------------------------------------------------------------------------------------//
-function checkOverlaps(slots){
+function checkOverlaps(slots, path){
     const errors = [];
 
     slots.forEach((slot, index) => {
@@ -94,8 +97,8 @@ function checkOverlaps(slots){
         if(previous !== -1){
             const other = slots[previous];
             errors.push(currentLang.ris.validate.slots_overlap
-                + ' | "slots[' + previous + ']" [' + other.start + ' - ' + other.end + ']'
-                + ', "slots[' + index + ']" [' + slot.start + ' - ' + slot.end + '].');
+                + ' | "' + path + '[' + previous + ']" [' + other.start + ' - ' + other.end + ']'
+                + ', "' + path + '[' + index + ']" [' + slot.start + ' - ' + slot.end + '].');
         }
     });
 
@@ -107,22 +110,22 @@ function checkOverlaps(slots){
 // CHECK SLOT PROCEDURE:
 // The procedure must be enabled, belong to the branch and modality of the service, and have a duration on the
 // equipment. The slot must last N times that duration. Returns the first error of the slot, or undefined.
+// path is the position of the slot in the template (example: equipments[0].slots[2]).
 //--------------------------------------------------------------------------------------------------------------------//
-function checkSlotProcedure(slot, index, template, references){
-    const { service, procedures } = references;
+function checkSlotProcedure(slot, path, fk_equipment, { service, procedures }){
     const procedure = procedures.find(current => sameId(current._id, slot.fk_procedure));
-    const param     = ' | "slots[' + index + '].fk_procedure".';
+    const param     = ' | "' + path + '.fk_procedure".';
 
     //Check procedure:
     if(procedure.status !== true){
         return currentLang.ris.validate.disabled_element + param;
     }
-    if(!sameId(procedure.domain.branch, template.domain.branch) || !sameId(procedure.fk_modality, service.fk_modality)){
+    if(!sameId(procedure.domain.branch, service.fk_branch) || !sameId(procedure.fk_modality, service.fk_modality)){
         return currentLang.ris.validate.procedure_not_in_service + param;
     }
 
     //Get duration of the procedure on the equipment (minutes):
-    const allowed  = procedure.equipments.find(current => sameId(current.fk_equipment, template.fk_equipment));
+    const allowed  = procedure.equipments.find(current => sameId(current.fk_equipment, fk_equipment));
     const duration = allowed ? allowed.duration : 0;
 
     if(!(duration > 0)){
@@ -142,7 +145,7 @@ function checkSlotProcedure(slot, index, template, references){
             .join(' / ');
 
         return currentLang.ris.validate.wrong_slot_duration
-            + ' | "slots[' + index + '].end" [' + slot.start + ' - ' + slot.end + ', ' + duration + ' min'
+            + ' | "' + path + '.end" [' + slot.start + ' - ' + slot.end + ', ' + duration + ' min'
             + (suggestions ? ': ' + suggestions : '') + '].';
     }
 }
@@ -153,19 +156,31 @@ function checkSlotProcedure(slot, index, template, references){
 // Check all the rules of a complete template. Returns an array of messages (empty if the template is correct).
 //--------------------------------------------------------------------------------------------------------------------//
 function checkTemplate(template, references){
-    const elementsErrors = checkElements(template, references);
-    const overlapsErrors = checkOverlaps(template.slots);
+    //Check service:
+    const errors = references.service.status === true ? [] : [ currentLang.ris.validate.disabled_element + ' | "fk_service".' ];
 
-    //The procedures are compared with the service and the equipment, so these must be correct first:
-    const proceduresErrors = elementsErrors.length > 0 ? [] : template.slots
-        .map((slot, index) => checkSlotProcedure(slot, index, template, references))
-        .filter(error => error !== undefined);
+    //Check each equipment with its own slots (two equipments can have slots at the same time):
+    template.equipments.forEach((current, index) => {
+        const path = 'equipments[' + index + '].slots';
+        const equipmentErrors = checkEquipment(current, index, template, references);
 
-    return [ ...elementsErrors, ...overlapsErrors, ...proceduresErrors ];
+        errors.push(...equipmentErrors, ...checkOverlaps(current.slots, path));
+
+        //The procedures are compared with the service and the equipment, so these must be correct first:
+        if(references.service.status === true && equipmentErrors.length === 0){
+            const proceduresErrors = current.slots
+                .map((slot, slotIndex) => checkSlotProcedure(slot, path + '[' + slotIndex + ']', current.fk_equipment, references))
+                .filter(error => error !== undefined);
+
+            errors.push(...proceduresErrors);
+        }
+    });
+
+    return errors;
 }
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
 //Export Module Services:
-module.exports = { getReferences, checkTemplate };
+module.exports = { getProceduresIds, getReferences, checkTemplate };
 //--------------------------------------------------------------------------------------------------------------------//

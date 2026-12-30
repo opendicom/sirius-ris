@@ -1199,7 +1199,6 @@ async function checkReferences(_id, schemaName, ForeignKeys, res){
         case 'organizations':
             affectedCollections.push('branches');
             affectedCollections.push('slots');
-            affectedCollections.push('slots_templates');
             affectedCollections.push('procedures');
             affectedCollections.push('procedure_categories');
             affectedCollections.push('appointments');
@@ -1213,7 +1212,6 @@ async function checkReferences(_id, schemaName, ForeignKeys, res){
             affectedCollections.push('services');
             affectedCollections.push('equipments');
             affectedCollections.push('slots');
-            affectedCollections.push('slots_templates');
             affectedCollections.push('procedures');
             affectedCollections.push('procedure_categories');
             affectedCollections.push('appointments');
@@ -2324,15 +2322,11 @@ function adjustDataTypes(filter, schemaName, asPrefix = ''){
             break;
         case 'slots_templates':
             filter = adjustCondition(filter, (filter) => {
-                //Domain:
-                if(filter[asPrefix + 'domain.organization'] != undefined){ filter[asPrefix + 'domain.organization'] = new mongoose.Types.ObjectId(filter[asPrefix + 'domain.organization']); };
-                if(filter[asPrefix + 'domain.branch'] != undefined){ filter[asPrefix + 'domain.branch'] = new mongoose.Types.ObjectId(filter[asPrefix + 'domain.branch']); };
-                if(filter[asPrefix + 'domain.service'] != undefined){ filter[asPrefix + 'domain.service'] = new mongoose.Types.ObjectId(filter[asPrefix + 'domain.service']); };
-
-                //Schema:
                 if(filter[asPrefix + '_id'] != undefined){ filter[asPrefix + '_id'] = new mongoose.Types.ObjectId(filter[asPrefix + '_id']); };
-                if(filter[asPrefix + 'fk_equipment'] != undefined){ filter[asPrefix + 'fk_equipment'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_equipment']); };
-                if(filter[asPrefix + 'slots.fk_procedure'] != undefined){ filter[asPrefix + 'slots.fk_procedure'] = new mongoose.Types.ObjectId(filter[asPrefix + 'slots.fk_procedure']); };
+                if(filter[asPrefix + 'fk_service'] != undefined){ filter[asPrefix + 'fk_service'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_service']); };
+                if(filter[asPrefix + 'status'] != undefined){ filter[asPrefix + 'status'] = mainServices.stringToBoolean(filter[asPrefix + 'status']); };
+                if(filter[asPrefix + 'equipments.fk_equipment'] != undefined){ filter[asPrefix + 'equipments.fk_equipment'] = new mongoose.Types.ObjectId(filter[asPrefix + 'equipments.fk_equipment']); };
+                if(filter[asPrefix + 'equipments.slots.fk_procedure'] != undefined){ filter[asPrefix + 'equipments.slots.fk_procedure'] = new mongoose.Types.ObjectId(filter[asPrefix + 'equipments.slots.fk_procedure']); };
                 return filter;
             });
             break;
@@ -3315,7 +3309,6 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                         break;
 
                     case 'slots':
-                    case 'slots_templates':
                         //Check whether it has operator or not:
                         if(haveOperator){
                             //Add AND operator in case only this OR operator (Prevent: Cannot set properties of undefined):
@@ -3347,6 +3340,41 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                             } else if(domainType == 'services'){
                                 //Add domain condition:
                                 req.query.filter['domain.service'] = domain;
+                            }
+                        }
+                        break;
+                    case 'slots_templates':
+                        //Check whether it has operator or not:
+                        if(haveOperator){
+                            //Add AND operator in case only this OR operator (Prevent: Cannot set properties of undefined):
+                            if(!filter.and){ req.query.filter['and'] = []; }
+
+                            //Switch by domain type: 
+                            if(domainType == 'organizations'){
+                                //Add domain condition (Post-lookup: service -> branch):
+                                req.query.filter.and['branch.fk_organization'] = domain;
+
+                            } else if(domainType == 'branches'){
+                                //Add domain condition (Post-lookup: service):
+                                req.query.filter.and['service.fk_branch'] = domain;
+
+                            } else if(domainType == 'services'){
+                                //Add domain condition:
+                                req.query.filter.and['fk_service'] = domain;
+                            }
+                        } else {
+                            //Switch by domain type: 
+                            if(domainType == 'organizations'){
+                                //Add domain condition (Post-lookup: service -> branch):
+                                req.query.filter['branch.fk_organization'] = domain;
+
+                            } else if(domainType == 'branches'){
+                                //Add domain condition (Post-lookup: service):
+                                req.query.filter['service.fk_branch'] = domain;
+
+                            } else if(domainType == 'services'){
+                                //Add domain condition:
+                                req.query.filter['fk_service'] = domain;
                             }
                         }
                         break;
@@ -4000,8 +4028,7 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                         }
                         break;
                     case 'slots_templates':
-                        //The RABC runs before the Validator, so the domain can be missing in the body:
-                        operationResult = isSameDomain(req.body.domain, domainType, domain);
+                        operationResult = await isServiceInDomain(req.body.fk_service, domainType, domain);
                         break;
                     case 'procedures':
                     case 'procedure_categories':
@@ -4331,11 +4358,11 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                         break;
                     case 'slots_templates':
                         //Get Domain Reference (getDomainReference does not respond if the _id is not valid):
-                        const referencedTemplate = mongoose.Types.ObjectId.isValid(req.body._id) && await getDomainReference(schema, req.body._id, { 'domain' : 1 });
+                        const referencedTemplate = mongoose.Types.ObjectId.isValid(req.body._id) && await getDomainReference(schema, req.body._id, { 'fk_service' : 1 });
 
-                        //Check the saved domain and, if it is being modified, also the new one:
-                        operationResult = isSameDomain(referencedTemplate.domain, domainType, domain)
-                            && (req.body.domain === undefined || isSameDomain(req.body.domain, domainType, domain));
+                        //Check the saved service and, if it is being modified, also the new one:
+                        operationResult = await isServiceInDomain(referencedTemplate.fk_service, domainType, domain)
+                            && (req.body.fk_service === undefined || await isServiceInDomain(req.body.fk_service, domainType, domain));
                         break;
                     case 'procedures':
                     case 'procedure_categories':
@@ -4585,8 +4612,8 @@ async function addDomainCondition(req, res, domainType, completeDomain){
             case 'apply':
                 if(schema == 'slots_templates'){
                     //Get Domain Reference (getDomainReference does not respond if the _id is not valid):
-                    const referencedTemplate = mongoose.Types.ObjectId.isValid(req.body._id) && await getDomainReference(schema, req.body._id, { 'domain' : 1 });
-                    operationResult = isSameDomain(referencedTemplate.domain, domainType, domain);
+                    const referencedTemplate = mongoose.Types.ObjectId.isValid(req.body._id) && await getDomainReference(schema, req.body._id, { 'fk_service' : 1 });
+                    operationResult = await isServiceInDomain(referencedTemplate.fk_service, domainType, domain);
                 }
                 break;
             //------------------------------------------------------------------------------------------------------------//
@@ -4611,18 +4638,21 @@ async function addDomainCondition(req, res, domainType, completeDomain){
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
-// IS SAME DOMAIN:
-// Check that the domain of an element (organization, branch and service) belongs to the domain of the session.
+// IS SERVICE IN DOMAIN:
+// Check that a service belongs to the domain of the session (organization, branch or service).
 //--------------------------------------------------------------------------------------------------------------------//
-function isSameDomain(elementDomain, domainType, domain){
+async function isServiceInDomain(fk_service, domainType, domain){
     //Set domain key by domain type:
     const domainKeys = { organizations: 'organization', branches: 'branch', services: 'service' };
 
-    //Check that the element has a domain (missing in the body or element not found):
-    if(!elementDomain){ return false; }
+    //Check that it is an ObjectId (the RABC runs before the Validator, so it can be missing or wrong in the body):
+    if(!regexObjectId.test(fk_service)){ return false; }
 
-    //Compare as string (the saved domain is an ObjectId):
-    return String(elementDomain[domainKeys[domainType]]) === String(domain);
+    //Get organization and branch of the service:
+    const serviceDomain = await getCompleteDomain(fk_service, 'services');
+
+    //Compare as string (the complete domain has ObjectIds):
+    return String(serviceDomain[domainKeys[domainType]]) === String(domain);
 }
 //--------------------------------------------------------------------------------------------------------------------//
 
