@@ -1247,7 +1247,7 @@ async function checkReferences(_id, schemaName, ForeignKeys, res){
             break;
 
         case 'slots_templates':
-            //Nothing at the moment (the applied slots do not reference the template).
+            //Nothing: the applied slots have fk_slots_template, but they do not block the deletion (they remain as they are).
             break;
 
         case 'procedures':
@@ -2294,6 +2294,7 @@ function adjustDataTypes(filter, schemaName, asPrefix = ''){
                 if(filter[asPrefix + '_id'] != undefined){ filter[asPrefix + '_id'] = new mongoose.Types.ObjectId(filter[asPrefix + '_id']); };
                 if(filter[asPrefix + 'fk_equipment'] != undefined){ filter[asPrefix + 'fk_equipment'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_equipment']); };
                 if(filter[asPrefix + 'fk_procedure'] != undefined){ filter[asPrefix + 'fk_procedure'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_procedure']); };
+                if(filter[asPrefix + 'fk_slots_template'] != undefined){ filter[asPrefix + 'fk_slots_template'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_slots_template']); };
                 if(filter[asPrefix + 'urgency'] != undefined){ filter[asPrefix + 'urgency'] = mainServices.stringToBoolean(filter[asPrefix + 'urgency']); };
                 
                 //Set allowed explicit operators:
@@ -5706,6 +5707,7 @@ module.exports = {
     adjustDataTypes,
     ckeckElement,
     insertLog,
+    setFKOrganization,
     setElemMatch,
     setAndOr,
     setRegex,

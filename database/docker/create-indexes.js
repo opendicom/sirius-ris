@@ -29,6 +29,7 @@ try { db.slots.createIndex({ "domain.branch": 1 }); print("Índice creado: slots
 try { db.slots.createIndex({ "domain.service": 1 }); print("Índice creado: slots.domain.service"); } catch (e) { print("Error en slots.domain.service: " + e); }
 try { db.slots.createIndex({ fk_equipment: 1 }); print("Índice creado: slots.fk_equipment"); } catch (e) { print("Error en slots.fk_equipment: " + e); }
 try { db.slots.createIndex({ fk_procedure: 1 }); print("Índice creado: slots.fk_procedure"); } catch (e) { print("Error en slots.fk_procedure: " + e); }
+try { db.slots.createIndex({ fk_slots_template: 1 }); print("Índice creado: slots.fk_slots_template"); } catch (e) { print("Error en slots.fk_slots_template: " + e); }
 
 try { db.slots_templates.createIndex({ fk_service: 1 }); print("Índice creado: slots_templates.fk_service"); } catch (e) { print("Error en slots_templates.fk_service: " + e); }
 try { db.slots_templates.createIndex({ "equipments.fk_equipment": 1 }); print("Índice creado: slots_templates.equipments.fk_equipment"); } catch (e) { print("Error en slots_templates.equipments.fk_equipment: " + e); }

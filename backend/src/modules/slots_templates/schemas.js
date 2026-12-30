@@ -116,6 +116,72 @@ const Validator = [
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
+// VALIDATION RULES - APPLY (EXPRESS-VALIDATOR):
+// One day: only range_start. Repeat: day (Sunday to Saturday) and one end, range_end or occurrences.
+//--------------------------------------------------------------------------------------------------------------------//
+//Create date regex (YYYY-MM-DD, isISO8601 also allows other formats and checks that the date exists):
+const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+
+const ApplyValidator = [
+    body('_id')
+        .trim()
+        .isMongoId()
+        .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "_id" (ObjectId).'),
+
+    body('range_start')
+        .trim()
+        .isISO8601({ strict: true })
+        .withMessage(currentLang.ris.schema_validator.isRequiredDate + ' | "range_start" [Format: YYYY-MM-DD].')
+        .bail()
+        .matches(dateRegex)
+        .withMessage(currentLang.ris.schema_validator.isRequiredDate + ' | "range_start" [Format: YYYY-MM-DD].'),
+
+    body('range_end')
+        .optional()
+        .trim()
+        .isISO8601({ strict: true })
+        .withMessage(currentLang.ris.schema_validator.isRequiredDate + ' | "range_end" [Format: YYYY-MM-DD].')
+        .bail()
+        .matches(dateRegex)
+        .withMessage(currentLang.ris.schema_validator.isRequiredDate + ' | "range_end" [Format: YYYY-MM-DD].')
+        .bail()
+        .custom((range_end, { req }) => !dateRegex.test(req.body.range_start) || req.body.range_start <= range_end)    //A wrong start is already reported by its own rule.
+        .withMessage(currentLang.ris.validate.start_date_lte_end_date + ' | "range_end".'),
+
+    body('occurrences')
+        .optional()
+        .trim()
+        .isInt({ min: 1 })
+        .withMessage(currentLang.ris.schema_validator.isRequiredInt + ' | "occurrences" (min: 1).')
+        .toInt(),
+
+    body('day')
+        .optional()
+        .isArray({ min: 7, max: 7 })
+        .withMessage(currentLang.ris.schema_validator.isArray + ' | "day" (7 values, Sunday to Saturday).'),
+
+    body('day.*')
+        .trim()
+        .isBoolean()
+        .withMessage((value, { path }) => currentLang.ris.validate.weekday_boolean + ' | "' + path + '".')
+        .toBoolean(),
+
+    body('day')
+        .optional()
+        .custom(day => !Array.isArray(day) || day.includes(true))
+        .withMessage(currentLang.ris.validate.weekday_required + ' | "day".'),
+
+    //Without day there is no end, and with day there is only one:
+    body()
+        .custom(({ day, range_end, occurrences }) => {
+            const ends = [ range_end, occurrences ].filter(current => current !== undefined).length;
+            return ends === (day === undefined ? 0 : 1);
+        })
+        .withMessage(currentLang.ris.validate.wrong_repeat + ' | "day", "range_end", "occurrences".')
+];
+//--------------------------------------------------------------------------------------------------------------------//
+
+//--------------------------------------------------------------------------------------------------------------------//
 //Export Shcema, Model and Validation Rules:
-module.exports = { Schema, Model, Validator, ForeignKeys, AllowedUnsetValues };
+module.exports = { Schema, Model, Validator, ApplyValidator, ForeignKeys, AllowedUnsetValues };
 //--------------------------------------------------------------------------------------------------------------------//

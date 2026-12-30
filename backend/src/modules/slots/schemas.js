@@ -20,12 +20,13 @@ const subSchemaDomain = new mongoose.Schema({
 
 //Define Schema:
 const Schema = new mongoose.Schema({
-    domain:         { type: subSchemaDomain, required: true },
-    fk_equipment:   { type: mongoose.ObjectId, required: true },
-    fk_procedure:   { type: mongoose.ObjectId },
-    start:          { type: Date, required: true },
-    end:            { type: Date, required: true },
-    urgency:        { type: Boolean, required: true, default: false },
+    domain:             { type: subSchemaDomain, required: true },
+    fk_equipment:       { type: mongoose.ObjectId, required: true },
+    fk_procedure:       { type: mongoose.ObjectId },
+    fk_slots_template:  { type: mongoose.ObjectId },     //Template that created the slot (only in applied slots).
+    start:              { type: Date, required: true },
+    end:                { type: Date, required: true },
+    urgency:            { type: Boolean, required: true, default: false },
 },
 { timestamps: true },
 { versionKey: false });
@@ -72,7 +73,11 @@ const Validator = [
         .trim()
         .isMongoId()
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "fk_procedure" (ObjectId).'),
-
+    body('fk_slots_template')
+        .optional()
+        .trim()
+        .isMongoId()
+        .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "fk_slots_template" (ObjectId).'),
     body('start').trim(),
 
     body('end').trim(),

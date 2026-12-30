@@ -16,6 +16,7 @@ const mainMiddlewares = require('../../main.middlewares');
 //Import Handlers:
 const findHandler   = require('./handlers/find');
 const saveHandler   = require('./handlers/save');
+const applyHandler  = require('./handlers/apply');
 
 //Import Module Services:
 const moduleServices = require('../modules.services');
@@ -97,6 +98,19 @@ router.post(
     (req, res) => { 
         //Send to module service:
         moduleServices._delete(req, res, slots_templates);
+    }
+);
+
+//APPLY:
+router.post(
+    '/apply',
+    mainMiddlewares.checkJWT,
+    mainMiddlewares.checkDBConnection,
+    mainMiddlewares.roleAccessBasedControl,
+    slots_templates.ApplyValidator,
+    (req, res) => {
+        //Send to handler:
+        applyHandler(req, res, slots_templates);
     }
 );
 //--------------------------------------------------------------------------------------------------------------------//
