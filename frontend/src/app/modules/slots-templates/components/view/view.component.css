@@ -1,0 +1,4 @@
+/* The padding must not push the calendar out of the panel: */
+.input-wrapper {
+  box-sizing: border-box;
+}

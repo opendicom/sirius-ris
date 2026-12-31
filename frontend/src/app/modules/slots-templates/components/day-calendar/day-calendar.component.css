@@ -1,0 +1,24 @@
+/* The elements of FullCalendar are created outside Angular: */
+:host ::ng-deep .fc-event {
+  cursor: default;
+}
+
+:host ::ng-deep .fc-event-main {
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+/* One rectangle per equipment: */
+:host ::ng-deep .fc-timegrid-col, :host ::ng-deep .fc-col-header-cell {
+  border-left: 3px solid var(--base-color-04) !important;
+}
+
+/* Short slots (everything in one line): */
+:host ::ng-deep .fc-timegrid-event-short .fc-event-main {
+  white-space: nowrap;
+}
+
+:host ::ng-deep .fc-timegrid-event-short .fc-event-main div {
+  display: inline;
+  margin-right: 6px;
+}

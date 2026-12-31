@@ -54,6 +54,7 @@ import { EquipmentsModule } from '@modules/equipments/equipments.module';
 import { BoardsModule } from '@modules/boards/boards.module';
 import { UsersModule } from '@modules/users/users.module';
 import { SlotsModule } from '@modules/slots/slots.module';
+import { SlotsTemplatesModule } from '@modules/slots-templates/slots-templates.module';
 import { ProceduresModule } from '@modules/procedures/procedures.module';
 import { ProcedureCategoriesModule } from '@modules/procedure-categories/procedure-categories.module';
 import { FilesModule } from '@modules/files/files.module';
@@ -97,6 +98,7 @@ import { BillingModule } from '@modules/billing/billing.module';
     BoardsModule,
     UsersModule,
     SlotsModule,
+    SlotsTemplatesModule,
     ProceduresModule,
     ProcedureCategoriesModule,
     FilesModule,

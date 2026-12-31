@@ -38,6 +38,9 @@ const routes: Routes = [
 
   // Slots | 1: Superusuario, 2: Administrador, 7: Coordinador, Concesiones: [1: Gestión de turnos]:
   { path: 'slots', loadChildren: () => import('@modules/slots/slots.module').then( m => m.SlotsModule ), canActivate: [AuthGuard], canLoad: [AuthGuard], data: { array_roles: [1, 2, 7], array_concessions: [1] } },
+
+  // Slots Templates | 1: Superusuario, 2: Administrador, 7: Coordinador, Concesiones: [1: Gestión de turnos]:
+  { path: 'slots_templates', loadChildren: () => import('@modules/slots-templates/slots-templates.module').then( m => m.SlotsTemplatesModule ), canActivate: [AuthGuard], canLoad: [AuthGuard], data: { array_roles: [1, 2, 7], array_concessions: [1] } },
   
   // Procedures | 1: Superusuario, 2: Administrador:
   { path: 'procedures', loadChildren: () => import('@modules/procedures/procedures.module').then( m => m.ProceduresModule ), canActivate: [AuthGuard], canLoad: [AuthGuard], data: { array_roles: [1, 2] } },

@@ -1,0 +1,34 @@
+<!-- Loading indicator -->
+<div *ngIf="loading" fxLayout="row" fxLayoutAlign="center center" class="loading-spinner" style="height: 400px;">
+  <mat-progress-spinner mode="indeterminate" diameter="65"></mat-progress-spinner>
+</div>
+
+<!-- Content -->
+<div class="form-element" *ngIf="!loading">
+  <div class="input-wrapper" *ngIf="template; else notFoundBlock">
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="40px">
+      <div>
+        <h4>{{ 'SLOTS_TEMPLATES.LIST.TABLE.SERVICE' | i18n }}</h4>
+        <p>{{ template.organization?.short_name }} ► {{ template.branch?.short_name }} ► {{ template.service?.name }}</p>
+      </div>
+      <div>
+        <h4>{{ 'SLOTS_TEMPLATES.LIST.TABLE.NAME' | i18n }}</h4>
+        <p>{{ template.name }}</p>
+      </div>
+      <div>
+        <h4>{{ 'SLOTS_TEMPLATES.LIST.TABLE.STATUS' | i18n }}</h4>
+        <p [class.color-ok]="template.status" [class.color-fail]="!template.status">{{ ('SLOTS_TEMPLATES.LIST.STATUS.' + (template.status ? 'ACTIVE' : 'INACTIVE')) | i18n }}</p>
+      </div>
+    </div>
+
+    <app-day-calendar [service]="template.service" [equipments]="template.equipments" [procedures]="template.procedures"></app-day-calendar>
+  </div>
+
+  <ng-template #notFoundBlock>
+    <div fxLayout="row" fxLayoutAlign="center center" class="response-info">{{ 'SLOTS_TEMPLATES.VIEW.NOT_FOUND' | i18n }}</div>
+  </ng-template>
+
+  <div class="action-wrapper" fxLayout="row" fxLayoutAlign="end center">
+    <button mat-flat-button type="button" routerLink="/slots_templates/list">{{ 'SLOTS_TEMPLATES.VIEW.BACK' | i18n }}</button>
+  </div>
+</div>
