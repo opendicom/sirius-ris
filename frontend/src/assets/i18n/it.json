@@ -1160,6 +1160,7 @@
     "COORDINATION_REQUESTS": "Richieste",
     "COORDINATION_SLOTS": "Turni",
     "COORDINATION_APPOINTMENTS": "Appuntamenti",
+    "COORDINATION_SLOTS_TEMPLATES": "Modelli",
     "COORDINATION_CALENDAR": "Calendario",
     "RECEPTION": "Accettazione",
     "RECEPTION_CHECKINS": "Accettazioni",
@@ -1706,6 +1707,40 @@
       "WARNING_NO_EQUIPMENT": "Attenzione: Il servizio selezionato NON ha alcuna apparecchiatura assegnata.",
       "ERROR_BACKEND_NO_RESPONSE": "Errore: Nessuna risposta dal server backend.",
       "ERROR_SELECT_DAY": "È necessario selezionare almeno un giorno della settimana per poter applicare l'intervallo di date."
+    }
+  },
+  "SLOTS_TEMPLATES": {
+    "LIST": {
+      "TITLE": "Elenco dei modelli di turni",
+      "TABLE": {
+        "ACTIONS": "Azioni",
+        "ORGANIZATION": "Organizzazione",
+        "BRANCH": "Sede",
+        "SERVICE": "Servizio",
+        "NAME": "Nome",
+        "SLOTS_COUNT": "Numero di turni",
+        "STATUS": "Stato"
+      },
+      "TOOLTIPS": {
+        "VIEW": "Visualizza modello",
+        "LOGS": "Log dell'elemento"
+      },
+      "STATUS": {
+        "ACTIVE": "Attivo",
+        "INACTIVE": "Inattivo"
+      },
+      "NO_DATA": "(Nessun dato)",
+      "WAIT_NO_RESULTS": "Attendere, non ci sono ancora risultati.",
+      "EXPORT_LIST": "ESPORTA ELENCO",
+      "EXCEL_SHEET_NAME": "modelli_di_turni"
+    },
+    "VIEW": {
+      "TITLE": "Anteprima del modello",
+      "APPOINTMENTS_ONE": "1 appuntamento da {duration} min",
+      "APPOINTMENTS_MANY": "{count} appuntamenti da {duration} min",
+      "UNKNOWN_PROCEDURE": "(Procedura non trovata)",
+      "BACK": "TORNA ALL'ELENCO",
+      "NOT_FOUND": "Modello non trovato."
     }
   },
   "FILES": {
@@ -2354,6 +2389,7 @@
     "services": "servizio",
     "signatures": "firma",
     "slots": "turno",
+    "slots_templates": "modello di turni",
     "users": "utente"
   },
   "INPATIENT_TYPES": {

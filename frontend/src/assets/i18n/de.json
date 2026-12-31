@@ -1160,6 +1160,7 @@
     "COORDINATION_REQUESTS": "Anfragen",
     "COORDINATION_SLOTS": "Slots",
     "COORDINATION_APPOINTMENTS": "Termine",
+    "COORDINATION_SLOTS_TEMPLATES": "Vorlagen",
     "COORDINATION_CALENDAR": "Kalender",
     "RECEPTION": "Empfang",
     "RECEPTION_CHECKINS": "Check-ins",
@@ -1706,6 +1707,40 @@
       "WARNING_NO_EQUIPMENT": "Warnung: Dem ausgewählten Dienst ist KEINE Ausrüstung zugewiesen.",
       "ERROR_BACKEND_NO_RESPONSE": "Fehler: Keine Antwort vom Backend-Server.",
       "ERROR_SELECT_DAY": "Sie müssen mindestens einen Wochentag auswählen, um den Datumsbereich anzuwenden."
+    }
+  },
+  "SLOTS_TEMPLATES": {
+    "LIST": {
+      "TITLE": "Liste der Slot-Vorlagen",
+      "TABLE": {
+        "ACTIONS": "Aktionen",
+        "ORGANIZATION": "Organisation",
+        "BRANCH": "Niederlassung",
+        "SERVICE": "Dienst",
+        "NAME": "Name",
+        "SLOTS_COUNT": "Anzahl der Slots",
+        "STATUS": "Status"
+      },
+      "TOOLTIPS": {
+        "VIEW": "Vorlage anzeigen",
+        "LOGS": "Elementprotokolle"
+      },
+      "STATUS": {
+        "ACTIVE": "Aktiv",
+        "INACTIVE": "Inaktiv"
+      },
+      "NO_DATA": "(Keine Daten)",
+      "WAIT_NO_RESULTS": "Bitte warten, es gibt noch keine Ergebnisse.",
+      "EXPORT_LIST": "LISTE EXPORTIEREN",
+      "EXCEL_SHEET_NAME": "slot_vorlagen"
+    },
+    "VIEW": {
+      "TITLE": "Vorschau der Vorlage",
+      "APPOINTMENTS_ONE": "1 Termin zu {duration} Min.",
+      "APPOINTMENTS_MANY": "{count} Termine zu {duration} Min.",
+      "UNKNOWN_PROCEDURE": "(Prozedur nicht gefunden)",
+      "BACK": "ZURÜCK ZUR LISTE",
+      "NOT_FOUND": "Vorlage nicht gefunden."
     }
   },
   "FILES": {
@@ -2354,6 +2389,7 @@
     "services": "Dienst",
     "signatures": "Unterschrift",
     "slots": "Schicht",
+    "slots_templates": "Slot-Vorlage",
     "users": "Benutzer"
   },
   "INPATIENT_TYPES": {

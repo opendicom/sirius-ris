@@ -1160,6 +1160,7 @@
     "COORDINATION_REQUESTS": "依頼",
     "COORDINATION_SLOTS": "予約枠",
     "COORDINATION_APPOINTMENTS": "予約",
+    "COORDINATION_SLOTS_TEMPLATES": "テンプレート",
     "COORDINATION_CALENDAR": "カレンダー",
     "RECEPTION": "受付",
     "RECEPTION_CHECKINS": "受付",
@@ -1706,6 +1707,40 @@
       "WARNING_NO_EQUIPMENT": "警告：選択されたサービスには機器が割り当てられていません。",
       "ERROR_BACKEND_NO_RESPONSE": "エラー：バックエンドサーバーから応答がありませんでした。",
       "ERROR_SELECT_DAY": "日付範囲を適用するには、少なくとも1つの曜日を選択する必要があります。"
+    }
+  },
+  "SLOTS_TEMPLATES": {
+    "LIST": {
+      "TITLE": "予約枠テンプレートリスト",
+      "TABLE": {
+        "ACTIONS": "アクション",
+        "ORGANIZATION": "組織",
+        "BRANCH": "支店",
+        "SERVICE": "サービス",
+        "NAME": "名前",
+        "SLOTS_COUNT": "予約枠数",
+        "STATUS": "ステータス"
+      },
+      "TOOLTIPS": {
+        "VIEW": "テンプレートを表示",
+        "LOGS": "アイテムのログ"
+      },
+      "STATUS": {
+        "ACTIVE": "アクティブ",
+        "INACTIVE": "非アクティブ"
+      },
+      "NO_DATA": "（データなし）",
+      "WAIT_NO_RESULTS": "お待ちください、まだ結果はありません。",
+      "EXPORT_LIST": "リストをエクスポート",
+      "EXCEL_SHEET_NAME": "予約枠テンプレート"
+    },
+    "VIEW": {
+      "TITLE": "テンプレートのプレビュー",
+      "APPOINTMENTS_ONE": "予約1件 × {duration}分",
+      "APPOINTMENTS_MANY": "予約{count}件 × {duration}分",
+      "UNKNOWN_PROCEDURE": "（手技が見つかりません）",
+      "BACK": "リストに戻る",
+      "NOT_FOUND": "テンプレートが見つかりません。"
     }
   },
   "FILES": {
@@ -2354,6 +2389,7 @@
     "services": "サービス",
     "signatures": "署名",
     "slots": "予約枠",
+    "slots_templates": "予約枠テンプレート",
     "users": "ユーザー"
   },
   "INPATIENT_TYPES": {

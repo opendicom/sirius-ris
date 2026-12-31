@@ -1160,6 +1160,7 @@
     "COORDINATION_REQUESTS": "Requests",
     "COORDINATION_SLOTS": "Slots",
     "COORDINATION_APPOINTMENTS": "Appointments",
+    "COORDINATION_SLOTS_TEMPLATES": "Templates",
     "COORDINATION_CALENDAR": "Calendar",
     "RECEPTION": "Reception",
     "RECEPTION_CHECKINS": "Check-ins",
@@ -1706,6 +1707,40 @@
       "WARNING_NO_EQUIPMENT": "Warning: The selected service has NO assigned equipment.",
       "ERROR_BACKEND_NO_RESPONSE": "Error: No response from backend server.",
       "ERROR_SELECT_DAY": "You must select at least one day of the week to apply the date range."
+    }
+  },
+  "SLOTS_TEMPLATES": {
+    "LIST": {
+      "TITLE": "Slot template list",
+      "TABLE": {
+        "ACTIONS": "Actions",
+        "ORGANIZATION": "Organization",
+        "BRANCH": "Branch",
+        "SERVICE": "Service",
+        "NAME": "Name",
+        "SLOTS_COUNT": "Number of slots",
+        "STATUS": "Status"
+      },
+      "TOOLTIPS": {
+        "VIEW": "View template",
+        "LOGS": "Element logs"
+      },
+      "STATUS": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive"
+      },
+      "NO_DATA": "(No data)",
+      "WAIT_NO_RESULTS": "Please wait, no results yet.",
+      "EXPORT_LIST": "EXPORT LIST",
+      "EXCEL_SHEET_NAME": "slot_templates"
+    },
+    "VIEW": {
+      "TITLE": "Template preview",
+      "APPOINTMENTS_ONE": "1 appointment of {duration} min",
+      "APPOINTMENTS_MANY": "{count} appointments of {duration} min",
+      "UNKNOWN_PROCEDURE": "(Procedure not found)",
+      "BACK": "BACK TO LIST",
+      "NOT_FOUND": "Template not found."
     }
   },
   "FILES": {
@@ -2354,6 +2389,7 @@
     "services": "service",
     "signatures": "signature",
     "slots": "shift",
+    "slots_templates": "slot template",
     "users": "user"
   },
   "INPATIENT_TYPES": {

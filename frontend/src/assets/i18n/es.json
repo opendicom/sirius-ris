@@ -1160,6 +1160,7 @@
     "COORDINATION_REQUESTS": "Solicitudes",
     "COORDINATION_SLOTS": "Turnos",
     "COORDINATION_APPOINTMENTS": "Citas",
+    "COORDINATION_SLOTS_TEMPLATES": "Plantillas",
     "COORDINATION_CALENDAR": "Calendario",
     "RECEPTION": "Recepción",
     "RECEPTION_CHECKINS": "Recepciones",
@@ -1706,6 +1707,40 @@
       "WARNING_NO_EQUIPMENT": "Advertencia: El servicio seleccionado NO tiene asignado ningún equipo.",
       "ERROR_BACKEND_NO_RESPONSE": "Error: No se obtuvo respuesta del servidor backend.",
       "ERROR_SELECT_DAY": "Debe seleccionar al menos un día de la semana para poder aplicar el rango de fechas."
+    }
+  },
+  "SLOTS_TEMPLATES": {
+    "LIST": {
+      "TITLE": "Listado de plantillas de turnos",
+      "TABLE": {
+        "ACTIONS": "Acciones",
+        "ORGANIZATION": "Organización",
+        "BRANCH": "Sucursal",
+        "SERVICE": "Servicio",
+        "NAME": "Nombre",
+        "SLOTS_COUNT": "Cantidad de turnos",
+        "STATUS": "Estado"
+      },
+      "TOOLTIPS": {
+        "VIEW": "Ver plantilla",
+        "LOGS": "Logs del elemento"
+      },
+      "STATUS": {
+        "ACTIVE": "Activo",
+        "INACTIVE": "Inactivo"
+      },
+      "NO_DATA": "(Sin dato)",
+      "WAIT_NO_RESULTS": "Aguarde, aún no hay resultados.",
+      "EXPORT_LIST": "EXPORTAR LISTADO",
+      "EXCEL_SHEET_NAME": "plantillas_de_turnos"
+    },
+    "VIEW": {
+      "TITLE": "Vista previa de la plantilla",
+      "APPOINTMENTS_ONE": "1 cita de {duration} min",
+      "APPOINTMENTS_MANY": "{count} citas de {duration} min",
+      "UNKNOWN_PROCEDURE": "(Procedimiento no encontrado)",
+      "BACK": "VOLVER AL LISTADO",
+      "NOT_FOUND": "No se encontró la plantilla."
     }
   },
   "FILES": {
@@ -2354,6 +2389,7 @@
     "services": "servicio",
     "signatures": "firma",
     "slots": "turno",
+    "slots_templates": "plantilla de turnos",
     "users": "usuario"
   },
   "INPATIENT_TYPES": {

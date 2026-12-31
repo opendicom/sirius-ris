@@ -1160,6 +1160,7 @@
     "COORDINATION_REQUESTS": "Demandes",
     "COORDINATION_SLOTS": "Créneaux",
     "COORDINATION_APPOINTMENTS": "Rendez-vous",
+    "COORDINATION_SLOTS_TEMPLATES": "Modèles",
     "COORDINATION_CALENDAR": "Calendrier",
     "RECEPTION": "Réception",
     "RECEPTION_CHECKINS": "Arrivées",
@@ -1706,6 +1707,40 @@
       "WARNING_NO_EQUIPMENT": "Avertissement : Le service sélectionné n'a PAS d'équipement assigné.",
       "ERROR_BACKEND_NO_RESPONSE": "Erreur : Aucune réponse du serveur backend.",
       "ERROR_SELECT_DAY": "Vous devez sélectionner au moins un jour de la semaine pour appliquer la plage de dates."
+    }
+  },
+  "SLOTS_TEMPLATES": {
+    "LIST": {
+      "TITLE": "Liste des modèles de créneaux",
+      "TABLE": {
+        "ACTIONS": "Actions",
+        "ORGANIZATION": "Organisation",
+        "BRANCH": "Filiale",
+        "SERVICE": "Service",
+        "NAME": "Nom",
+        "SLOTS_COUNT": "Nombre de créneaux",
+        "STATUS": "Statut"
+      },
+      "TOOLTIPS": {
+        "VIEW": "Voir le modèle",
+        "LOGS": "Journaux d'éléments"
+      },
+      "STATUS": {
+        "ACTIVE": "Actif",
+        "INACTIVE": "Inactif"
+      },
+      "NO_DATA": "(Pas de données)",
+      "WAIT_NO_RESULTS": "Veuillez patienter, pas encore de résultats.",
+      "EXPORT_LIST": "EXPORTER LA LISTE",
+      "EXCEL_SHEET_NAME": "modeles_de_creneaux"
+    },
+    "VIEW": {
+      "TITLE": "Aperçu du modèle",
+      "APPOINTMENTS_ONE": "1 rendez-vous de {duration} min",
+      "APPOINTMENTS_MANY": "{count} rendez-vous de {duration} min",
+      "UNKNOWN_PROCEDURE": "(Procédure introuvable)",
+      "BACK": "RETOUR À LA LISTE",
+      "NOT_FOUND": "Modèle introuvable."
     }
   },
   "FILES": {
@@ -2354,6 +2389,7 @@
     "services": "service",
     "signatures": "signature",
     "slots": "plage horaire",
+    "slots_templates": "modèle de créneaux",
     "users": "utilisateur"
   },
   "INPATIENT_TYPES": {

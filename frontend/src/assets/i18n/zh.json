@@ -1160,6 +1160,7 @@
     "COORDINATION_REQUESTS": "请求",
     "COORDINATION_SLOTS": "班次",
     "COORDINATION_APPOINTMENTS": "预约",
+    "COORDINATION_SLOTS_TEMPLATES": "模板",
     "COORDINATION_CALENDAR": "日历",
     "RECEPTION": "接待",
     "RECEPTION_CHECKINS": "签到",
@@ -1706,6 +1707,40 @@
       "WARNING_NO_EQUIPMENT": "警告：所选服务未分配任何设备。",
       "ERROR_BACKEND_NO_RESPONSE": "错误：未收到后端服务器的响应。",
       "ERROR_SELECT_DAY": "您必须至少选择一周中的一天才能应用日期范围。"
+    }
+  },
+  "SLOTS_TEMPLATES": {
+    "LIST": {
+      "TITLE": "班次模板列表",
+      "TABLE": {
+        "ACTIONS": "操作",
+        "ORGANIZATION": "组织",
+        "BRANCH": "分支",
+        "SERVICE": "服务",
+        "NAME": "名称",
+        "SLOTS_COUNT": "班次数量",
+        "STATUS": "状态"
+      },
+      "TOOLTIPS": {
+        "VIEW": "查看模板",
+        "LOGS": "项目日志"
+      },
+      "STATUS": {
+        "ACTIVE": "活动",
+        "INACTIVE": "非活动"
+      },
+      "NO_DATA": "（无数据）",
+      "WAIT_NO_RESULTS": "请稍候，暂无结果。",
+      "EXPORT_LIST": "导出列表",
+      "EXCEL_SHEET_NAME": "班次模板"
+    },
+    "VIEW": {
+      "TITLE": "模板预览",
+      "APPOINTMENTS_ONE": "1 个预约，每个 {duration} 分钟",
+      "APPOINTMENTS_MANY": "{count} 个预约，每个 {duration} 分钟",
+      "UNKNOWN_PROCEDURE": "（未找到程序）",
+      "BACK": "返回列表",
+      "NOT_FOUND": "未找到模板。"
     }
   },
   "FILES": {
@@ -2354,6 +2389,7 @@
     "services": "服务",
     "signatures": "签名",
     "slots": "班次",
+    "slots_templates": "班次模板",
     "users": "用户"
   },
   "INPATIENT_TYPES": {

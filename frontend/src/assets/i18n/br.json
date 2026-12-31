@@ -1160,6 +1160,7 @@
     "COORDINATION_REQUESTS": "Requisições",
     "COORDINATION_SLOTS": "Horários",
     "COORDINATION_APPOINTMENTS": "Agendamentos",
+    "COORDINATION_SLOTS_TEMPLATES": "Modelos",
     "COORDINATION_CALENDAR": "Calendário",
     "RECEPTION": "Recepção",
     "RECEPTION_CHECKINS": "Check-ins",
@@ -1706,6 +1707,40 @@
       "WARNING_NO_EQUIPMENT": "Aviso: O serviço selecionado NÃO possui equipamento atribuído.",
       "ERROR_BACKEND_NO_RESPONSE": "Erro: Nenhuma resposta do servidor backend.",
       "ERROR_SELECT_DAY": "Você deve selecionar pelo menos um dia da semana para aplicar o intervalo de datas."
+    }
+  },
+  "SLOTS_TEMPLATES": {
+    "LIST": {
+      "TITLE": "Lista de modelos de horários",
+      "TABLE": {
+        "ACTIONS": "Ações",
+        "ORGANIZATION": "Organização",
+        "BRANCH": "Filial",
+        "SERVICE": "Serviço",
+        "NAME": "Nome",
+        "SLOTS_COUNT": "Quantidade de horários",
+        "STATUS": "Status"
+      },
+      "TOOLTIPS": {
+        "VIEW": "Ver modelo",
+        "LOGS": "Logs do elemento"
+      },
+      "STATUS": {
+        "ACTIVE": "Ativo",
+        "INACTIVE": "Inativo"
+      },
+      "NO_DATA": "(Sem dados)",
+      "WAIT_NO_RESULTS": "Por favor, aguarde, ainda não há resultados.",
+      "EXPORT_LIST": "EXPORTAR LISTA",
+      "EXCEL_SHEET_NAME": "modelos_de_horarios"
+    },
+    "VIEW": {
+      "TITLE": "Pré-visualização do modelo",
+      "APPOINTMENTS_ONE": "1 agendamento de {duration} min",
+      "APPOINTMENTS_MANY": "{count} agendamentos de {duration} min",
+      "UNKNOWN_PROCEDURE": "(Procedimento não encontrado)",
+      "BACK": "VOLTAR À LISTA",
+      "NOT_FOUND": "Modelo não encontrado."
     }
   },
   "FILES": {
@@ -2354,6 +2389,7 @@
     "services": "serviço",
     "signatures": "assinatura",
     "slots": "turno",
+    "slots_templates": "modelo de horários",
     "users": "usuário"
   },
   "INPATIENT_TYPES": {

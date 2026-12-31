@@ -1160,6 +1160,7 @@
     "COORDINATION_REQUESTS": "Запросы",
     "COORDINATION_SLOTS": "Смены",
     "COORDINATION_APPOINTMENTS": "Записи",
+    "COORDINATION_SLOTS_TEMPLATES": "Шаблоны",
     "COORDINATION_CALENDAR": "Календарь",
     "RECEPTION": "Регистрация",
     "RECEPTION_CHECKINS": "Регистрации",
@@ -1706,6 +1707,40 @@
       "WARNING_NO_EQUIPMENT": "Внимание: Выбранному отделению НЕ назначено ни одного оборудования.",
       "ERROR_BACKEND_NO_RESPONSE": "Ошибка: Не получен ответ от бэкенд-сервера.",
       "ERROR_SELECT_DAY": "Необходимо выбрать хотя бы один день недели для применения диапазона дат."
+    }
+  },
+  "SLOTS_TEMPLATES": {
+    "LIST": {
+      "TITLE": "Список шаблонов смен",
+      "TABLE": {
+        "ACTIONS": "Действия",
+        "ORGANIZATION": "Организация",
+        "BRANCH": "Филиал",
+        "SERVICE": "Отделение",
+        "NAME": "Название",
+        "SLOTS_COUNT": "Количество смен",
+        "STATUS": "Статус"
+      },
+      "TOOLTIPS": {
+        "VIEW": "Просмотреть шаблон",
+        "LOGS": "Логи элемента"
+      },
+      "STATUS": {
+        "ACTIVE": "Активно",
+        "INACTIVE": "Неактивно"
+      },
+      "NO_DATA": "(Нет данных)",
+      "WAIT_NO_RESULTS": "Подождите, результатов пока нет.",
+      "EXPORT_LIST": "ЭКСПОРТИРОВАТЬ СПИСОК",
+      "EXCEL_SHEET_NAME": "шаблоны_смен"
+    },
+    "VIEW": {
+      "TITLE": "Предпросмотр шаблона",
+      "APPOINTMENTS_ONE": "Записей: 1 по {duration} мин",
+      "APPOINTMENTS_MANY": "Записей: {count} по {duration} мин",
+      "UNKNOWN_PROCEDURE": "(Процедура не найдена)",
+      "BACK": "НАЗАД К СПИСКУ",
+      "NOT_FOUND": "Шаблон не найден."
     }
   },
   "FILES": {
@@ -2354,6 +2389,7 @@
     "services": "отделение",
     "signatures": "подпись",
     "slots": "смена",
+    "slots_templates": "шаблон смен",
     "users": "пользователь"
   },
   "INPATIENT_TYPES": {
