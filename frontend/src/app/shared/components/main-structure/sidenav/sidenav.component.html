@@ -38,6 +38,16 @@
       <mat-divider></mat-divider>
     </div>
 
+    <!-- Plantillas de turnos -->
+    <!-- 1: Superusuario, 2: Administrador, 7: Coordinador, Concesiones: [1: Gestión de turnos) -->
+    <div *ngIf="sharedProp.userLogged.permissions[0].role == 1 || sharedProp.userLogged.permissions[0].role == 2 || sharedProp.userLogged.permissions[0].role == 7 || (sharedProp.userLogged.permissions[0].concession && sharedFunctions.checkConcessions(sharedProp, [1]))">
+      <mat-list-item routerLink="/slots_templates/list">
+        <mat-icon>view_timeline</mat-icon><span>{{ 'SIDENAV.COORDINATION_SLOTS_TEMPLATES' | i18n }}</span>
+      </mat-list-item>
+
+      <mat-divider></mat-divider>
+    </div>
+
     <!-- Calendario de citas -->
     <!-- 1: Superusuario, 2: Administrador, 7: Coordinador, Concesiones: [3: Calendario de citas) -->
     <div *ngIf="sharedProp.userLogged.permissions[0].role == 1 || sharedProp.userLogged.permissions[0].role == 2 || sharedProp.userLogged.permissions[0].role == 7 || (sharedProp.userLogged.permissions[0].concession && sharedFunctions.checkConcessions(sharedProp, [3]))">
